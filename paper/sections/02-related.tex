@@ -1,0 +1,112 @@
+\section{Related Work}
+\label{sec:related}
+
+The question of this paper, whether a learned controller's gain comes from a better configuration, a
+better schedule or feedback, sits where several literatures meet: parameter control in evolutionary
+computation, offline algorithm configuration, dynamic algorithm configuration, meta-black-box
+optimization, the interpretation of learned policies, restart strategies and benchmarking methodology.
+
+\subsection{Parameter Control}
+
+Changing an evolutionary algorithm's parameters during a run is an old problem with a standard
+taxonomy \cite{Eiben1999,Karafotias2015}. Deterministic control changes parameters by a fixed rule of
+time, a schedule; adaptive control changes them using feedback from the search; and self-adaptive
+control encodes them in the individuals and lets evolution set them. Aleti and Moser's systematic review
+of adaptive control \cite{Aleti2016} breaks the feedback-based methods into what feedback they collect,
+how they assess a parameter value's effect and how they choose the next value. The taxonomy already names the distinction this paper measures, but it classifies
+methods by how they are \emph{designed}; we ask what a learned controller turns out to \emph{be} once it
+is trained.
+
+Hand-designed feedback is built into the engines studied here. CMA-ES adapts its step size from the
+length of its evolution path and its covariance from successful steps \cite{Hansen2001,Hansen2016Tutorial}.
+Differential evolution's adaptive variants learn the scale factor and crossover rate from successful
+trials: jDE by self-adaptation \cite{Brest2006}, JADE \cite{Zhang2009JADE} and SHADE \cite{Tanabe2013}
+from success histories, while L-SHADE \cite{Tanabe2014} and jSO \cite{Brest2017} add a linear reduction
+of the population. A learned controller of these engines therefore acts on top of feedback loops that
+already exist, which is one reason it may find little left to add. Theory shows that dynamic parameter
+choices can be provably better than any static one on discrete problems \cite{Doerr2020Theory}; on the
+continuous benchmarks used here, how much of that advantage needs feedback, rather than a good schedule,
+is an empirical question.
+
+\subsection{Offline Configuration and the Static Bar}
+
+Algorithm configuration searches offline for the parameter values that perform best over a distribution
+of instances \cite{Schede2022}. ParamILS \cite{Hutter2009ParamILS}, SMAC \cite{Hutter2011SMAC} and irace
+\cite{LopezIbanez2016irace} are the established tools. A configured constant, or a configured schedule,
+is the natural bar for a learned controller: it is cheap to deploy and needs no model at run time.
+Configurators are themselves stochastic, so one configuration run is one draw from a distribution of
+bars. This paper treats the bar as such a distribution, with ten tuner seeds per cell, and matches the
+tuning budget to the controller's training budget.
+
+\subsection{Dynamic Algorithm Configuration}
+
+Dynamic algorithm configuration (DAC) learns a policy that sets an algorithm's parameters during the run
+from observations of its state, across a distribution of instances
+\cite{Biedenkapp2020,Adriaensen2022}. DACBench \cite{Eimer2021} collects benchmarks, and applications
+range from heuristic selection in planning \cite{Speck2021} to CMA-ES's step size \cite{Shala2020}, the
+parameters of differential evolution \cite{Sharma2019}, and several parameters controlled jointly by
+cooperating agents \cite{Xue2022MADAC}. Most of this work compares the learned policy with the default or
+with hand-designed adaptation. Mencaroni et al.\ \cite{Mencaroni2026} compared reinforcement-learning-based
+dynamic configuration with static tuning on a scheduling problem and found that learning paid off
+mainly where problem instances varied and on larger unseen instances. Their question, when learning pays
+off, is close to ours; we add the replay rung, which separates the time-varying part of a learned
+policy's gain from the part that needs feedback.
+
+\subsection{Meta-Black-Box Optimization}
+
+Meta-black-box optimization (MetaBBO) trains policies that select, configure or generate optimizers
+across problem distributions \cite{Ma2025Survey}. Learned controllers of differential evolution include
+LDE, which learns the scale factor and crossover rate by policy gradient \cite{Sun2021LDE}, and RL-DAS,
+which switches among differential evolution algorithms during the run \cite{Guo2024RLDAS}. More broadly,
+learning to optimize trains the optimizer itself \cite{Chen2022L2O}. MetaBox \cite{Ma2023MetaBox} and
+MetaBox-v2 \cite{Ma2025MetaBoxV2} provide common benchmarks and baselines; the MetaBox-v2 case study
+reports that narrow evaluation practices overestimate what learned optimizers can do and that
+generalization out of the training distribution is weak. These studies ask whether learned controllers
+win and where; they do not ask what kind of behaviour the winning policy has learned.
+
+Restart metaheuristics offer a natural decision point for learned control: between two local runs, the
+controller can set up the next one from what the previous ones found. Bolufé-Röhler and Xu
+\cite{BolufeRohler2026ITOR} designed a deep reinforcement-learning environment for the multi-restart
+control of a hybrid of Unbiased Exploratory Search and CMA-ES. The UES-CMA-ES engine and controller
+studied here descend from that line of work, and the engine's restarts, the starts of its segments, are
+the events of the segment clock in Section~\ref{sec:clocks}.
+
+\subsection{What Learned Policies Learn}
+
+Asking what a trained policy has learned is a question of interpretation. In reinforcement learning,
+policies have been distilled into decision trees \cite{Bastani2018VIPER} and into programs
+\cite{Verma2018PIRL}. For parameter control, Nguyen et al.\ \cite{Nguyen2026} trained deep
+reinforcement-learning policies for multi-parameter control and distilled them into interpretable
+symbolic rules, using the learned policy as a discovery tool. In robot locomotion, an open-loop baseline
+of oscillators, with no state input, reached respectable performance with a small fraction of the
+parameters of deep reinforcement learning and was more robust to sensor noise \cite{Raffin2024OpenLoop}.
+Our replay rung is the open-loop counterpart for metaheuristics and the lightest possible distillation:
+a table of the policy's own actions, indexed by a clock, with no fitted model. The ladder measures how
+much of the policy's gain such a table keeps, and the clock decides how much that is.
+
+\subsection{Restart Strategies and Threshold Convergence}
+
+Restarts are the events that make the choice of clock matter. IPOP-CMA-ES restarts with a doubled
+population \cite{Auger2005}; BIPOP-CMA-ES interlaces large-population restarts with small-population,
+small-step ones \cite{Hansen2009}; and BIPOP-aCMA-ES adds active covariance updates
+\cite{Jastrebski2006}, with alternative budget allocations between the two regimes studied by Loshchilov
+et al.\ \cite{Loshchilov2012}. In all of them, when a run ends depends on its stopping criteria and so on
+the state of the search. Here, BIPOP-CMA-ES is our own implementation, and BIPOP-aCMA-ES is the same
+restart scheme built on pycma \cite{pycma}.
+
+UES-CMA-ES belongs to the threshold-convergence family \cite{BolufeRohler2014,PiadMorffis2015}, which
+enforces a minimum step between a new sample and its parent that decays during the search, so that
+exploration is not drawn into the first attraction basin it meets. Unbiased Exploratory Search
+\cite{TamayoVera2021} applies the idea in an exploration-only phase that hands its best point to an
+exploitation phase, here CMA-ES. The right minimum step, a critical search scale, varies from problem to
+problem; it is the in-run knob added to UES-CMA-ES in campaign 3.
+
+\subsection{Benchmarking Methodology and Pre-Registration}
+
+The protocol follows established practice for benchmarking optimizers
+\cite{BartzBeielstein2020,Hansen2021COCO}: stated goals, separate instances for tuning and testing,
+paired comparisons with interval estimates, and every artifact needed to reproduce the results
+\cite{LopezIbanez2021Repro}. One practice is rare in evolutionary computation and standard elsewhere:
+stating hypotheses and analyses before the data are seen \cite{Nosek2018}. Each campaign in this study
+committed its predictions, and the code that scores them, to the repository before its runs. The
+history, including the hypothesis that failed, is part of the results (Section~\ref{sec:hypotheses}).

@@ -1,0 +1,70 @@
+\section{Introduction}
+\label{sec:intro}
+
+A metaheuristic exposes knobs: a step size, a population size, a stopping tolerance, a crossover rate.
+Setting them while the search runs is an old problem, parameter control
+\cite{Eiben1999,Karafotias2015}, and a learned version of it has become an active field under two
+names. Dynamic algorithm configuration (DAC) trains a policy, usually by reinforcement learning, that
+reads the state of a run and sets the knobs at each decision point
+\cite{Biedenkapp2020,Adriaensen2022}. Meta-black-box optimization (MetaBBO) trains such policies across
+distributions of problems \cite{Ma2025Survey,Ma2023MetaBox}.
+
+Such controllers are usually reported with one number: how much better the controlled engine does than
+with its default, or than with a configuration tuned offline. That number mixes three sources of gain.
+A learned policy can win because it found a better \emph{constant} configuration, because it found a
+better \emph{schedule}, a sequence of settings that changes as the budget is spent, or because it uses
+\emph{feedback}, reacting to what happens in the run. The difference matters at deployment. A constant
+or a schedule can be written down as a short table and replayed by any implementation of the engine,
+with no network and no training. Only feedback needs the learned policy to be present while the
+engine runs.
+
+An attribution ladder separates the three (Section~\ref{sec:ladder}). Its rungs are the default, a
+tuned constant, a tuned schedule, an open-loop replay of the policy's own actions, and the policy
+itself. The replay is the key rung: it plays back what the policy did without letting it see the state,
+so the difference between the policy and its replay is what feedback adds.
+
+A replay needs a clock. A table of recorded actions must be indexed by something, and the obvious index
+is the decision count: the action at the $t$-th decision of a test run is the median of the actions at
+the $t$-th decision of the recorded runs. That choice assumes that what the policy does is a function of
+how many decisions have passed. Many engines are organised around events whose timing depends on the
+run: a CMA-ES restart happens when the current run has converged \cite{Auger2005,Hansen2009}, not at a
+fixed decision. A policy that sets the next restart's population size just before the restart happens is
+open-loop with respect to restarts, yet a decision-count replay cannot reproduce it, because restarts
+fall at different decisions in different runs. The difference between the policy and such a replay
+looks like feedback, but it is clock misalignment.
+
+This paper asks when learned control of a metaheuristic needs feedback, and finds that the answer
+depends mostly on the clock. We applied the ladder to learned controllers of six engines:
+UES-CMA-ES \cite{TamayoVera2021} with and without in-run knobs, BIPOP-CMA-ES \cite{Hansen2009},
+BIPOP-aCMA-ES \cite{Jastrebski2006}, L-SHADE \cite{Tanabe2014} and jSO \cite{Brest2017}. The functions
+were the ten multimodal BBOB functions f15--f24 \cite{Hansen2009BBOB} and nine CEC'22 functions
+\cite{Kumar2022CEC}, at 20 dimensions: 72 engine and function cells, with 614,880 runs on held-out
+test instances. The study ran as four campaigns, and the predictions for each were committed to the
+repository before its runs (Section~\ref{sec:hypotheses}).
+
+The main findings are these.
+\begin{enumerate}
+\item \textbf{When a knob acts does not predict feedback.} Our first hypothesis was that a policy needs
+feedback only through knobs read while a local search is running, and that knobs read only at a restart
+can be replayed without loss. It was falsified: in BIPOP-CMA-ES, replaying the restart-level knobs on a
+decision-count clock lost in five cells for one policy recipe and two for another.
+\item \textbf{The right clock explains most of the apparent feedback.} Replaying on the engine's own
+events left no UES-CMA-ES cell with feedback, although in-run checkpoints had created apparent
+feedback there, and explained between 53 and 84\% of the apparent feedback in the two BIPOP engines.
+\item \textbf{Genuine feedback is a property of the function and the engine together.} After
+event-clock replay it remained in a few cells: Schwefel's function (BBOB f20) on both BIPOP variants,
+and Katsuura's function (f23) and, for one policy recipe, Rastrigin's (f15) on BIPOP-CMA-ES. It appeared in none of the
+differential evolution cells, whose policies were almost pure functions of time.
+\item \textbf{Learn the correction, store the schedule.} A residual policy trained around the tuned
+schedule, rather than around a tuned constant, never fell below that schedule and beat its
+budget-matched tuned bar in 6 of 24 cells, losing in none.
+\end{enumerate}
+
+The contributions are an attribution ladder with explicit validity conditions; replay on event clocks,
+with a test that a replay reproduces its source run exactly; knob-level partial replay; and an
+evaluation across six engines in which each hypothesis was stated before the runs that tested it, and
+one was rejected. Section~\ref{sec:related} places the work in the DAC and MetaBBO literature.
+Section~\ref{sec:ladder} defines the ladder and the clocks. Section~\ref{sec:hypotheses} gives the
+hypotheses and their history. Section~\ref{sec:setup} describes the engines, controllers and protocol,
+Section~\ref{sec:results} the results, and Section~\ref{sec:discussion} what they mean for deciding
+what to deploy.

@@ -1,0 +1,494 @@
+{
+ "doc": "claude/analytics-paper-experiments-2026-11.md (v3, 2026-11-16); mhrl/ledger.py",
+ "dimension": 20,
+ "cells": {
+  "ues": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   1002,
+   1004,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012
+  ],
+  "bipop": [
+   15,
+   16,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   1004,
+   1011
+  ],
+  "bipopa": [
+   15,
+   16,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   1007,
+   1008
+  ],
+  "lshade": [
+   1010
+  ],
+  "jso": [
+   1006
+  ]
+ },
+ "n_engine_cells": 43,
+ "bands": {
+  "development": "mhrl.suites.test_pairs: BBOB 1-15 x 4 (seed 100000*iid + r); CEC'22 official instance x 60 (seeds 0-59). Desktop results; supplement.",
+  "extraction": {
+   "runs": 60,
+   "instance_draw": "default_rng([20261116, fid]).choice(training instances 1001-2000, 60, no replacement)",
+   "seed": "700000000 + k"
+  },
+  "confirmation": {
+   "bbob": {
+    "instances": [
+     101,
+     150
+    ],
+    "runs": 2,
+    "seed": "100000*iid + r"
+   },
+   "cec22": {
+    "instance": 0,
+    "runs": 60,
+    "seed": "600000000 + r"
+   }
+  },
+  "confirmation_regen": {
+   "cec22": {
+    "instances": [
+     6001,
+     6020
+    ],
+    "runs": 5,
+    "seed": "100000*iid + r"
+   }
+  }
+ },
+ "tuners": {
+  "K": 10,
+  "desktop": {
+   "ues": [
+    0
+   ],
+   "mhrl": [
+    0,
+    1,
+    2
+   ]
+  },
+  "cluster": {
+   "ues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "mhrl": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "labels": "t0 = static / sched3 (tune_seed None); tN = static_tN / sched3_tN",
+  "derivation": "static: default_rng([1234+fid, N]), Sobol seed fid + 100003 N; sched3: default_rng([4321+97 fid+K, N]), CMA seed 10 fid + K + 100003 N, warm start static_tN"
+ },
+ "training": {
+  "desktop_seeds": [
+   0,
+   1,
+   2
+  ],
+  "cluster_seeds": [
+   3,
+   4,
+   5
+  ],
+  "recipes": {
+   "ppo_g12": {
+    "engines": [
+     "ues"
+    ],
+    "kind": "train_ues",
+    "label": "ppo_g12_s{seed}",
+    "params": {
+     "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+     "depth": 2,
+     "det_eval_every": 50,
+     "det_eval_seeds": 16,
+     "entropy_coef": 0.01,
+     "episodes_per_update": 32,
+     "explore": "anneal",
+     "final_segment": "rest",
+     "init": "ref",
+     "lr": 0.0003,
+     "updates": 900,
+     "width": 128
+    }
+   },
+   "ppo_res_e10": {
+    "engines": [
+     "bipop",
+     "bipopa",
+     "lshade",
+     "jso"
+    ],
+    "kind": "train_tf",
+    "label": "ppo_res_e10_s{seed}_tf",
+    "params": {
+     "action_scale": 1.0,
+     "base": "static",
+     "entropy_coef": 0.0,
+     "episodes_per_update": 32,
+     "epochs": 10,
+     "log_std_init": -1.0,
+     "reward_mode": "score",
+     "updates": 600
+    }
+   },
+   "ppo_res_lstm": {
+    "engines": [
+     "bipop",
+     "bipopa",
+     "lshade",
+     "jso"
+    ],
+    "kind": "train_tf",
+    "label": "ppo_res_lstm_s{seed}_tf",
+    "params": {
+     "action_scale": 1.0,
+     "base": "static",
+     "depth": 2,
+     "entropy_coef": 0.0,
+     "episodes_per_update": 32,
+     "epochs": 10,
+     "log_std_init": -1.0,
+     "lstm_units": 64,
+     "minibatch_episodes": 8,
+     "policy": "lstm",
+     "reward_mode": "score",
+     "updates": 600,
+     "width": 64
+    }
+   }
+  },
+  "episode_streams": "TF arms: episode n of seed s draws (instance, seed) from default_rng([s, n, 7]); UES: rollout.episode_seed(s, n) = (s*1000003 + n*2654435761) mod (2^31 - 1)"
+ },
+ "replay": {
+  "extraction": "deterministic <src> and sampled <src>_stoch on the extraction band",
+  "arms": {
+   "rpmed": "R3a median",
+   "rpyoke": "R3b yoked (test run i <- extraction run i mod 60)",
+   "rpmean": "R1' pooled time-average",
+   "rpmedb": "R3a, budget clock (UES)"
+  },
+  "ues_budget_clock_fids": [
+   1004,
+   15,
+   23
+  ]
+ },
+ "budget_matched_bar": "k = floor(training episodes / mean evaluation runs of one tuning chain (static + sched3)); among the static and sched3 arms of tuner seeds t0..t(k-1), the one with the lowest mean portfolio score on the extraction band; reported on the confirmation bands",
+ "campaign2": {
+  "doc": "claude/analytics-paper-extension-plan-2026-11.md; analytics/predictions-2026-11.md",
+  "x4_cells": {
+   "lshade": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  "x4_tuner_seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "x1_knob_groups": {
+   "bipop": {
+    "in": [
+     0,
+     1
+    ],
+    "rs": [
+     2,
+     3
+    ]
+   },
+   "bipopa": {
+    "in": [
+     0,
+     1
+    ],
+    "rs": [
+     2,
+     3
+    ]
+   },
+   "ues13": {
+    "in": [
+     9,
+     10,
+     11
+    ],
+    "rs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "x1_arms": {
+   "prin": "det policy, in-run knobs replaced by their median replay",
+   "prrs": "det policy, restart-level knobs replaced by their median replay",
+   "prinyk": "sampled policy, in-run knobs yoked to extraction run i mod n",
+   "prrsyk": "sampled policy, restart-level knobs yoked"
+  },
+  "x3_recipe": {
+   "ppo_ressched_e10": {
+    "engines": [
+     "bipop",
+     "bipopa",
+     "lshade",
+     "jso"
+    ],
+    "kind": "train_tf",
+    "label": "ppo_ressched_e10_s{seed}_tf",
+    "params": {
+     "action_scale": 1.0,
+     "base": "schedule:<X3_BASES>",
+     "entropy_coef": 0.0,
+     "episodes_per_update": 32,
+     "epochs": 10,
+     "log_std_init": -1.0,
+     "reward_mode": "score",
+     "updates": 600
+    }
+   }
+  },
+  "x3_bases": {
+   "bipop/f15": "sched3_t2",
+   "bipop/f16": "sched3_t2",
+   "bipop/f18": "sched3",
+   "bipop/f19": "sched3",
+   "bipop/f20": "sched3_t1",
+   "bipop/f21": "sched3_t1",
+   "bipop/f22": "sched3_t2",
+   "bipop/f23": "sched3_t2",
+   "bipop/f24": "sched3_t2",
+   "bipop/cec22_f04": "sched3",
+   "bipop/cec22_f11": "sched3",
+   "bipopa/f15": "sched3_t3",
+   "bipopa/f16": "sched3_t2",
+   "bipopa/f18": "sched3_t3",
+   "bipopa/f19": "sched3_t2",
+   "bipopa/f20": "sched3_t1",
+   "bipopa/f21": "sched3_t1",
+   "bipopa/f22": "sched3_t2",
+   "bipopa/f23": "sched3",
+   "bipopa/f24": "sched3_t3",
+   "bipopa/cec22_f07": "sched3_t2",
+   "bipopa/cec22_f08": "sched3_t3",
+   "jso/cec22_f06": "sched3_t2",
+   "lshade/cec22_f10": "sched3_t1"
+  },
+  "training_seeds": [
+   3,
+   4,
+   5
+  ]
+ },
+ "campaign3": {
+  "doc": "claude/analytics-paper-extension-plan-2026-11.md (X5); analytics/predictions-x5-2026-11.md",
+  "x5_cells": {
+   "ues13": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    1002,
+    1004,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012
+   ]
+  },
+  "x5_tuner_seeds": [
+   null,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "x5_knob_groups": {
+   "in": [
+    9,
+    10,
+    11
+   ],
+   "rs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "x5_recipe": {
+   "ppo_g13": {
+    "engines": [
+     "ues13"
+    ],
+    "kind": "train_ues",
+    "label": "ppo_g13_s{seed}",
+    "params": {
+     "authority": "segment_budget_frac,fe_fraction_ues,c_rel,alpha_start,step_ratio,gamma,sigma0_k,lambda_mult,init_radius,c0_source",
+     "depth": 2,
+     "det_eval_every": 50,
+     "det_eval_seeds": 16,
+     "entropy_coef": 0.01,
+     "episodes_per_update": 32,
+     "explore": "anneal",
+     "final_segment": "rest",
+     "init": "ref",
+     "lr": 0.0003,
+     "updates": 900,
+     "width": 128,
+     "algo": "ues13"
+    }
+   }
+  },
+  "inrun": {
+   "interval_frac": 0.02,
+   "thr": "4**z x threshold schedule",
+   "kick": "sigma *= 2**z at a CMA-ES checkpoint",
+   "tol": "tolx, tolfunrel, tolxstagnation x 10**(6z)"
+  },
+  "x5_arms": [
+   "rpmed",
+   "rpev",
+   "rpyoke",
+   "rpmean",
+   "prin",
+   "prrs",
+   "prinyk",
+   "prrsyk",
+   "prinev",
+   "prrsev"
+  ]
+ },
+ "campaign4": {
+  "doc": "analytics/predictions-c4-2026-11.md",
+  "cells": [
+   "bipop/f15",
+   "bipop/f16",
+   "bipop/f18",
+   "bipop/f19",
+   "bipop/f20",
+   "bipop/f21",
+   "bipop/f22",
+   "bipop/f23",
+   "bipop/f24",
+   "bipop/cec22_f04",
+   "bipop/cec22_f11",
+   "bipopa/f15",
+   "bipopa/f16",
+   "bipopa/f18",
+   "bipopa/f19",
+   "bipopa/f20",
+   "bipopa/f21",
+   "bipopa/f22",
+   "bipopa/f23",
+   "bipopa/f24",
+   "bipopa/cec22_f07",
+   "bipopa/cec22_f08"
+  ],
+  "sources": [
+   "ppo_res_e10_s{3,4,5}_tf",
+   "ppo_res_lstm_s{3,4,5}_tf",
+   "ppo_ressched_e10_s{3,4,5}_tf"
+  ],
+  "arms": {
+   "rpev": "every knob from the restart-clock tables",
+   "prinev": "in-run knobs from table_in[restart][decision in restart]",
+   "prrsev": "restart-level knobs from table_rs[next restart]"
+  },
+  "restart_cap": 20
+ },
+ "analysis": {
+  "bootstrap_seed": 20261117,
+  "bootstrap_reps": 10000,
+  "resampling_unit": "instance (multi-instance bands), run (CEC'22 official)"
+ }
+}

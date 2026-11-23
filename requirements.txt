@@ -1,0 +1,11 @@
+# Tested with Python 3.12. tensorflow-cpu and cma are the versions the campaigns ran with;
+# the others are the versions the tests and the paper's scripts were last checked with.
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.1
+ioh==0.4.0
+gymnasium==1.4.0
+tensorflow-cpu==2.20.0
+cma==4.5.0
+matplotlib==3.11.2
+pytest==9.2.0

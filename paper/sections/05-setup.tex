@@ -1,0 +1,111 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Engines and Knobs}
+
+Table~\ref{tab:engines} lists the six engines and the knobs a controller sets. Each knob maps an action
+component $z \in [-1, 1]$ to a parameter, and $z = 0$ gives the engine's published default.
+
+\begin{table}[H]
+\caption{Engines, knobs and when each knob is read. In-run knobs are read while a local search is in
+progress; restart-level and structural knobs only when a new run or segment begins.\label{tab:engines}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{lLl}
+\toprule
+\textbf{Engine} & \textbf{Knobs (mapping of $z$)} & \textbf{Read} \\
+\midrule
+UES-CMA-ES & segment budget, UES share of the segment, UES population and threshold schedule
+(start, decay exponent, relative step, step ratio), CMA-ES initial step and population multiplier,
+initial radius, CMA-ES start point (categorical) & segment start \\
+UES-CMA-ES + in-run & the ten above, plus: UES threshold $\times 4^{z}$; CMA-ES step size
+$\times 2^{z}$; CMA-ES stopping tolerances $\times 10^{6z}$ & segment start; checkpoints \\
+BIPOP-CMA-ES, BIPOP-aCMA-ES & step-size kick $\sigma \times 2^{z}$; stopping tolerances $\times 10^{6z}$
+& during a run \\
+ & next run's population $\times 4^{z}$; regime ratio $\times 4^{z}$ & at a restart \\
+L-SHADE, jSO & $p$-best fraction $\times 3^{z}$; shift of the $F$ and $CR$ memories by $0.3z$;
+population-reduction exponent $3^{z}$ & every generation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+BIPOP-CMA-ES is our own implementation of Hansen's scheme \cite{Hansen2009}: the first run uses the
+default population, and later runs alternate between a large regime that doubles the population at
+each restart and a small regime with random smaller populations and step sizes, choosing the small one
+while its spent budget is below the large one's. BIPOP-aCMA-ES has the same restart scheme on pycma
+\cite{pycma}, whose default CMA-ES includes active covariance updates \cite{Jastrebski2006}. L-SHADE
+\cite{Tanabe2014} and jSO \cite{Brest2017} follow their published defaults. UES-CMA-ES, which descends
+from the multi-restart environment of Bolufé-Röhler and Xu \cite{BolufeRohler2026ITOR}, divides its
+budget into segments; each segment runs Unbiased Exploratory Search \cite{TamayoVera2021} and then a
+CMA-ES local search from the best point found, and the controller chooses each segment's knobs before
+it starts. Its in-run version adds checkpoints every 2\% of the total budget inside a segment, from the
+second segment on (Section~\ref{sec:clocks}). With every in-run $z = 0$, a run of the in-run engine is
+identical to the original engine's run, a property the test suite checks.
+
+\subsection{Functions and Cells}
+
+The functions are the ten multimodal BBOB functions f15 to f24 \cite{Hansen2009BBOB} and nine CEC'22
+functions (F2, F4, F6 to F12) \cite{Kumar2022CEC}, all at $D = 20$ with a budget of $10^4 D = 200{,}000$
+evaluations per run. A cell is one engine on one function. The study has 72 cells: 19 for each of the two
+UES-CMA-ES engines, 11 for each BIPOP engine, 11 for L-SHADE and 1 for jSO. The BIPOP, L-SHADE and jSO
+cells of the first campaign are those where a learned controller of that engine existed when the study
+began; campaign 2 added the ten L-SHADE cells on BBOB f15 to f24.
+
+\subsection{Controllers}
+
+All learned controllers are trained with proximal policy optimization \cite{Schulman2017}, three
+training seeds per recipe, and four recipes are used.
+
+\begin{itemize}
+\item \textbf{UES recipe} (UES-CMA-ES, and the same recipe for the in-run engine). A two-layer network of
+width 128 reads features of the latest segments and the run's progress and outputs the ten structural
+knobs; in the in-run engine it also outputs the three in-run knobs, and at a checkpoint it reads
+features of the running UES or CMA-ES search; there, each decision's log-probability counts only the
+knobs that act at that decision. Training: 900 updates of 32 episodes.
+\item \textbf{Residual MLP} (BIPOP, BIPOP-aCMA, L-SHADE, jSO). The action is a tuned constant plus a
+learned residual, clipped to $[-1, 1]$. The network (two layers of 128) reads seven features of the
+run (budget used, recent improvement, success rate, population diversity and fitness spread,
+stagnation), the engine's own state (for the BIPOP engines: step size, population size, restart count
+and condition number; for the DE engines: the means of the $F$ and $CR$ memories and the population
+size) and the last action. The reward is the per-interval decrease of the $\log_{10}$ error, with a
+terminal term when the target is reached. Training: 600 updates of 32 episodes.
+\item \textbf{Residual LSTM.} The same, with a two-layer recurrent policy \cite{Hochreiter1997} of 64
+units.
+\item \textbf{Residual on schedule} (campaign 2). The residual MLP with the base action taken from the
+cell's budget-matched tuned schedule, phase by phase, instead of the tuned constant.
+\end{itemize}
+
+The UES recipes train for 29,088 episodes and the residual recipes for 19,200. A tuning chain uses
+about 4,456 runs, so the budget-matched bars use $k = 6$ chains for the UES recipes and $k = 4$ for the
+residual ones.
+
+\subsection{Tuning}
+
+A tuning chain first tunes a constant: 128 Sobol candidates and the default are screened on 8 runs
+each, and the best 8 are compared on 32 runs. It then tunes a three-phase schedule with CMA-ES over the
+three phases' actions, warm-started from the chain's constant: 30 generations of 12 candidates on 8 runs
+each, the best compared again on 32 runs. Each cell has ten chains with independent tuner seeds, all on
+training-range instances.
+
+\subsection{Instances, Bands and Statistics}
+
+Training and tuning use BBOB instances from a training range and regenerated CEC'22 instances. Replay
+tables and the selection of the budget-matched bars use the extraction band: 60 runs on further
+training-range instances. Every comparison is made on the confirmation band, used by nothing else: for
+BBOB, instances 101 to 150 with two runs each; for CEC'22, the official instance with 60 runs, and a
+second band of regenerated instances 6001 to 6020 with five runs each, reported separately. All arms of
+a cell share the same instances and seeds, which the repository's seed ledger fixes. In total the
+confirmation bands hold 614,880 runs over 5,256 arms.
+
+Section~\ref{sec:validity} gives the statistics: paired differences in mean $R$, 95\% bootstrap
+intervals, and a cell shows an effect when two of the three training seeds agree. Unless stated
+otherwise, results are on the confirmation band; the regenerated CEC'22 band shows few effects in either
+direction and is reported in the repository.
+
+\subsection{Software and Compute}
+
+The engines and controllers are written in Python with NumPy, pycma \cite{pycma} and TensorFlow; BBOB
+functions come from the IOHexperimenter implementation \todo{cite IOHexperimenter, or use COCO
+\cite{Hansen2021COCO}}. The four campaigns ran on the Nibi and Narval clusters of the Digital Research
+Alliance of Canada, roughly 20,000 core-hours in total \todo{confirm from job accounting}. Each
+campaign's code passed a preflight on the cluster (unit tests, an end-to-end run at a small budget and a
+reproducibility check of reference values) before its runs were submitted.

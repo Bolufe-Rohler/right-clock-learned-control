@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper and this repository."
+title: "right-clock-learned-control: code and data for 'On the Right Clock: When Learned Control of Metaheuristics Needs Feedback'"
+authors:
+  - family-names: "Bolufé-Röhler"
+    given-names: "Antonio"
+    orcid: "https://orcid.org/0000-0002-3181-1864"
+    affiliation: "University of Prince Edward Island"
+repository-code: "https://github.com/Bolufe-Rohler/right-clock-learned-control"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-23"
+keywords:
+  - metaheuristics
+  - reinforcement learning
+  - dynamic algorithm configuration
+  - parameter control
+  - CMA-ES
+  - differential evolution

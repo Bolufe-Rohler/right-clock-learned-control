@@ -1,0 +1,90 @@
+\section{Hypotheses and Their History}
+\label{sec:hypotheses}
+
+The study ran as four campaigns on the same protocol (Section~\ref{sec:setup}). The first applied the
+ladder to the learned controllers as they were. Each later campaign tested a hypothesis drawn from the
+campaigns before it, and its predictions, with the script that scores them, were committed to the
+repository before its runs (Table~\ref{tab:history}). Every prediction is reported below as held or
+failed.
+
+\subsection{Campaign 1: Two Families, Two Answers}
+
+The first campaign found that the learned controllers split by engine family. The UES-CMA-ES controller
+showed no feedback gain in any of its 19 cells; its advantage over the tuned bars, where it had one, was
+already present in its median replay. The residual controllers of the BIPOP engines showed feedback in 8
+of 24 cells for the feed-forward policy and 6 for the recurrent one, and never a negative feedback
+gain. The two families differ in many ways, and the hypotheses below try to say which difference
+matters.
+
+\subsection{Hypothesis H: When a Knob Acts}
+
+The first explanation was about the knobs. UES-CMA-ES's knobs are all read when a new segment starts;
+the BIPOP engines have two knobs read while a local CMA-ES run is in progress, a step-size kick and a
+tolerance scale, and two read only when a restart begins, the population scale and the regime ratio.
+L-SHADE and jSO read all four of their knobs at every generation.
+
+\textbf{H.} A learned controller of a restart metaheuristic needs state feedback only through knobs that
+act on a running local search. Knobs read only at a restart can be replaced by an open-loop schedule
+without loss.
+
+The predictions included: replaying the restart-level knobs of a BIPOP policy, with the in-run knobs
+still closed loop, costs nothing (P1a); replaying the in-run knobs loses most of the feedback gain
+(P1b); the decision index explains less of the action variance for in-run knobs, which include all the
+differential evolution knobs, than for restart-level knobs (P2); and a residual policy around a tuned schedule is never below that schedule (P3a). The
+falsifier of P1a was two or more cells per recipe in which replaying the restart-level knobs lost.
+
+\textbf{H failed.} Replaying the restart-level knobs on the decision-count clock lost in five cells for
+the feed-forward policy and two for the recurrent one, which met the falsifier for both. The
+differential evolution policies were the most time-like of all: the decision index explained a median
+of 88\% of their action variance, against about half for the BIPOP policies. P3a held.
+
+\subsection{Hypothesis H$'$: The Right Clock}
+
+The failure pointed elsewhere. In BIPOP, a restart-level knob matters only at the moment a restart
+begins, and restarts happen at times that depend on the run, while the policy decides every 2\% of the
+budget. A policy that sets the next population size when it sees the current run stagnate can be
+open-loop with respect to restarts and still beat a decision-count replay.
+
+\textbf{H$'$.} A learned controller needs state feedback where the engine has state-dependent events that
+the controller's decision clock does not see. A replay indexed by the right event clock recovers what a
+replay indexed by decision count misses.
+
+H$'$ was formed after campaign 2 had been scored, so campaign 2 cannot support it. It was tested twice
+on new runs.
+
+\begin{itemize}
+\item \textbf{Campaign 3} added in-run knobs to UES-CMA-ES, with checkpoints every 2\% of the budget
+inside each segment. This creates the misalignment on purpose in an engine that had shown no feedback:
+the number of checkpoints per segment varies from run to run. H$'$ predicted that apparent feedback
+would appear and that a replay on the segment-and-checkpoint clock would recover it (P5a), that the
+structural knobs replayed on that clock would cost nothing (P5b), and that the in-run knobs would carry
+feedback in some cells but fewer than half (P5c). \textbf{All three held}, P5c on a single cell.
+\item \textbf{Campaign 4} replayed the BIPOP policies of campaigns 1 and 2 on the restart clock. H$'$
+predicted that the restart clock would recover at least half of the feedback gain in most feedback
+cells (P6a), that the restart-level knobs replayed on it would cost nothing (P6b), and that any feedback
+surviving it would be carried by the in-run knobs (P6c). \textbf{P6a held for two of three recipes and
+missed by one cell for the third; P6b failed for all three; P6c held.}
+\end{itemize}
+
+\begin{table}[H]
+\caption{Hypotheses, the campaigns that tested them and the outcome. Commit hashes refer to the
+repository's \texttt{analytics-paper} branch; each predictions file was committed before the runs it
+predicts.\label{tab:history}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\textwidth}{llLl}
+\toprule
+\textbf{Campaign} & \textbf{Tests} & \textbf{Outcome} & \textbf{Predictions commit} \\
+\midrule
+1 & none (the ladder as is) & UES: no feedback; BIPOP family: feedback in 8 and 6 of 24 cells & analysis script before the test stage \\
+2 & H (when a knob acts) & falsified (P1a); P2 failed; P3a held & \texttt{272c1e6} \\
+3 & H$'$ in UES-CMA-ES & P5a, P5b, P5c held & \texttt{b963c19} \\
+4 & H$'$ in BIPOP engines & P6a held for 2 of 3 recipes; P6b failed; P6c held & \texttt{40d1d74} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The result is a weaker but better-supported claim than either hypothesis. The right clock explains most
+of what looks like feedback: no UES-CMA-ES cell kept feedback beyond its event-clock replay, and in the
+BIPOP engines the restart clock explained between 53 and 84\% of it.
+What remains is genuine feedback that no clock reproduces, concentrated in a few function and engine
+pairs, and carried there by both knob groups together (Section~\ref{sec:results}).

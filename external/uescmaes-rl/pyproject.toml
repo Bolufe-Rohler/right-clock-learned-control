@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uescmaes-tf"
+version = "0.2.0"
+description = "Controller-driven UES-CMA-ES restart metaheuristic"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=3.0"]
+
+[project.optional-dependencies]
+# The production CMA-ES.  NumpyCMAES is a verified reference implementation used
+# where pycma is unavailable; PyCMAAdapter is the path for real runs.
+cma = ["cma>=4.0"]
+# Benchmarks.
+# ioh: BBOB + CEC2022.  opfunu: the 28-function CEC'13 (ioh's "CEC2013" is the
+# NICHING suite, not this one -- see suites.py).  cocoex/cocopp: archive parity.
+bench = ["ioh>=0.3.10", "opfunu==1.0.4", "coco-experiment", "cocopp", "setuptools>=68,<81"]
+# TensorFlow/Keras on CPU; tested migration runtime. No TF-Agents/TFP needed.
+rl = ["tensorflow-cpu==2.20.0"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

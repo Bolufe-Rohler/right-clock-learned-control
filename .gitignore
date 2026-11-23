@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# local campaign trees (see slurm/narval/README.md)
+results/
+models/
+state/
+inbox/
+logs/
