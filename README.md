@@ -92,7 +92,8 @@ registered outcome (P6a for the MLP recipe) and left the map of genuine feedback
 `slurm/narval/README.md` gives the commands: setup, a preflight on one node, then stages A
 (tuning), B (training), C (evaluation) and D (analysis) for each campaign. Stage D runs
 `python -m mhrl.analytics --campaign4`, which builds every table in `analytics/results4/`
-from the raw evaluation outputs. The campaigns took roughly 20,000 core-hours.
+from the raw evaluation outputs. The campaigns took about 25,000 core-hours (24,597 by Slurm job
+accounting, including the preflights, the campaign-4 re-run and the release checks).
 
 The tuned inputs the campaigns started from are in `inputs/cells/`; `slurm/narval/00-setup.sh`
 copies them into the run tree. The trained controllers and the raw outputs of every stage (about
