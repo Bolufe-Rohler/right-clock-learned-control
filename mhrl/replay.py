@@ -78,22 +78,37 @@ def restart_count(o):
     return min(int(round(float(o[RESTART_FEATURE]) * RESTART_CAP)), RESTART_CAP)
 
 
+def terminal_restart_count(obs, i, L):
+    """Restart count in run i's terminal observation obs[i, L] (None if not recorded)."""
+    if L < obs.shape[1] and np.all(np.isfinite(obs[i, L])):
+        return restart_count(obs[i, L])
+    return None
+
+
 def event_tables(obs, act64, in_idx, rs_idx):
     """Restart-clock tables (campaign 4, 2026-11-20) from a source's extraction runs.
-    obs: [N, T+1, d] observations (decision t sees obs[:, t]); act64: [N, T, A] applied actions.
+    obs: [N, T+1, d] observations (decision t sees obs[:, t]; obs[:, T] is the terminal one);
+    act64: [N, T, A] applied actions.
     table_in[r][c] = median over runs of the in-run knobs at the c-th decision of restart r;
     table_rs[k] = median over runs of the restart-level knobs in effect when restart k began
-    (the action of the last decision before it); restart counts capped at RESTART_CAP."""
+    (the action of the last decision before it); restart counts capped at RESTART_CAP.
+
+    2026-11-23 (found in external review): a restart that begins after a run's last decision
+    is visible only in the terminal observation. It now enters table_rs too; before, its
+    restart-level setting was missing, and the replay played the previous restart's."""
     cells, rs = {}, {}
     for i, a in enumerate(unpad(act64)):
+        L = len(a)
         r_prev, c = None, 0
-        rt = [restart_count(obs[i, t]) for t in range(len(a))]
-        for t in range(len(a)):
+        rt = [restart_count(obs[i, t]) for t in range(L)]
+        for t in range(L):
             c = 0 if rt[t] != r_prev else c + 1
             r_prev = rt[t]
             cells.setdefault((rt[t], c), []).append(a[t][in_idx])
-        for k in range(1, max(rt) + 1 if rt else 1):
-            before = [t for t in range(len(a)) if rt[t] < k]
+        r_end = terminal_restart_count(obs, i, L)
+        top = max(rt + ([r_end] if r_end is not None else [])) if rt else 0
+        for k in range(1, top + 1):
+            before = [t for t in range(L) if rt[t] < k]
             if before:
                 rs.setdefault(k, []).append(a[before[-1]][rs_idx])
     table_in = {}

@@ -10,14 +10,15 @@ component $z \in [-1, 1]$ to a parameter, and $z = 0$ gives the engine's publish
 \caption{Engines, knobs and when each knob is read. In-run knobs are read while a local search is in
 progress; restart-level and structural knobs only when a new run or segment begins.\label{tab:engines}}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\begin{tabularx}{\textwidth}{lLl}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}L>{\raggedright\arraybackslash}p{2.2cm}}
 \toprule
 \textbf{Engine} & \textbf{Knobs (mapping of $z$)} & \textbf{Read} \\
 \midrule
-UES-CMA-ES & segment budget, UES share of the segment, UES population and threshold schedule
-(start, decay exponent, relative step, step ratio), CMA-ES initial step and population multiplier,
-initial radius, CMA-ES start point (categorical) & segment start \\
-UES-CMA-ES + in-run & the ten above, plus: UES threshold $\times 4^{z}$; CMA-ES step size
+UES-CMA-ES & nine continuous: segment budget (share of the remaining budget), UES share of the
+segment, threshold start and decay exponent, relative step, step ratio, CMA-ES initial step and
+population multiplier, initial radius; one categorical: the initial CMA-ES covariance (retained,
+identity, or estimated from the UES population) & segment start \\
+UES-CMA-ES + in-run & the same, plus: UES threshold $\times 4^{z}$; CMA-ES step size
 $\times 2^{z}$; CMA-ES stopping tolerances $\times 10^{6z}$ & segment start; checkpoints \\
 BIPOP-CMA-ES, BIPOP-aCMA-ES & step-size kick $\sigma \times 2^{z}$; stopping tolerances $\times 10^{6z}$
 & during a run \\
@@ -39,7 +40,11 @@ budget into segments; each segment runs Unbiased Exploratory Search \cite{Tamayo
 CMA-ES local search from the best point found, and the controller chooses each segment's knobs before
 it starts. Its in-run version adds checkpoints every 2\% of the total budget inside a segment, from the
 second segment on (Section~\ref{sec:clocks}). With every in-run $z = 0$, a run of the in-run engine is
-identical to the original engine's run, a property the test suite checks.
+identical to the original engine's run, a property the test suite checks. For every engine except
+UES-CMA-ES's structural knobs, $z = 0$ is the reference configuration (the multipliers are $1$ and the
+shifts $0$). The structural knobs map $z \in [-1, 1]$ onto each knob's range, so $z = 0$ is the middle of
+the range, not the reference; the segment budget, for example, decodes to $0.31$ of the remaining
+budget, while the reference uses $0.08$.
 
 \subsection{Functions and Cells}
 
@@ -48,7 +53,18 @@ functions (F2, F4, F6 to F12) \cite{Kumar2022CEC}, all at $D = 20$ with a budget
 evaluations per run. A cell is one engine on one function. The study has 72 cells: 19 for each of the two
 UES-CMA-ES engines, 11 for each BIPOP engine, 11 for L-SHADE and 1 for jSO. The BIPOP, L-SHADE and jSO
 cells of the first campaign are those where a learned controller of that engine existed when the study
-began; campaign 2 added the ten L-SHADE cells on BBOB f15 to f24.
+began; campaign 2 added the ten L-SHADE cells on BBOB f15 to f24. The cells are therefore a convenience
+sample, not a balanced design: the DE engines are represented by 11 L-SHADE cells and a single jSO cell.
+Every controller and every tuned bar is a specialist, trained or tuned for its own cell's function and
+evaluated on new instances of that function.
+
+CEC'22 functions are scored, as in the competition, by the error relative to the official optimum value
+(the bias); every function, the compositions F9 to F12 included, has zero error at its official
+optimum. The search range is $[-100, 100]^D$: a point outside it is evaluated at its projection onto the
+box, plus the squared distance to the box, so no infeasible point can score better than a feasible one.
+BBOB functions are evaluated as defined, on all of $\mathbb{R}^D$ (several include the suite's own
+boundary penalty), with the search box $[-5, 5]^D$. The DE engines repair candidates into the box before
+evaluating them.
 
 \subsection{Controllers}
 
@@ -76,7 +92,12 @@ cell's budget-matched tuned schedule, phase by phase, instead of the tuned const
 
 The UES recipes train for 29,088 episodes and the residual recipes for 19,200. A tuning chain uses
 about 4,456 runs, so the budget-matched bars use $k = 6$ chains for the UES recipes and $k = 4$ for the
-residual ones.
+residual ones. The match counts runs: one training episode and one tuning run each spend one full budget
+of objective calls. It does not count core-hours (a policy's forward passes cost extra) or the cost of
+deploying the result. The residual MLP's constant base is the constant of tuner chain t0; the schedule
+base of the residual on schedule is the budget-matched schedule, selected from four chains on the
+extraction band. The two residual recipes therefore differ in how much tuning selected their base, as
+well as in the base's shape.
 
 \subsection{Tuning}
 
@@ -94,7 +115,10 @@ training-range instances. Every comparison is made on the confirmation band, use
 BBOB, instances 101 to 150 with two runs each; for CEC'22, the official instance with 60 runs, and a
 second band of regenerated instances 6001 to 6020 with five runs each, reported separately. All arms of
 a cell share the same instances and seeds, which the repository's seed ledger fixes. In total the
-confirmation bands hold 614,880 runs over 5,256 arms.
+confirmation bands hold 614,880 runs over 5,256 arms: 466,080 on the main confirmation band and 148,800
+on the regenerated CEC'22 band. The extraction instances come from the training range, with new run
+seeds; the official CEC'22 instance is reused with new seeds; the regenerated band supplies new
+instances.
 
 Section~\ref{sec:validity} gives the statistics: paired differences in mean $R$, 95\% bootstrap
 intervals, and a cell shows an effect when two of the three training seeds agree. Unless stated
@@ -104,8 +128,7 @@ direction and is reported in the repository.
 \subsection{Software and Compute}
 
 The engines and controllers are written in Python with NumPy, pycma \cite{pycma} and TensorFlow; BBOB
-functions come from the IOHexperimenter implementation \todo{cite IOHexperimenter, or use COCO
-\cite{Hansen2021COCO}}. The four campaigns ran on the Nibi and Narval clusters of the Digital Research
+functions come from IOHexperimenter \cite{deNobel2024IOH}. The four campaigns ran on the Nibi and Narval clusters of the Digital Research
 Alliance of Canada, roughly 20,000 core-hours in total \todo{confirm from job accounting}. Each
 campaign's code passed a preflight on the cluster (unit tests, an end-to-end run at a small budget and a
 reproducibility check of reference values) before its runs were submitted.

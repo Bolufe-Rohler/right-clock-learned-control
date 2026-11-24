@@ -4,15 +4,17 @@
 Whether a learned controller of a metaheuristic needs feedback depends, for the most part, on the
 clock used to replay it. Across six engines, 72 cells and four campaigns with predictions committed in
 advance, replaying a policy on the engine's own events left no feedback in UES-CMA-ES and explained
-between 53 and 84\% of the apparent feedback in the two BIPOP engines. A hypothesis based on when a knob
+between 55 and 83\% of the apparent feedback in the two BIPOP engines. A hypothesis based on when a knob
 is read failed. Genuine feedback remained in four cells, Schwefel's function on both BIPOP engines and
 Katsuura's and Rastrigin's functions on BIPOP-CMA-ES, set by how the engine's restart mechanics meet the
-landscape rather than by the controller. Where feedback is needed, learning it as a correction around a
-stored schedule worked better than learning it around a constant.
+landscape rather than by the controller. Beating its own replay did not always make a policy the right
+thing to deploy: on Rastrigin's function a tuned schedule did better. Where feedback did pay, learning it
+as a correction around a stored schedule was the best recipe tested.
 
 Replay on event clocks is cheap: it needs the policy's recorded actions and a test that one run is
-reproduced exactly. It tells a designer which strategies can be stored as tables of actions indexed by
-the engine's events, and which need a learned policy at run time. Three extensions follow: replays on
-combined clocks for controllers built around schedules, the same analysis on dynamic problems where
-feedback should matter most, and libraries of event-indexed schedules as the stored form of what learned
-controllers discover.
+reproduced exactly, including a run whose last event comes after the last decision. With a tolerance
+fixed in advance, it sorts each cell into three outcomes: a stored table of actions indexed by the
+engine's events is acceptable, the learned policy is materially better, or the data cannot yet tell.
+Three extensions follow: replays on combined clocks for controllers built around schedules, the same
+analysis on dynamic problems where feedback should matter most, and libraries of event-indexed
+schedules as the stored form of what learned controllers discover.

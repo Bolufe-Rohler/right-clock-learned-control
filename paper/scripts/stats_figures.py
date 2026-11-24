@@ -194,6 +194,90 @@ tex += ["\\bottomrule", "\\end{tabular}"]
 (OUT / "map.tex").write_text("\n".join(tex) + "\n")
 lines.append("\n## Map: cells with genuine feedback " + str({k: v for k, v in cnt.items() if v[0]}))
 
+# ---------------------------------------------------------------- revision (2026-11-24)
+lines.append("\n## Revision numbers (2026-11-24; after the restart-clock correction)")
+for rec in ("ppo_res_e10", "ppo_res_lstm", "ppo_ressched_e10"):
+    fb_all, fe_all = view("feedback_det", rec, algos=BIP), view("feedback_event_det", rec, algos=BIP)
+    m1, m2 = fb_all["mean"].mean(), fe_all["mean"].mean()
+    lines.append(f"- all {len(fb_all)} BIPOP cells, {rec}: mean feedback {m1:.3f} -> beyond restart clock "
+                 f"{m2:.3f}; explained {1 - m2 / m1:.1%}")
+
+# three outcomes per cell x recipe on the engine's own clock (post hoc tolerances)
+DELTAS = (0.05, 0.10, 0.25)
+oc = []
+for algo, (comp, recs) in RULE.items():
+    for rec in recs:
+        d = g[(g.comparison == comp) & (g.recipe == rec) & (g.algo == algo)]
+        for cell, x in d.groupby("cell"):
+            oc.append({"cell": cell, "algo": algo, "recipe": rec, "pos": int((x.dR_lo > 0).sum()),
+                       **{f"acc{dl}": int((x.dR_hi < dl).sum()) for dl in DELTAS}})
+oc = pd.DataFrame(oc)
+oc_rows = []
+for dl in DELTAS:
+    acc, better = oc[f"acc{dl}"] >= 2, oc.pos >= 2
+    per = oc.assign(A=acc).groupby("cell").A.agg(["any", "all"])
+    row = {"delta": dl, "comparisons": len(oc), "acceptable": int(acc.sum()),
+           "policy_better": int((better & ~acc).sum()), "unresolved": int((~better & ~acc).sum()),
+           "better_but_within": int((better & acc).sum()), "cells_any": int(per["any"].sum()),
+           "cells_all": int(per["all"].sum()), "cells": len(per)}
+    oc_rows.append(row)
+    lines.append(f"- tolerance {dl:.2f} decades ({10 ** dl:.2f}x): of {row['comparisons']} cell x recipe "
+                 f"comparisons, table acceptable {row['acceptable']}, policy better {row['policy_better']}, "
+                 f"unresolved {row['unresolved']} (significantly better yet within tolerance: "
+                 f"{row['better_but_within']}); cells with a table acceptable for some recipe "
+                 f"{row['cells_any']}, for every recipe {row['cells_all']} of {row['cells']}")
+tol = ["\\begin{tabular}{rcccc}", "\\toprule",
+       "\\textbf{Tolerance} & \\textbf{Table acceptable} & \\textbf{Policy better} & \\textbf{Unresolved} & "
+       "\\textbf{Cells, any recipe} \\\\", "\\midrule"]
+for r in oc_rows:
+    tol.append(f"{r['delta']:.2f} decades ({10 ** r['delta']:.2f}$\\times$) & {r['acceptable']} & "
+               f"{r['policy_better']} & {r['unresolved']} & {r['cells_any']} of {r['cells']} \\\\")
+tol += ["\\bottomrule", "\\end{tabular}"]
+(OUT / "tolerance.tex").write_text("\n".join(tol) + "\n")
+
+# per-seed effects in the featured cells
+for cell, rec, comp in (("bipop_f23_d20", "ppo_ressched_e10", "feedback_event_det"),
+                        ("bipop_f23_d20", "ppo_ressched_e10", "vs_bar_det"),
+                        ("bipop_f15_d20", "ppo_res_e10", "feedback_event_det"),
+                        ("bipop_f15_d20", "ppo_res_e10", "vs_bar_det"),
+                        ("bipop_f20_d20", "ppo_res_e10", "feedback_event_det"),
+                        ("bipopa_f20_d20", "ppo_res_e10", "feedback_event_det")):
+    x = g[(g.cell == cell) & (g.recipe == rec) & (g.comparison == comp)].sort_values("training_seed")
+    lines.append(f"- {short(cell)} {rec} {comp}: mean dR {x.dR.mean():+.3f}, dSuccess {x.dSuccess.mean():+.3f}; "
+                 "per seed " + ", ".join(f"{a:+.3f} [{lo:+.3f}, {hi:+.3f}]"
+                                         for a, lo, hi in zip(x.dR, x.dR_lo, x.dR_hi)))
+
+# the residual on a schedule against its base, and against the residual on a constant
+vs = view("vs_schedule_det", "ppo_ressched_e10", cells=X3)
+lines.append(f"- ressched vs its base schedule: cells up {int(vs.show_pos.sum())}, down {int(vs.show_neg.sum())}; "
+             f"cell means < 0: {int((vs['mean'] < 0).sum())} of {len(vs)}; lowest {vs['mean'].min():+.3f} "
+             f"({short(vs['mean'].idxmin())})")
+c_x3 = costs[(costs.recipe == "ppo_res_e10") & costs.cell.isin(X3)]
+lines.append(f"- constant base = tuner chain t0 ('static'); the budget-matched constant is t0 in "
+             f"{int((c_x3.R1bm == 'static').sum())} of {len(c_x3)} X3 cells")
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from mhrl.analytics import bootstrap  # noqa: E402
+runs = pd.read_csv(R / "runs.csv.gz")
+lines.append("- runs by band: " + ", ".join(f"{b} {n:,}" for b, n in runs.band.value_counts().items())
+             + f"; total {len(runs):,}")
+rc = runs[runs.band == "confirmation"]
+dc = []
+for cell in X3:
+    x = rc[rc.cell == cell]
+    for s in (3, 4, 5):
+        a = x[x.label == f"ppo_ressched_e10_s{s}_tf"].set_index(["iid", "seed"])
+        b = x[x.label == f"ppo_res_e10_s{s}_tf"].set_index(["iid", "seed"])
+        j = a.merge(b, left_index=True, right_index=True, suffixes=("_a", "_b"))
+        m, (lo, hi), _, _ = bootstrap(list(j.index), (j.R_a - j.R_b).to_numpy(),
+                                      (j.solved_a - j.solved_b).to_numpy(), f"{cell}/ressched_vs_e10/s{s}")
+        dc.append({"cell": cell, "seed": s, "dR": m, "lo": lo, "hi": hi})
+dc = pd.DataFrame(dc)
+dcv = dc.groupby("cell").agg(pos=("lo", lambda v: int((v > 0).sum())), neg=("hi", lambda v: int((v < 0).sum())),
+                             mean=("dR", "mean"))
+lines.append(f"- ressched minus res_e10 (same runs, same seed label), {len(dcv)} cells: mean {dcv['mean'].mean():+.3f}; "
+             f"cells up {int((dcv.pos >= 2).sum())}, down {int((dcv.neg >= 2).sum())}")
+
 # ---------------------------------------------------------------- figures
 plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": False,
                      "axes.spines.right": False, "axes.edgecolor": "#52514e",
@@ -208,11 +292,20 @@ specs = [("ppo_g12", U, "UES-CMA-ES controller", BLUE, "o"),
 for rec, cells, lab, col, mk in specs:
     d = view("discovery", rec, cells=cells)
     f = view("feedback_det", rec, cells=cells)
-    j = d.join(f, lsuffix="_d", rsuffix="_f")
+    j = d.merge(f, left_index=True, right_index=True, suffixes=("_d", "_f"))
     ax.scatter(j["mean_d"], j["mean_f"], s=22, marker=mk, facecolor=col, edgecolor="#fcfcfb",
                linewidth=0.8, label=lab, zorder=3)
 ax.axhline(0, color="#b5b3ad", lw=0.8, zorder=1)
 ax.axvline(0, color="#b5b3ad", lw=0.8, zorder=1)
+lo_, hi_ = ax.get_xlim()
+xx = np.linspace(lo_, hi_, 2)
+ax.plot(xx, -xx, color="#52514e", lw=0.9, ls=(0, (4, 3)), zorder=2)
+ax.set_xlim(lo_, hi_)
+ax.text(hi_, -hi_, "  R4 = R2", ha="left", va="center", fontsize=7, color="#52514e", clip_on=False)
+d_e, f_e = view("discovery", "ppo_res_e10")["mean"], view("feedback_det", "ppo_res_e10")["mean"]
+for cell, txt in (("bipop_f23_d20", "BIPOP f23 Katsuura"), ("bipop_f15_d20", "BIPOP f15 Rastrigin")):
+    ax.annotate(txt, xy=(d_e[cell], f_e[cell]), xytext=(8, 6), textcoords="offset points", fontsize=7,
+                color="#0b0b0b", arrowprops={"arrowstyle": "-", "color": "#52514e", "lw": 0.6})
 ax.set_xlabel("Discovery credit, R3a $-$ R2 (decades)")
 ax.set_ylabel("Feedback gain, R4 $-$ R3a (decades)")
 ax.legend(frameon=False, loc="upper right")
@@ -238,13 +331,17 @@ for ax, (rec, cells, title) in zip(axes, panels):
     ax.scatter(fi[order], y, s=24, facecolor="#fcfcfb", edgecolor=BLUE, lw=1.2, zorder=2,
                label="vs decision-count replay")
     ax.scatter(fe[order], y, s=24, facecolor=ORANGE, edgecolor="#fcfcfb", lw=0.8, zorder=3,
-               label="vs event-clock replay")
+               label="vs event-clock replay (mean)")
+    seeds = g[(g.comparison == "feedback_event_det") & (g.recipe == rec) & g.cell.isin(order)]
+    ax.scatter(seeds.dR, [list(order).index(c) for c in seeds.cell], s=6, color=ORANGE, alpha=0.55,
+               lw=0, zorder=2, label="vs event-clock replay (each seed)")
+    survive = set(view("feedback_event_det", rec, cells=cells).query("show_pos").index)
     ax.set_yticks(y)
     ax.set_yticklabels([short(c).replace("ues13 ", "").replace("bipopa ", "aCMA ").replace("bipop ", "")
-                        for c in order])
+                        + (" *" if c in survive else "") for c in order])
     ax.axvline(0, color="#b5b3ad", lw=0.8, zorder=0)
     ax.set_title(title, fontsize=8, loc="left")
-axes[0].legend(frameon=False, loc="lower right", fontsize=7)
+axes[1].legend(frameon=False, loc="lower right", fontsize=6.5)
 axes[-1].set_xlabel("Policy minus replay, mean R (decades)")
 fig.tight_layout()
 fig.savefig(FIG / "clock.pdf")

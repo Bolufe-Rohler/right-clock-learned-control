@@ -30,6 +30,7 @@ def test_event_tables_synthetic():
     np.testing.assert_allclose([r[0] for r in tin["1"]], [0.3, 0.4])
     np.testing.assert_allclose([r[0] for r in tin["2"]], [0.5])
     assert trs[1][0] == -0.2 and trs[2][0] == -0.4   # value in effect when restart k began
+    assert len(trs) == 3
     ev_ = {}
     o = {"clock": "event", "in_idx": [0, 1], "rs_idx": [2, 3], "table_in": tin, "table_rs": trs}
     a = replay.apply_override(np.zeros(4), o, 0, _obs([1])[0], ev_)
@@ -98,3 +99,89 @@ def test_restart_clock_exact_with_many_restarts(algo):
     O2, A2, curve2, info2 = run(rep)
     assert curve2 == curve and info2["log_err"] == info["log_err"]
     np.testing.assert_array_equal(A2[:, g["in"]], A[:, g["in"]])
+
+
+def test_event_tables_restart_after_last_decision():
+    """2026-11-23 (external review): a restart that begins after the last decision is seen only
+    in the terminal observation; its restart-level setting (the last action's) must be in the
+    table, so that the replay's last decision plays it."""
+    obs = _obs([0, 0, 1, 1, 2])[None]                  # 4 decisions; restart 2 after the last
+    act = np.zeros((1, 4, 4))
+    act[0, :, 2] = [0.1, -0.5, 0.7, 0.9]
+    tin, trs = replay.event_tables(obs, act, [0, 1], [2, 3])
+    assert [r[0] for r in trs] == [np.median(act[0, :, 2]), -0.5, 0.9]
+    o = {"clock": "event", "in_idx": [0, 1], "rs_idx": [2, 3], "table_in": tin, "table_rs": trs}
+    ev_ = {}
+    for t, r in enumerate([0, 0, 1, 1]):
+        a = replay.apply_override(np.zeros(4), o, t, _obs([r])[0], ev_)
+    assert a[2] == 0.9                                 # the last decision plays restart 2's value
+
+
+@pytest.mark.parametrize("algo", ["bipop", "bipopa"])
+def test_restart_clock_restart_level_knobs_at_every_restart(algo):
+    """Engine level: find a source run with a restart after its last decision; replayed from its
+    own tables, the restart-level knobs in force when each restart begins, the last included,
+    equal the source's."""
+    from mhrl.env import Episode
+
+    def run(act_fn, seed):
+        ep = Episode(algo, 16, 1, 20, seed, 1500, 50)
+        o = ep.reset()
+        O, A, done, t, ev_ = [o], [], False, 0, {}
+        while not done:
+            a = act_fn(t, o, ev_)
+            o, _, done, info = ep.step(a)
+            O.append(o); A.append(np.asarray(a, float)); t += 1
+        return np.array(O), np.array(A)
+
+    def src(t, o, ev_):
+        u = np.random.default_rng([1, t]).uniform(-1, 1, 4)
+        return np.array([0.3 * u[0], 0.6 + 0.1 * u[1], u[2], u[3]])
+    g = KNOB_GROUPS[algo]
+    for seed in range(1, 21):
+        O, A = run(src, seed)
+        if replay.restart_count(O[-1]) > replay.restart_count(O[-2]):
+            break
+    else:
+        pytest.skip("no source run with a restart after its last decision")
+    tin, trs = replay.event_tables(O[None], A[None], g["in"], g["rs"])
+    ov = {"clock": "event", "in_idx": g["in"], "rs_idx": g["rs"], "table_in": tin,
+          "table_rs": trs}
+
+    def rep(t, o, ev_):
+        other = np.random.default_rng([2, t]).uniform(-1, 1, 4)
+        return replay.apply_override(other, ov, t, o, ev_)
+    O2, A2 = run(rep, seed)
+    rt = [replay.restart_count(x) for x in O]
+    for k in range(1, rt[-1] + 1):
+        t_k = max(t for t in range(len(A)) if rt[t] < k)
+        np.testing.assert_array_equal(A2[t_k, g["rs"]], A[t_k, g["rs"]])
+
+
+def _rs_table(counts_per_run, rs_per_run):
+    """event_tables on padded synthetic runs: counts include the terminal observation."""
+    T = max(len(c) for c in counts_per_run)
+    obs = np.full((len(counts_per_run), T, 12), np.nan, np.float32)
+    act = np.full((len(counts_per_run), T - 1, 4), np.nan)
+    for i, (c, r) in enumerate(zip(counts_per_run, rs_per_run)):
+        obs[i, :len(c)] = _obs(c)
+        act[i, :len(r)] = 0.0
+        act[i, :len(r), 2] = r
+    return replay.event_tables(obs, act, [0, 1], [2, 3])[1]
+
+
+def test_event_tables_several_restarts_after_last_decision():
+    trs = _rs_table([[0, 1, 1, 3]], [[0.1, 0.2, 0.3]])
+    assert [r[0] for r in trs][1:] == [0.1, 0.3, 0.3]   # restarts 2 and 3 both began under a[2]
+
+
+def test_event_tables_runs_of_different_lengths():
+    # run 0: 3 decisions, a restart after the last; run 1: 1 decision (NaN-padded), then restart 1
+    trs = _rs_table([[0, 0, 0, 1], [0, 1]], [[0.1, 0.2, 0.3], [0.7]])
+    assert trs[1][0] == np.median([0.3, 0.7]) and len(trs) == 2
+
+
+def test_event_tables_restart_cap():
+    c = [18, 19, 20, 20]                                   # counts saturate at RESTART_CAP
+    trs = _rs_table([c], [[0.1, 0.2, 0.3]])
+    assert len(trs) == replay.RESTART_CAP + 1 and trs[20][0] == 0.2

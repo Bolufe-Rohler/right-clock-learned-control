@@ -18,11 +18,11 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | discovery | ppo_ressched_e10 | confirmation_regen | 18 | 0 | 1 |
 | event_clock | ppo_g13 | confirmation | 57 | 11 | 2 |
 | event_clock | ppo_g13 | confirmation_regen | 27 | 4 | 1 |
-| event_clock | ppo_res_e10 | confirmation | 66 | 17 | 2 |
+| event_clock | ppo_res_e10 | confirmation | 66 | 16 | 2 |
 | event_clock | ppo_res_e10 | confirmation_regen | 12 | 3 | 0 |
 | event_clock | ppo_res_lstm | confirmation | 66 | 20 | 2 |
 | event_clock | ppo_res_lstm | confirmation_regen | 12 | 4 | 1 |
-| event_clock | ppo_ressched_e10 | confirmation | 66 | 18 | 3 |
+| event_clock | ppo_ressched_e10 | confirmation | 66 | 17 | 3 |
 | event_clock | ppo_ressched_e10 | confirmation_regen | 12 | 2 | 0 |
 | feedback_det | ppo_g12 | confirmation | 57 | 5 | 2 |
 | feedback_det | ppo_g12 | confirmation_regen | 27 | 5 | 1 |
@@ -36,11 +36,11 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | feedback_det | ppo_ressched_e10 | confirmation_regen | 18 | 1 | 0 |
 | feedback_event_det | ppo_g13 | confirmation | 57 | 4 | 2 |
 | feedback_event_det | ppo_g13 | confirmation_regen | 27 | 3 | 1 |
-| feedback_event_det | ppo_res_e10 | confirmation | 66 | 11 | 0 |
+| feedback_event_det | ppo_res_e10 | confirmation | 66 | 11 | 1 |
 | feedback_event_det | ppo_res_e10 | confirmation_regen | 12 | 0 | 0 |
-| feedback_event_det | ppo_res_lstm | confirmation | 66 | 9 | 3 |
+| feedback_event_det | ppo_res_lstm | confirmation | 66 | 11 | 2 |
 | feedback_event_det | ppo_res_lstm | confirmation_regen | 12 | 2 | 1 |
-| feedback_event_det | ppo_ressched_e10 | confirmation | 66 | 12 | 3 |
+| feedback_event_det | ppo_ressched_e10 | confirmation | 66 | 12 | 4 |
 | feedback_event_det | ppo_ressched_e10 | confirmation_regen | 12 | 0 | 1 |
 | feedback_sampled | ppo_g12 | confirmation | 57 | 3 | 4 |
 | feedback_sampled | ppo_g12 | confirmation_regen | 27 | 3 | 0 |
@@ -86,11 +86,11 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | partial_rs_det | ppo_ressched_e10 | confirmation_regen | 12 | 1 | 0 |
 | partial_rs_event_det | ppo_g13 | confirmation | 57 | 2 | 2 |
 | partial_rs_event_det | ppo_g13 | confirmation_regen | 27 | 2 | 0 |
-| partial_rs_event_det | ppo_res_e10 | confirmation | 66 | 13 | 3 |
+| partial_rs_event_det | ppo_res_e10 | confirmation | 66 | 13 | 2 |
 | partial_rs_event_det | ppo_res_e10 | confirmation_regen | 12 | 0 | 0 |
-| partial_rs_event_det | ppo_res_lstm | confirmation | 66 | 9 | 2 |
+| partial_rs_event_det | ppo_res_lstm | confirmation | 66 | 11 | 2 |
 | partial_rs_event_det | ppo_res_lstm | confirmation_regen | 12 | 1 | 0 |
-| partial_rs_event_det | ppo_ressched_e10 | confirmation | 66 | 15 | 0 |
+| partial_rs_event_det | ppo_ressched_e10 | confirmation | 66 | 12 | 1 |
 | partial_rs_event_det | ppo_ressched_e10 | confirmation_regen | 12 | 3 | 1 |
 | partial_rs_sampled | ppo_g13 | confirmation | 57 | 11 | 2 |
 | partial_rs_sampled | ppo_g13 | confirmation_regen | 27 | 1 | 1 |
@@ -1868,15 +1868,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.92 | 7.35 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.99 | 7.92 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.75 | 6.21 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.29 | 2.72 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.30 | 5.98 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.44 | 5.72 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.31 | 3.18 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.25 | 5.56 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.46 | 5.74 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.86 | 6.87 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.98 | 7.84 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.89 | 7.28 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.94 | 7.82 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.94 | 7.58 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.89 | 7.12 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.91 | 7.28 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.31 | 4.50 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.30 | 4.79 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.14 | 4.76 |
@@ -1886,9 +1886,9 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsyk | prrsyk_ppo_ressched_e10_s3_tf | 0.84 | 7.17 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s4_tf | 0.89 | 7.26 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s5_tf | 0.70 | 6.03 |
-| R3ev | rpev_ppo_res_e10_s3_tf | 0.66 | 5.90 |
-| R3ev | rpev_ppo_res_e10_s4_tf | 0.33 | 5.39 |
-| R3ev | rpev_ppo_res_e10_s5_tf | 0.52 | 6.44 |
+| R3ev | rpev_ppo_res_e10_s3_tf | 0.64 | 5.93 |
+| R3ev | rpev_ppo_res_e10_s4_tf | 0.41 | 5.62 |
+| R3ev | rpev_ppo_res_e10_s5_tf | 0.51 | 6.45 |
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.95 | 7.68 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.89 | 7.55 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.88 | 7.33 |
@@ -1978,18 +1978,18 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_e10 | -0.54 / -1.38* / -1.71* |
 | vs_schedule_sampled | ppo_res_lstm | -0.59* / -0.05 / -0.25 |
 | vs_schedule_sampled | ppo_ressched_e10 | -0.08 / +0.07 / -0.08 |
-| event_clock | ppo_res_e10 | +2.86* / -0.27 / +1.43* |
+| event_clock | ppo_res_e10 | +2.89* / -0.04 / +1.43* |
 | event_clock | ppo_res_lstm | +1.21* / +0.35 / +0.05 |
 | event_clock | ppo_ressched_e10 | +0.41 / -0.21 / +1.06* |
-| feedback_event_det | ppo_res_e10 | +0.92* / +1.35* / -0.26 |
+| feedback_event_det | ppo_res_e10 | +0.89* / +1.11* / -0.26 |
 | feedback_event_det | ppo_res_lstm | -0.93* / +0.21 / +0.34 |
 | feedback_event_det | ppo_ressched_e10 | +0.16 / +0.37* / +0.25 |
 | partial_in_event_det | ppo_res_e10 | +1.28* / +1.13* / +0.02 |
 | partial_in_event_det | ppo_res_lstm | -0.94* / +0.13 / +0.32 |
 | partial_in_event_det | ppo_ressched_e10 | +0.58* / +0.12 / +0.08 |
-| partial_rs_event_det | ppo_res_e10 | +4.10* / +0.76* / +0.46 |
+| partial_rs_event_det | ppo_res_e10 | +3.63* / +1.18* / +0.44 |
 | partial_rs_event_det | ppo_res_lstm | -0.12 / -0.08 / +0.40 |
-| partial_rs_event_det | ppo_ressched_e10 | +0.10 / +0.34 / +0.48 |
+| partial_rs_event_det | ppo_ressched_e10 | +0.10 / +0.34 / +0.32 |
 
 ## bipop_f16_d20 (Weierstrass), confirmation
 
@@ -2072,13 +2072,13 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.75 | 7.42 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.85 | 7.29 |
 | PRrsev | prrsev_ppo_res_e10_s4_tf | 0.83 | 7.16 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.88 | 7.41 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.84 | 7.29 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.79 | 7.03 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.85 | 7.26 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.83 | 7.22 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.77 | 6.91 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.80 | 7.21 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.66 | 7.19 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.62 | 7.21 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.71 | 7.22 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.66 | 7.21 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.66 | 7.49 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.67 | 7.03 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.89 | 7.45 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.76 | 7.00 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.79 | 7.01 |
@@ -2094,7 +2094,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.82 | 7.07 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.84 | 7.30 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.77 | 6.93 |
-| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.68 | 7.30 |
+| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.68 | 7.35 |
 | R3ev | rpev_ppo_ressched_e10_s4_tf | 0.79 | 7.24 |
 | R3ev | rpev_ppo_ressched_e10_s5_tf | 0.94 | 7.91 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.60 | 5.76 |
@@ -2182,16 +2182,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_ressched_e10 | +0.13 / +0.07 / +0.38 |
 | event_clock | ppo_res_e10 | +0.31 / +0.73* / +0.60* |
 | event_clock | ppo_res_lstm | +0.79* / +0.46 / +0.61* |
-| event_clock | ppo_ressched_e10 | +0.55* / +0.32 / +1.05* |
+| event_clock | ppo_ressched_e10 | +0.59* / +0.32 / +1.05* |
 | feedback_event_det | ppo_res_e10 | -0.15 / -0.26 / +0.29 |
 | feedback_event_det | ppo_res_lstm | +0.22 / +0.08 / -0.10 |
-| feedback_event_det | ppo_ressched_e10 | +0.02 / -0.01 / -0.55* |
+| feedback_event_det | ppo_ressched_e10 | -0.02 / -0.01 / -0.55* |
 | partial_in_event_det | ppo_res_e10 | -0.15 / -0.20 / +0.29 |
 | partial_in_event_det | ppo_res_lstm | +0.15 / +0.25 / -0.10 |
 | partial_in_event_det | ppo_ressched_e10 | +0.03 / -0.05 / -0.52* |
-| partial_rs_event_det | ppo_res_e10 | -0.08 / -0.16 / +0.20 |
-| partial_rs_event_det | ppo_res_lstm | +0.01 / +0.34 / -0.38 |
-| partial_rs_event_det | ppo_ressched_e10 | +0.14 / +0.03 / +0.14 |
+| partial_rs_event_det | ppo_res_e10 | -0.08 / -0.16 / +0.36 |
+| partial_rs_event_det | ppo_res_lstm | +0.07 / +0.47 / -0.38 |
+| partial_rs_event_det | ppo_ressched_e10 | +0.12 / -0.26 / +0.33 |
 
 ## bipop_f18_d20 (Schaffers1000), confirmation
 
@@ -2474,15 +2474,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.00 | 1.03 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | 1.05 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | 1.04 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 0.94 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.89 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 0.96 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.90 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | 0.91 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 1.03 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | 0.97 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | 1.00 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 1.02 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | 0.96 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 0.98 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | 1.00 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | 0.97 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | 0.98 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.00 | 0.86 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.00 | 0.93 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.00 | 0.88 |
@@ -2499,8 +2499,8 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | 0.97 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.00 | 1.04 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.00 | 1.01 |
-| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.00 | 0.99 |
-| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.00 | 1.04 |
+| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.00 | 1.00 |
+| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.00 | 1.03 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.00 | 0.86 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.00 | 0.92 |
 | R1p | rpmean_ppo_res_e10_s5_tf | 0.00 | 0.99 |
@@ -2586,16 +2586,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_ressched_e10 | -0.00 / -0.01 / +0.05 |
 | event_clock | ppo_res_e10 | +0.08* / -0.03 / -0.08* |
 | event_clock | ppo_res_lstm | +0.14* / -0.03 / +0.11* |
-| event_clock | ppo_ressched_e10 | +0.04 / -0.04 / +0.06* |
+| event_clock | ppo_ressched_e10 | +0.05 / -0.04 / +0.06 |
 | feedback_event_det | ppo_res_e10 | -0.01 / -0.03 / +0.08* |
 | feedback_event_det | ppo_res_lstm | +0.04 / -0.02 / -0.04 |
-| feedback_event_det | ppo_ressched_e10 | +0.00 / +0.06 / +0.04 |
+| feedback_event_det | ppo_ressched_e10 | +0.00 / +0.06 / +0.05 |
 | partial_in_event_det | ppo_res_e10 | +0.01 / -0.02 / +0.08* |
 | partial_in_event_det | ppo_res_lstm | +0.04 / -0.04 / -0.02 |
 | partial_in_event_det | ppo_ressched_e10 | -0.01 / -0.00 / +0.07 |
-| partial_rs_event_det | ppo_res_e10 | -0.03 / +0.03 / +0.05 |
-| partial_rs_event_det | ppo_res_lstm | +0.03 / -0.03 / +0.01 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.01 / +0.06 / +0.11* |
+| partial_rs_event_det | ppo_res_e10 | -0.05 / +0.02 / +0.05 |
+| partial_rs_event_det | ppo_res_lstm | +0.03 / -0.03 / +0.04 |
+| partial_rs_event_det | ppo_ressched_e10 | +0.03 / +0.06 / +0.10* |
 
 ## bipop_f20_d20 (Schwefel), confirmation
 
@@ -2677,10 +2677,10 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | 0.37 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | 0.22 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 0.30 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.39 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.42 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | 0.28 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.10 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | 0.32 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | 0.31 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | -0.04 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 0.05 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.03 |
@@ -2788,16 +2788,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_ressched_e10 | +0.17* / +0.12* / +0.07* |
 | event_clock | ppo_res_e10 | +0.02 / +0.03 / +0.04 |
 | event_clock | ppo_res_lstm | +0.14* / +0.00 / +0.02 |
-| event_clock | ppo_ressched_e10 | +0.08* / +0.10* / +0.15* |
+| event_clock | ppo_ressched_e10 | +0.09* / +0.10* / +0.15* |
 | feedback_event_det | ppo_res_e10 | +0.34* / +0.36* / +0.35* |
 | feedback_event_det | ppo_res_lstm | +0.19* / +0.33* / +0.20* |
 | feedback_event_det | ppo_ressched_e10 | +0.30* / +0.21* / +0.05 |
 | partial_in_event_det | ppo_res_e10 | +0.34* / +0.36* / +0.36* |
 | partial_in_event_det | ppo_res_lstm | +0.20* / +0.34* / +0.21* |
 | partial_in_event_det | ppo_ressched_e10 | +0.29* / +0.34* / +0.22* |
-| partial_rs_event_det | ppo_res_e10 | +0.04 / +0.01 / +0.09* |
+| partial_rs_event_det | ppo_res_e10 | +0.04 / -0.03 / +0.09* |
 | partial_rs_event_det | ppo_res_lstm | +0.24* / +0.08 / +0.31* |
-| partial_rs_event_det | ppo_ressched_e10 | +0.34* / +0.40* / +0.36* |
+| partial_rs_event_det | ppo_ressched_e10 | +0.34* / +0.39* / +0.36* |
 
 ## bipop_f21_d20 (Gallagher101), confirmation
 
@@ -2878,15 +2878,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.80 | 6.47 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.86 | 6.89 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.82 | 6.57 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.84 | 6.77 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.90 | 7.21 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.83 | 6.67 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.79 | 6.38 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.87 | 6.97 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.80 | 6.41 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.85 | 6.80 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.84 | 6.73 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.88 | 7.05 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.84 | 6.80 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.87 | 6.95 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.80 | 6.42 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.80 | 6.42 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.80 | 6.40 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.83 | 6.70 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.83 | 6.66 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.86 | 6.89 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.87 | 7.03 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.83 | 6.73 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.79 | 6.37 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.82 | 6.64 |
@@ -2896,15 +2896,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsyk | prrsyk_ppo_ressched_e10_s3_tf | 0.80 | 6.48 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s4_tf | 0.82 | 6.57 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s5_tf | 0.82 | 6.56 |
-| R3ev | rpev_ppo_res_e10_s3_tf | 0.81 | 6.49 |
-| R3ev | rpev_ppo_res_e10_s4_tf | 0.84 | 6.72 |
+| R3ev | rpev_ppo_res_e10_s3_tf | 0.82 | 6.57 |
+| R3ev | rpev_ppo_res_e10_s4_tf | 0.83 | 6.64 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.85 | 6.81 |
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.83 | 6.65 |
-| R3ev | rpev_ppo_res_lstm_s4_tf | 0.81 | 6.48 |
-| R3ev | rpev_ppo_res_lstm_s5_tf | 0.83 | 6.65 |
-| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.83 | 6.65 |
-| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.88 | 7.04 |
-| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.81 | 6.48 |
+| R3ev | rpev_ppo_res_lstm_s4_tf | 0.80 | 6.40 |
+| R3ev | rpev_ppo_res_lstm_s5_tf | 0.82 | 6.57 |
+| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.82 | 6.57 |
+| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.86 | 6.88 |
+| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.86 | 6.87 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.81 | 6.49 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.86 | 6.92 |
 | R1p | rpmean_ppo_res_e10_s5_tf | 0.79 | 6.31 |
@@ -2988,18 +2988,18 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_e10 | +0.39 / -0.02 / -0.58 |
 | vs_schedule_sampled | ppo_res_lstm | +0.22 / -0.49 / +0.06 |
 | vs_schedule_sampled | ppo_ressched_e10 | -0.10 / +0.23 / +0.63* |
-| event_clock | ppo_res_e10 | -0.47 / -0.16 / -0.19 |
-| event_clock | ppo_res_lstm | -0.07 / -0.45 / -0.15 |
-| event_clock | ppo_ressched_e10 | -0.07 / +0.71* / -0.25 |
-| feedback_event_det | ppo_res_e10 | +0.64 / -0.00 / -0.01 |
-| feedback_event_det | ppo_res_lstm | -0.15 / +0.48 / +0.08 |
-| feedback_event_det | ppo_ressched_e10 | +0.48 / +0.08 / +0.57 |
+| event_clock | ppo_res_e10 | -0.39 / -0.24 / -0.19 |
+| event_clock | ppo_res_lstm | -0.07 / -0.54 / -0.23 |
+| event_clock | ppo_ressched_e10 | -0.15 / +0.56* / +0.15 |
+| feedback_event_det | ppo_res_e10 | +0.56 / +0.08 / -0.01 |
+| feedback_event_det | ppo_res_lstm | -0.15 / +0.57* / +0.16 |
+| feedback_event_det | ppo_ressched_e10 | +0.56 / +0.24 / +0.17 |
 | partial_in_event_det | ppo_res_e10 | +0.24 / -0.08 / +0.23 |
 | partial_in_event_det | ppo_res_lstm | -0.64* / +0.40 / -0.47 |
 | partial_in_event_det | ppo_ressched_e10 | +0.47 / +0.50 / +0.55* |
-| partial_rs_event_det | ppo_res_e10 | +0.36 / -0.49 / +0.13 |
-| partial_rs_event_det | ppo_res_lstm | +0.11 / -0.00 / +0.32 |
-| partial_rs_event_det | ppo_ressched_e10 | +0.33 / +0.40 / -0.00 |
+| partial_rs_event_det | ppo_res_e10 | +0.33 / -0.23 / +0.38 |
+| partial_rs_event_det | ppo_res_lstm | +0.07 / +0.57 / +0.02 |
+| partial_rs_event_det | ppo_ressched_e10 | +0.47 / +0.23 / +0.01 |
 
 ## bipop_f22_d20 (Gallagher21), confirmation
 
@@ -3283,14 +3283,14 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.29 | 4.59 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.42 | 5.43 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.06 | 2.61 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.07 | 2.58 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.10 | 3.16 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.08 | 2.93 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.08 | 2.74 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.06 | 2.74 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.16 | 4.36 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.10 | 3.01 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.30 | 4.38 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.06 | 3.19 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.06 | 2.79 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.06 | 2.71 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.07 | 2.68 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.03 | 2.66 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.16 | 4.56 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.11 | 3.16 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.26 | 4.07 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.18 | 3.48 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.13 | 3.19 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.13 | 3.25 |
@@ -3301,14 +3301,14 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsyk | prrsyk_ppo_ressched_e10_s4_tf | 0.28 | 4.61 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s5_tf | 0.33 | 5.35 |
 | R3ev | rpev_ppo_res_e10_s3_tf | 0.09 | 2.75 |
-| R3ev | rpev_ppo_res_e10_s4_tf | 0.10 | 3.12 |
-| R3ev | rpev_ppo_res_e10_s5_tf | 0.07 | 2.94 |
-| R3ev | rpev_ppo_res_lstm_s3_tf | 0.08 | 2.61 |
-| R3ev | rpev_ppo_res_lstm_s4_tf | 0.02 | 2.26 |
-| R3ev | rpev_ppo_res_lstm_s5_tf | 0.06 | 2.58 |
-| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.17 | 3.20 |
-| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.12 | 3.05 |
-| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.20 | 3.43 |
+| R3ev | rpev_ppo_res_e10_s4_tf | 0.05 | 2.53 |
+| R3ev | rpev_ppo_res_e10_s5_tf | 0.07 | 2.97 |
+| R3ev | rpev_ppo_res_lstm_s3_tf | 0.07 | 2.55 |
+| R3ev | rpev_ppo_res_lstm_s4_tf | 0.03 | 2.23 |
+| R3ev | rpev_ppo_res_lstm_s5_tf | 0.06 | 2.55 |
+| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.20 | 3.47 |
+| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.16 | 3.27 |
+| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.19 | 3.28 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.04 | 2.36 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.06 | 2.67 |
 | R1p | rpmean_ppo_res_e10_s5_tf | 0.05 | 2.46 |
@@ -3392,18 +3392,18 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_e10 | +0.14 / -0.08 / +0.86* |
 | vs_schedule_sampled | ppo_res_lstm | -0.20 / -0.60* / +0.27 |
 | vs_schedule_sampled | ppo_ressched_e10 | +1.61* / +1.52* / +2.22* |
-| event_clock | ppo_res_e10 | +0.41* / +0.89* / +0.30 |
-| event_clock | ppo_res_lstm | -0.04 / -0.55* / -0.27 |
-| event_clock | ppo_ressched_e10 | -0.64 / -1.02* / -0.57 |
-| feedback_event_det | ppo_res_e10 | +1.44* / +0.94* / +1.33* |
-| feedback_event_det | ppo_res_lstm | +0.92* / +0.87* / +0.99* |
-| feedback_event_det | ppo_ressched_e10 | +1.94* / +1.70* / +1.92* |
+| event_clock | ppo_res_e10 | +0.41* / +0.30 / +0.33 |
+| event_clock | ppo_res_lstm | -0.10 / -0.59* / -0.30 |
+| event_clock | ppo_ressched_e10 | -0.38 / -0.80* / -0.71 |
+| feedback_event_det | ppo_res_e10 | +1.44* / +1.52* / +1.30* |
+| feedback_event_det | ppo_res_lstm | +0.99* / +0.91* / +1.02* |
+| feedback_event_det | ppo_ressched_e10 | +1.68* / +1.48* / +2.07* |
 | partial_in_event_det | ppo_res_e10 | +0.38 / +0.79* / +0.88* |
 | partial_in_event_det | ppo_res_lstm | +0.93* / +0.88* / +0.76* |
 | partial_in_event_det | ppo_ressched_e10 | +1.03* / +0.69* / +1.62* |
-| partial_rs_event_det | ppo_res_e10 | +1.58* / +1.47* / +1.11* |
-| partial_rs_event_det | ppo_res_lstm | +0.60* / +0.40 / +0.84* |
-| partial_rs_event_det | ppo_ressched_e10 | +0.79* / +1.73* / +0.98* |
+| partial_rs_event_det | ppo_res_e10 | +1.58* / +0.86* / +1.49* |
+| partial_rs_event_det | ppo_res_lstm | +0.83* / +0.46 / +0.91* |
+| partial_rs_event_det | ppo_ressched_e10 | +0.59 / +1.58* / +1.28* |
 
 ## bipop_f24_d20 (LunacekBiRastrigin), confirmation
 
@@ -3484,15 +3484,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.00 | -0.91 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | -0.85 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | -0.94 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | -0.90 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | -0.89 |
 | PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | -0.86 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | -0.83 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | -0.84 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | -0.87 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | -0.89 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | -0.94 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | -0.88 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.87 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | -0.89 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | -0.85 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.90 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | -0.87 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.00 | -0.93 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.00 | -0.84 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.00 | -0.92 |
@@ -3506,7 +3506,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.00 | -0.87 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.00 | -0.86 |
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | -0.87 |
-| R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | -0.89 |
+| R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | -0.88 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.00 | -0.89 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.00 | -0.93 |
 | R3ev | rpev_ppo_ressched_e10_s4_tf | 0.00 | -0.94 |
@@ -3595,7 +3595,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_lstm | +0.06 / -0.03 / -0.03 |
 | vs_schedule_sampled | ppo_ressched_e10 | +0.02 / -0.01 / -0.06 |
 | event_clock | ppo_res_e10 | -0.04 / -0.02 / +0.03 |
-| event_clock | ppo_res_lstm | -0.04 / -0.01 / -0.01 |
+| event_clock | ppo_res_lstm | -0.04 / -0.00 / -0.01 |
 | event_clock | ppo_ressched_e10 | -0.04 / -0.08* / +0.05 |
 | feedback_event_det | ppo_res_e10 | +0.05 / +0.03 / +0.02 |
 | feedback_event_det | ppo_res_lstm | +0.01 / +0.05 / +0.04 |
@@ -3603,9 +3603,9 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | partial_in_event_det | ppo_res_e10 | -0.03 / +0.01 / +0.05 |
 | partial_in_event_det | ppo_res_lstm | -0.02 / +0.02 / +0.02 |
 | partial_in_event_det | ppo_ressched_e10 | +0.05 / +0.05 / -0.06 |
-| partial_rs_event_det | ppo_res_e10 | +0.05 / +0.01 / -0.01 |
-| partial_rs_event_det | ppo_res_lstm | +0.01 / +0.06 / +0.09* |
-| partial_rs_event_det | ppo_ressched_e10 | -0.01 / +0.00 / -0.08 |
+| partial_rs_event_det | ppo_res_e10 | +0.04 / +0.01 / -0.01 |
+| partial_rs_event_det | ppo_res_lstm | +0.01 / +0.05 / +0.09* |
+| partial_rs_event_det | ppo_ressched_e10 | -0.04 / +0.03 / -0.09* |
 
 ## bipop_cec22_f04_d20 (CEC22-StepRastrigin), confirmation
 
@@ -3689,8 +3689,8 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.08 | 1.21 |
 | PRrsev | prrsev_ppo_res_e10_s4_tf | 0.18 | 1.62 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.23 | 2.33 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.47 | 3.66 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.13 | 1.41 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.32 | 2.47 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.13 | 1.22 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.17 | 2.29 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.03 | 2.99 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.22 | 3.97 |
@@ -3806,7 +3806,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | partial_in_event_det | ppo_res_lstm | +0.13 / -0.59 / -1.21* |
 | partial_in_event_det | ppo_ressched_e10 | +0.48 / +0.10 / -0.15 |
 | partial_rs_event_det | ppo_res_e10 | +0.46 / -0.53 / -1.21* |
-| partial_rs_event_det | ppo_res_lstm | -0.66 / +2.27* / +0.76 |
+| partial_rs_event_det | ppo_res_lstm | +0.53 / +2.47* / +0.76 |
 | partial_rs_event_det | ppo_ressched_e10 | +1.90* / +1.20* / +0.51 |
 
 ## bipop_cec22_f04_d20 (CEC22-StepRastrigin), confirmation_regen
@@ -3891,8 +3891,8 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.19 | 2.36 |
 | PRrsev | prrsev_ppo_res_e10_s4_tf | 0.16 | 1.92 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.13 | 1.74 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.44 | 3.46 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.21 | 2.22 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.43 | 3.38 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.16 | 1.76 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.24 | 3.44 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.02 | 2.37 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.25 | 4.84 |
@@ -3909,7 +3909,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_e10_s3_tf | 0.20 | 1.92 |
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.12 | 1.73 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.16 | 1.77 |
-| R3ev | rpev_ppo_res_lstm_s3_tf | 0.29 | 2.25 |
+| R3ev | rpev_ppo_res_lstm_s3_tf | 0.29 | 2.38 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.21 | 2.23 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.46 | 4.10 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.39 | 5.29 |
@@ -3999,16 +3999,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_lstm | -2.56* / -1.86* / -2.09* |
 | vs_schedule_sampled | ppo_ressched_e10 | -0.14 / -0.58 / -0.70 |
 | event_clock | ppo_res_e10 | +0.29 / +1.45* / +1.04* |
-| event_clock | ppo_res_lstm | -0.81 / -1.86* / -0.27 |
+| event_clock | ppo_res_lstm | -0.68 / -1.86* / -0.27 |
 | event_clock | ppo_ressched_e10 | -0.18 / +0.76 / +0.27 |
 | feedback_event_det | ppo_res_e10 | +0.13 / -0.04 / +0.00 |
-| feedback_event_det | ppo_res_lstm | +1.63* / +1.09* / -0.47 |
+| feedback_event_det | ppo_res_lstm | +1.50* / +1.09* / -0.47 |
 | feedback_event_det | ppo_ressched_e10 | -0.03 / +0.35 / +0.98 |
 | partial_in_event_det | ppo_res_e10 | -0.20 / +0.13 / -0.09 |
 | partial_in_event_det | ppo_res_lstm | +0.69 / +0.30 / -0.41 |
 | partial_in_event_det | ppo_ressched_e10 | +0.13 / -0.22 / +1.43* |
 | partial_rs_event_det | ppo_res_e10 | -0.31 / -0.23 / +0.04 |
-| partial_rs_event_det | ppo_res_lstm | +0.42 / +1.10* / +0.19 |
+| partial_rs_event_det | ppo_res_lstm | +0.50 / +1.56* / +0.19 |
 | partial_rs_event_det | ppo_ressched_e10 | +2.90* / +0.86* / +1.18* |
 
 ## bipop_cec22_f11_d20 (CEC22-CF06), confirmation
@@ -4090,15 +4090,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.68 | 6.76 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.42 | 6.94 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.75 | 7.52 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.82 | 7.50 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.82 | 6.76 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.75 | 6.68 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.75 | 7.05 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.85 | 6.88 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.87 | 6.92 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.85 | 7.41 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.80 | 6.98 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.85 | 6.93 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.80 | 6.84 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.73 | 6.88 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.83 | 7.33 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.83 | 7.09 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.87 | 7.52 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.55 | 7.35 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.85 | 7.76 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.77 | 7.16 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.83 | 7.27 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.80 | 6.86 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.67 | 6.39 |
@@ -4108,13 +4108,13 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsyk | prrsyk_ppo_ressched_e10_s3_tf | 0.77 | 7.00 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s4_tf | 0.57 | 6.72 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s5_tf | 0.65 | 6.17 |
-| R3ev | rpev_ppo_res_e10_s3_tf | 0.78 | 6.67 |
-| R3ev | rpev_ppo_res_e10_s4_tf | 0.75 | 6.53 |
-| R3ev | rpev_ppo_res_e10_s5_tf | 0.88 | 7.18 |
+| R3ev | rpev_ppo_res_e10_s3_tf | 0.80 | 6.69 |
+| R3ev | rpev_ppo_res_e10_s4_tf | 0.77 | 6.70 |
+| R3ev | rpev_ppo_res_e10_s5_tf | 0.88 | 7.35 |
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.75 | 6.80 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.78 | 7.40 |
-| R3ev | rpev_ppo_res_lstm_s5_tf | 0.93 | 7.46 |
-| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.62 | 6.50 |
+| R3ev | rpev_ppo_res_lstm_s5_tf | 0.92 | 7.30 |
+| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.63 | 6.52 |
 | R3ev | rpev_ppo_ressched_e10_s4_tf | 0.47 | 6.93 |
 | R3ev | rpev_ppo_ressched_e10_s5_tf | 0.40 | 7.04 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.87 | 6.65 |
@@ -4200,18 +4200,18 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_e10 | -0.13 / +0.73 / +0.69 |
 | vs_schedule_sampled | ppo_res_lstm | +1.17* / +0.55 / +0.75 |
 | vs_schedule_sampled | ppo_ressched_e10 | +1.31* / +1.23* / +0.42 |
-| event_clock | ppo_res_e10 | -0.02 / -0.54 / +0.07 |
-| event_clock | ppo_res_lstm | -0.29 / +0.91 / +1.04 |
-| event_clock | ppo_ressched_e10 | -0.75 / +0.27 / +0.07 |
-| feedback_event_det | ppo_res_e10 | +0.26 / +0.67 / -0.96 |
-| feedback_event_det | ppo_res_lstm | +0.21 / +0.02 / -0.23 |
-| feedback_event_det | ppo_ressched_e10 | +0.71 / +0.50 / +0.32 |
+| event_clock | ppo_res_e10 | -0.00 / -0.37 / +0.24 |
+| event_clock | ppo_res_lstm | -0.29 / +0.91 / +0.87 |
+| event_clock | ppo_ressched_e10 | -0.73 / +0.27 / +0.07 |
+| feedback_event_det | ppo_res_e10 | +0.24 / +0.50 / -1.13* |
+| feedback_event_det | ppo_res_lstm | +0.21 / +0.02 / -0.07 |
+| feedback_event_det | ppo_ressched_e10 | +0.70 / +0.50 / +0.32 |
 | partial_in_event_det | ppo_res_e10 | +0.16 / +1.04 / -0.27 |
 | partial_in_event_det | ppo_res_lstm | -0.22 / +0.17 / +0.28 |
 | partial_in_event_det | ppo_ressched_e10 | +0.09 / +0.59 / +0.08 |
-| partial_rs_event_det | ppo_res_e10 | -0.57 / +0.44 / -0.46 |
-| partial_rs_event_det | ppo_res_lstm | -0.05 / +0.54 / +0.32 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.19 / +0.08 / -0.40 |
+| partial_rs_event_det | ppo_res_e10 | -0.05 / +0.27 / -0.62 |
+| partial_rs_event_det | ppo_res_lstm | +0.12 / +0.10 / +0.14 |
+| partial_rs_event_det | ppo_ressched_e10 | -0.31 / +0.08 / +0.20 |
 
 ## bipop_cec22_f11_d20 (CEC22-CF06), confirmation_regen
 
@@ -4292,15 +4292,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.71 | 6.22 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.51 | 6.02 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.68 | 5.73 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.70 | 5.72 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.78 | 6.34 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.69 | 5.71 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.72 | 5.97 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.77 | 5.87 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.71 | 5.55 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.69 | 6.14 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.70 | 5.80 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.74 | 5.78 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.68 | 5.66 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.70 | 6.06 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.73 | 5.75 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.72 | 5.75 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.70 | 6.17 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.55 | 5.94 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.71 | 6.20 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.65 | 5.36 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.58 | 5.02 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.69 | 5.05 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.63 | 5.60 |
@@ -4310,12 +4310,12 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsyk | prrsyk_ppo_ressched_e10_s3_tf | 0.67 | 5.67 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s4_tf | 0.61 | 6.55 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s5_tf | 0.63 | 5.71 |
-| R3ev | rpev_ppo_res_e10_s3_tf | 0.70 | 5.71 |
+| R3ev | rpev_ppo_res_e10_s3_tf | 0.69 | 5.61 |
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.76 | 6.42 |
-| R3ev | rpev_ppo_res_e10_s5_tf | 0.74 | 5.75 |
+| R3ev | rpev_ppo_res_e10_s5_tf | 0.75 | 5.85 |
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.76 | 5.93 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.74 | 6.03 |
-| R3ev | rpev_ppo_res_lstm_s5_tf | 0.75 | 5.47 |
+| R3ev | rpev_ppo_res_lstm_s5_tf | 0.72 | 5.27 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.63 | 5.92 |
 | R3ev | rpev_ppo_ressched_e10_s4_tf | 0.56 | 6.04 |
 | R3ev | rpev_ppo_ressched_e10_s5_tf | 0.45 | 5.79 |
@@ -4402,18 +4402,18 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_e10 | -0.18 / +0.56 / -0.54 |
 | vs_schedule_sampled | ppo_res_lstm | -0.23 / -0.32 / +0.01 |
 | vs_schedule_sampled | ppo_ressched_e10 | +0.40 / +0.63 / +0.68* |
-| event_clock | ppo_res_e10 | +0.03 / +0.88 / +0.10 |
-| event_clock | ppo_res_lstm | +0.06 / +0.50 / +0.53 |
+| event_clock | ppo_res_e10 | -0.07 / +0.88 / +0.20 |
+| event_clock | ppo_res_lstm | +0.06 / +0.50 / +0.33 |
 | event_clock | ppo_ressched_e10 | -0.29 / +0.73* / -0.26 |
-| feedback_event_det | ppo_res_e10 | -0.46 / -0.05 / -0.11 |
-| feedback_event_det | ppo_res_lstm | +0.04 / -0.25 / -0.11 |
+| feedback_event_det | ppo_res_e10 | -0.36 / -0.05 / -0.22 |
+| feedback_event_det | ppo_res_lstm | +0.04 / -0.25 / +0.09 |
 | feedback_event_det | ppo_ressched_e10 | -0.29 / -0.15 / -0.02 |
 | partial_in_event_det | ppo_res_e10 | -0.59 / +0.65 / +0.69 |
 | partial_in_event_det | ppo_res_lstm | +0.01 / -0.03 / -0.74 |
 | partial_in_event_det | ppo_ressched_e10 | +0.00 / +0.10 / -0.18 |
-| partial_rs_event_det | ppo_res_e10 | -0.47 / +0.03 / -0.08 |
-| partial_rs_event_det | ppo_res_lstm | -0.00 / -0.10 / -0.20 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.51 / -0.04 / -0.43 |
+| partial_rs_event_det | ppo_res_e10 | -0.55 / +0.59 / -0.03 |
+| partial_rs_event_det | ppo_res_lstm | -0.09 / +0.03 / -0.40 |
+| partial_rs_event_det | ppo_ressched_e10 | -0.54 / -0.04 / +0.41 |
 
 ## bipopa_f15_d20 (RastriginRotated), confirmation
 
@@ -4494,13 +4494,13 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.91 | 7.28 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.90 | 7.19 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.66 | 5.16 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.47 | 4.50 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.41 | 3.94 |
 | PRrsev | prrsev_ppo_res_e10_s4_tf | 0.15 | 3.06 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.57 | 5.41 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.46 | 5.09 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.79 | 6.50 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.62 | 5.08 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.14 | 4.05 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.60 | 4.85 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.14 | 4.03 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.59 |
 | PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.95 | 7.83 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.38 | 5.07 |
@@ -4512,7 +4512,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsyk | prrsyk_ppo_ressched_e10_s3_tf | 0.83 | 6.67 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s4_tf | 0.65 | 5.22 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s5_tf | 0.68 | 5.45 |
-| R3ev | rpev_ppo_res_e10_s3_tf | 0.56 | 4.89 |
+| R3ev | rpev_ppo_res_e10_s3_tf | 0.56 | 4.87 |
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.52 | 4.12 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.54 | 4.94 |
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.69 | 5.49 |
@@ -4604,18 +4604,18 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_e10 | -2.74* / -2.37* / -2.85* |
 | vs_schedule_sampled | ppo_res_lstm | -2.95* / -1.84* / -3.12* |
 | vs_schedule_sampled | ppo_ressched_e10 | -0.08 / -0.07 / -0.11 |
-| event_clock | ppo_res_e10 | +3.42* / +2.33* / +0.59 |
+| event_clock | ppo_res_e10 | +3.40* / +2.33* / +0.59 |
 | event_clock | ppo_res_lstm | +3.21* / +0.22 / +1.66* |
 | event_clock | ppo_ressched_e10 | +1.58* / +0.09 / +3.38* |
-| feedback_event_det | ppo_res_e10 | +0.74 / +1.06 / +0.87 |
+| feedback_event_det | ppo_res_e10 | +0.77 / +1.06 / +0.87 |
 | feedback_event_det | ppo_res_lstm | -0.87 / -0.36 / -0.36 |
 | feedback_event_det | ppo_ressched_e10 | +0.24 / -0.16 / -0.16 |
 | partial_in_event_det | ppo_res_e10 | +0.10 / +0.54 / +0.87 |
 | partial_in_event_det | ppo_res_lstm | -0.35 / -0.14 / -0.39 |
 | partial_in_event_det | ppo_ressched_e10 | +0.69* / +2.77* / +0.66* |
-| partial_rs_event_det | ppo_res_e10 | +1.13 / +2.12* / +0.40 |
-| partial_rs_event_det | ppo_res_lstm | -0.47 / -1.06* / -0.68 |
-| partial_rs_event_det | ppo_ressched_e10 | +3.47* / +7.79* / -0.07 |
+| partial_rs_event_det | ppo_res_e10 | +1.69* / +2.12* / +0.40 |
+| partial_rs_event_det | ppo_res_lstm | -0.47 / -1.06* / -0.45 |
+| partial_rs_event_det | ppo_ressched_e10 | +3.49* / +7.79* / -0.07 |
 
 ## bipopa_f16_d20 (Weierstrass), confirmation
 
@@ -4697,11 +4697,11 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.89 | 7.61 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.79 | 7.36 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.77 | 7.20 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.68 | 7.22 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.66 | 7.24 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.13 | 6.26 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.83 | 7.15 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.79 | 6.89 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.80 | 7.04 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.81 | 6.93 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.78 | 7.00 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.88 | 7.64 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.80 | 7.49 |
 | PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.73 | 7.24 |
@@ -4815,8 +4815,8 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | partial_in_event_det | ppo_res_e10 | +0.17 / +0.03 / +0.20 |
 | partial_in_event_det | ppo_res_lstm | +0.19 / +0.59* / +0.46 |
 | partial_in_event_det | ppo_ressched_e10 | +0.21 / +0.10 / -0.36* |
-| partial_rs_event_det | ppo_res_e10 | +0.15 / +0.10 / +1.08* |
-| partial_rs_event_det | ppo_res_lstm | +0.27 / +0.40 / -0.34 |
+| partial_rs_event_det | ppo_res_e10 | +0.15 / +0.08 / +1.08* |
+| partial_rs_event_det | ppo_res_lstm | +0.27 / +0.35 / -0.31 |
 | partial_rs_event_det | ppo_ressched_e10 | -0.25 / -0.07 / -0.02 |
 
 ## bipopa_f18_d20 (Schaffers1000), confirmation
@@ -5100,15 +5100,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.00 | 0.92 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | 0.96 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | 1.06 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 1.02 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.99 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | 1.01 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.98 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 1.00 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 1.01 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | 0.99 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.90 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | 0.98 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | 1.04 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 0.94 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | 1.06 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 0.95 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | 0.98 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | 0.98 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | 1.01 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.00 | 0.98 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.00 | 0.94 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.00 | 0.96 |
@@ -5121,7 +5121,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_e10_s3_tf | 0.00 | 0.98 |
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.00 | 1.01 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.00 | 0.99 |
-| R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | 0.95 |
+| R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | 0.92 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | 1.01 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.00 | 1.05 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.00 | 1.05 |
@@ -5211,17 +5211,17 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_lstm | -0.04 / +0.05 / -0.03 |
 | vs_schedule_sampled | ppo_ressched_e10 | +0.01 / -0.03 / +0.02 |
 | event_clock | ppo_res_e10 | +0.02 / +0.04 / +0.04 |
-| event_clock | ppo_res_lstm | +0.18* / +0.04 / +0.03 |
+| event_clock | ppo_res_lstm | +0.15* / +0.04 / +0.03 |
 | event_clock | ppo_ressched_e10 | +0.14* / -0.07 / +0.04 |
 | feedback_event_det | ppo_res_e10 | +0.01 / -0.06 / +0.00 |
-| feedback_event_det | ppo_res_lstm | +0.05 / -0.04 / -0.04 |
+| feedback_event_det | ppo_res_lstm | +0.08* / -0.04 / -0.03 |
 | feedback_event_det | ppo_ressched_e10 | -0.02 / +0.12* / -0.05 |
 | partial_in_event_det | ppo_res_e10 | +0.01 / -0.06 / -0.00 |
 | partial_in_event_det | ppo_res_lstm | +0.11* / -0.05 / -0.01 |
 | partial_in_event_det | ppo_ressched_e10 | +0.05 / +0.10 / -0.04 |
-| partial_rs_event_det | ppo_res_e10 | -0.03 / -0.04 / -0.02 |
-| partial_rs_event_det | ppo_res_lstm | +0.02 / -0.01 / -0.02 |
-| partial_rs_event_det | ppo_ressched_e10 | +0.10* / +0.05 / +0.03 |
+| partial_rs_event_det | ppo_res_e10 | -0.01 / -0.05 / -0.00 |
+| partial_rs_event_det | ppo_res_lstm | +0.10* / -0.01 / -0.04 |
+| partial_rs_event_det | ppo_ressched_e10 | +0.09 / +0.05 / +0.00 |
 
 ## bipopa_f20_d20 (Schwefel), confirmation
 
@@ -5302,14 +5302,14 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.03 | 0.75 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.05 | 0.89 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.02 | 0.70 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 0.16 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.02 | 0.66 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.03 | 1.07 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.02 | 0.74 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.03 | 0.63 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.02 | 0.67 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.03 | 1.14 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.64 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | 0.76 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | 0.38 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 0.28 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | 0.14 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | 0.13 |
 | PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.04 | 0.85 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.02 | 0.58 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.09 | 1.21 |
@@ -5321,7 +5321,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsyk | prrsyk_ppo_ressched_e10_s4_tf | 0.01 | 0.55 |
 | PRrsyk | prrsyk_ppo_ressched_e10_s5_tf | 0.02 | 0.72 |
 | R3ev | rpev_ppo_res_e10_s3_tf | 0.00 | 0.33 |
-| R3ev | rpev_ppo_res_e10_s4_tf | 0.00 | 0.39 |
+| R3ev | rpev_ppo_res_e10_s4_tf | 0.00 | 0.36 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.03 | 0.58 |
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | 0.51 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | 0.31 |
@@ -5412,18 +5412,18 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_e10 | +1.12* / +1.12* / +0.60* |
 | vs_schedule_sampled | ppo_res_lstm | +0.54* / +0.52* / +0.33* |
 | vs_schedule_sampled | ppo_ressched_e10 | +0.48* / +0.68* / +0.45* |
-| event_clock | ppo_res_e10 | -0.34* / -0.12 / +0.28* |
-| event_clock | ppo_res_lstm | +0.09* / +0.13* / +0.33* |
-| event_clock | ppo_ressched_e10 | -0.02 / +0.03 / -0.11 |
-| feedback_event_det | ppo_res_e10 | +0.41* / +0.92* / +0.08 |
-| feedback_event_det | ppo_res_lstm | +0.36* / +0.50* / -0.02 |
+| event_clock | ppo_res_e10 | -0.35* / -0.15 / +0.28* |
+| event_clock | ppo_res_lstm | +0.10* / +0.13* / +0.34* |
+| event_clock | ppo_ressched_e10 | -0.01 / +0.03 / -0.11 |
+| feedback_event_det | ppo_res_e10 | +0.42* / +0.95* / +0.08 |
+| feedback_event_det | ppo_res_lstm | +0.35* / +0.50* / -0.03 |
 | feedback_event_det | ppo_ressched_e10 | +0.52* / +0.33* / +0.47* |
 | partial_in_event_det | ppo_res_e10 | +0.32* / +0.94* / +0.35* |
 | partial_in_event_det | ppo_res_lstm | +0.29* / +0.46* / +0.18* |
 | partial_in_event_det | ppo_ressched_e10 | +0.51* / +0.28* / +0.44* |
-| partial_rs_event_det | ppo_res_e10 | +0.59* / +0.65* / -0.41* |
-| partial_rs_event_det | ppo_res_lstm | +0.13 / +0.06 / +0.35* |
-| partial_rs_event_det | ppo_ressched_e10 | +0.55* / +0.61* / -0.08 |
+| partial_rs_event_det | ppo_res_e10 | +0.12 / +0.64* / -0.48* |
+| partial_rs_event_det | ppo_res_lstm | +0.22* / +0.06 / +0.35* |
+| partial_rs_event_det | ppo_ressched_e10 | +0.55* / +0.63* / -0.07 |
 
 ## bipopa_f21_d20 (Gallagher101), confirmation
 
@@ -5504,15 +5504,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.75 | 6.10 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.83 | 6.73 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.84 | 6.73 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.83 | 6.87 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.89 | 7.20 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.84 | 6.88 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.88 | 7.13 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.87 | 7.04 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.76 | 6.42 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.77 | 6.24 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.80 | 6.49 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.84 | 6.73 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.79 | 6.41 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.83 | 6.65 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.79 | 6.54 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.80 | 6.41 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.81 | 6.49 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.82 | 6.72 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.80 | 6.48 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.85 | 6.81 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.81 | 6.62 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.84 | 6.73 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.84 | 6.87 |
@@ -5528,9 +5528,9 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_lstm_s3_tf | 0.81 | 6.63 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.81 | 6.56 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.82 | 6.57 |
-| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.82 | 6.64 |
-| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.77 | 6.33 |
-| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.83 | 6.70 |
+| R3ev | rpev_ppo_ressched_e10_s3_tf | 0.83 | 6.71 |
+| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.79 | 6.40 |
+| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.86 | 6.89 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.88 | 7.19 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.86 | 6.93 |
 | R1p | rpmean_ppo_res_e10_s5_tf | 0.83 | 6.80 |
@@ -5615,17 +5615,17 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_lstm | +0.46 / +0.31 / +0.54 |
 | vs_schedule_sampled | ppo_ressched_e10 | +0.47 / +0.38 / +0.31 |
 | event_clock | ppo_res_e10 | -0.25 / -0.07 / -0.10 |
-| event_clock | ppo_res_lstm | -0.10 / -0.16 / -0.39 |
-| event_clock | ppo_ressched_e10 | +0.29 / -0.40 / +0.13 |
+| event_clock | ppo_res_lstm | -0.10 / -0.16 / -0.38 |
+| event_clock | ppo_ressched_e10 | +0.37 / -0.33 / +0.32 |
 | feedback_event_det | ppo_res_e10 | +0.24 / +0.17 / +0.17 |
-| feedback_event_det | ppo_res_lstm | -0.19 / -0.15 / +0.03 |
-| feedback_event_det | ppo_ressched_e10 | +0.01 / +0.15 / +0.10 |
+| feedback_event_det | ppo_res_lstm | -0.19 / -0.15 / +0.02 |
+| feedback_event_det | ppo_ressched_e10 | -0.07 / +0.07 / -0.08 |
 | partial_in_event_det | ppo_res_e10 | +0.16 / +0.33 / +0.17 |
 | partial_in_event_det | ppo_res_lstm | -0.12 / -0.00 / -0.25 |
 | partial_in_event_det | ppo_ressched_e10 | +0.30 / -0.12 / +0.15 |
-| partial_rs_event_det | ppo_res_e10 | +0.17 / -0.16 / +0.09 |
-| partial_rs_event_det | ppo_res_lstm | +0.02 / +0.17 / +0.11 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.08 / +0.07 / +0.15 |
+| partial_rs_event_det | ppo_res_e10 | +0.16 / -0.08 / +0.09 |
+| partial_rs_event_det | ppo_res_lstm | -0.10 / -0.00 / +0.10 |
+| partial_rs_event_det | ppo_ressched_e10 | -0.08 / -0.00 / -0.00 |
 
 ## bipopa_f22_d20 (Gallagher21), confirmation
 
@@ -5707,13 +5707,13 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.15 | 3.38 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.17 | 3.35 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.36 | 3.06 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.19 | 2.62 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.41 | 3.25 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.33 | 2.74 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.15 | 2.52 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.39 | 3.10 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.33 | 2.73 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.33 | 2.86 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.15 | 1.92 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.24 | 2.80 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.21 | 3.45 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.21 | 2.01 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.24 | 2.79 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.20 | 3.40 |
 | PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.19 | 3.32 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.39 | 3.32 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.24 | 2.93 |
@@ -5727,11 +5727,11 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_e10_s3_tf | 0.37 | 3.00 |
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.26 | 3.02 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.38 | 3.10 |
-| R3ev | rpev_ppo_res_lstm_s3_tf | 0.30 | 2.73 |
+| R3ev | rpev_ppo_res_lstm_s3_tf | 0.29 | 2.66 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.30 | 2.78 |
-| R3ev | rpev_ppo_res_lstm_s5_tf | 0.26 | 2.15 |
+| R3ev | rpev_ppo_res_lstm_s5_tf | 0.27 | 2.30 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.10 | 2.88 |
-| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.20 | 3.61 |
+| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.20 | 3.60 |
 | R3ev | rpev_ppo_ressched_e10_s5_tf | 0.08 | 3.38 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.39 | 3.10 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.40 | 3.44 |
@@ -5817,17 +5817,17 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_lstm | -0.35 / -0.16 / -0.29 |
 | vs_schedule_sampled | ppo_ressched_e10 | -0.42 / -0.01 / -0.20 |
 | event_clock | ppo_res_e10 | +0.07 / -0.24 / +0.22 |
-| event_clock | ppo_res_lstm | -0.12 / +0.00 / +0.10 |
+| event_clock | ppo_res_lstm | -0.20 / +0.00 / +0.25 |
 | event_clock | ppo_ressched_e10 | +0.08 / -0.10 / +0.14 |
 | feedback_event_det | ppo_res_e10 | -0.04 / +0.22 / -0.46 |
-| feedback_event_det | ppo_res_lstm | +0.02 / -0.12 / +0.34 |
+| feedback_event_det | ppo_res_lstm | +0.09 / -0.12 / +0.19 |
 | feedback_event_det | ppo_ressched_e10 | -0.18 / -0.54 / -0.09 |
 | partial_in_event_det | ppo_res_e10 | -0.07 / -0.16 / -0.07 |
 | partial_in_event_det | ppo_res_lstm | -0.48 / -0.29 / +0.57* |
 | partial_in_event_det | ppo_ressched_e10 | -0.05 / -0.15 / +0.12 |
-| partial_rs_event_det | ppo_res_e10 | -0.10 / +0.63* / -0.62* |
-| partial_rs_event_det | ppo_res_lstm | +0.01 / -0.20 / +0.57 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.09 / -0.38 / -0.03 |
+| partial_rs_event_det | ppo_res_e10 | -0.10 / +0.73* / -0.47 |
+| partial_rs_event_det | ppo_res_lstm | +0.02 / -0.20 / +0.48 |
+| partial_rs_event_det | ppo_ressched_e10 | -0.09 / -0.33 / -0.03 |
 
 ## bipopa_f23_d20 (Katsuura), confirmation
 
@@ -5910,13 +5910,13 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.13 | 3.27 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.05 | 2.70 |
 | PRrsev | prrsev_ppo_res_e10_s4_tf | 0.10 | 3.14 |
-| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.10 | 3.21 |
+| PRrsev | prrsev_ppo_res_e10_s5_tf | 0.09 | 3.08 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.26 | 4.51 |
-| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.40 | 4.90 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.18 | 4.29 |
+| PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.37 | 4.83 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.20 | 4.35 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.10 | 3.34 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.07 | 3.58 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.12 | 3.46 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.10 | 3.57 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.15 | 3.48 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.11 | 3.00 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.07 | 3.12 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.06 | 3.00 |
@@ -5934,7 +5934,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.26 | 4.63 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.04 | 3.44 |
 | R3ev | rpev_ppo_ressched_e10_s4_tf | 0.15 | 4.25 |
-| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.17 | 3.84 |
+| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.21 | 4.10 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.05 | 2.45 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.00 | 2.73 |
 | R1p | rpmean_ppo_res_e10_s5_tf | 0.00 | 2.41 |
@@ -6020,16 +6020,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_ressched_e10 | +0.52* / +1.63* / +1.09* |
 | event_clock | ppo_res_e10 | +0.12 / +0.30 / +0.10 |
 | event_clock | ppo_res_lstm | +1.33* / +2.02* / +2.12* |
-| event_clock | ppo_ressched_e10 | +0.45 / +1.29* / +0.90* |
+| event_clock | ppo_ressched_e10 | +0.45 / +1.29* / +1.17* |
 | feedback_event_det | ppo_res_e10 | +0.03 / +0.27 / -0.09 |
 | feedback_event_det | ppo_res_lstm | +0.15 / -0.66* / -0.02 |
-| feedback_event_det | ppo_ressched_e10 | -0.20 / -0.18 / -0.54 |
+| feedback_event_det | ppo_ressched_e10 | -0.20 / -0.18 / -0.81* |
 | partial_in_event_det | ppo_res_e10 | +0.01 / +0.23 / -0.42 |
 | partial_in_event_det | ppo_res_lstm | +0.21 / -0.42 / +0.12 |
 | partial_in_event_det | ppo_ressched_e10 | -0.25 / +0.06 / -0.45 |
-| partial_rs_event_det | ppo_res_e10 | +0.31 / +0.33 / -0.28 |
-| partial_rs_event_det | ppo_res_lstm | +0.46 / -0.53 / +0.32 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.11 / +0.50 / -0.17 |
+| partial_rs_event_det | ppo_res_e10 | +0.31 / +0.33 / -0.14 |
+| partial_rs_event_det | ppo_res_lstm | +0.46 / -0.46 / +0.26 |
+| partial_rs_event_det | ppo_ressched_e10 | -0.10 / +0.50 / -0.19 |
 
 ## bipopa_f24_d20 (LunacekBiRastrigin), confirmation
 
@@ -6116,7 +6116,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | -0.90 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | -0.97 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | -0.95 |
-| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | -0.86 |
+| PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | -0.89 |
 | PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.95 |
 | PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | -0.89 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.00 | -0.97 |
@@ -6135,7 +6135,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | -0.92 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.00 | -0.94 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.00 | -0.93 |
-| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.00 | -0.93 |
+| R3ev | rpev_ppo_ressched_e10_s4_tf | 0.00 | -0.92 |
 | R3ev | rpev_ppo_ressched_e10_s5_tf | 0.00 | -0.89 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.00 | -0.94 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.00 | -0.97 |
@@ -6222,16 +6222,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_ressched_e10 | +0.14* / +0.09 / +0.06 |
 | event_clock | ppo_res_e10 | +0.03 / +0.03 / +0.03 |
 | event_clock | ppo_res_lstm | -0.01 / +0.06 / +0.01 |
-| event_clock | ppo_ressched_e10 | +0.03 / +0.05 / +0.07 |
+| event_clock | ppo_ressched_e10 | +0.03 / +0.07 / +0.07 |
 | feedback_event_det | ppo_res_e10 | +0.02 / +0.02 / +0.02 |
 | feedback_event_det | ppo_res_lstm | +0.03 / -0.02 / +0.03 |
-| feedback_event_det | ppo_ressched_e10 | +0.09* / +0.05 / -0.04 |
+| feedback_event_det | ppo_ressched_e10 | +0.09* / +0.04 / -0.04 |
 | partial_in_event_det | ppo_res_e10 | +0.03 / -0.00 / -0.00 |
 | partial_in_event_det | ppo_res_lstm | +0.05 / +0.02 / +0.02 |
 | partial_in_event_det | ppo_ressched_e10 | +0.01 / +0.05 / -0.05 |
 | partial_rs_event_det | ppo_res_e10 | -0.02 / +0.02 / +0.03 |
-| partial_rs_event_det | ppo_res_lstm | -0.01 / +0.04 / +0.04 |
-| partial_rs_event_det | ppo_ressched_e10 | +0.02 / +0.07 / -0.04 |
+| partial_rs_event_det | ppo_res_lstm | -0.01 / +0.03 / +0.04 |
+| partial_rs_event_det | ppo_ressched_e10 | +0.05 / +0.08 / -0.04 |
 
 ## bipopa_cec22_f07_d20 (CEC22-HF10), confirmation
 
@@ -6313,9 +6313,9 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | 1.28 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | 0.80 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 0.44 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.42 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.18 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | -0.27 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.44 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.68 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | 1.09 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | 0.61 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 0.99 |
@@ -6333,7 +6333,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_e10_s3_tf | 0.00 | 0.21 |
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.00 | 0.90 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.00 | -0.19 |
-| R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | 1.01 |
+| R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | 0.77 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | 0.59 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.00 | 0.68 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.00 | 0.78 |
@@ -6423,16 +6423,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_lstm | -0.84* / -0.66 / -0.16 |
 | vs_schedule_sampled | ppo_ressched_e10 | -0.05 / -0.22 / +0.12 |
 | event_clock | ppo_res_e10 | -0.62 / +1.16* / +0.03 |
-| event_clock | ppo_res_lstm | +1.30* / +0.20 / +0.28 |
+| event_clock | ppo_res_lstm | +1.06* / +0.20 / +0.28 |
 | event_clock | ppo_ressched_e10 | -0.28 / -0.12 / -0.52 |
 | feedback_event_det | ppo_res_e10 | -0.34 / -0.46 / +0.11 |
-| feedback_event_det | ppo_res_lstm | -0.97* / +0.01 / -0.47 |
+| feedback_event_det | ppo_res_lstm | -0.73 / +0.01 / -0.47 |
 | feedback_event_det | ppo_ressched_e10 | +0.35 / -0.13 / +0.46 |
 | partial_in_event_det | ppo_res_e10 | -0.24 / -0.65 / +0.16 |
 | partial_in_event_det | ppo_res_lstm | -0.64* / -0.35 / -0.33 |
 | partial_in_event_det | ppo_ressched_e10 | +0.34 / -0.12 / +0.43 |
-| partial_rs_event_det | ppo_res_e10 | -0.57 / +0.02 / +0.19 |
-| partial_rs_event_det | ppo_res_lstm | -0.41 / -0.49 / -0.40 |
+| partial_rs_event_det | ppo_res_e10 | -0.57 / +0.26 / +0.19 |
+| partial_rs_event_det | ppo_res_lstm | -0.65 / -0.49 / -0.40 |
 | partial_rs_event_det | ppo_ressched_e10 | +0.14 / +0.31 / +0.06 |
 
 ## bipopa_cec22_f07_d20 (CEC22-HF10), confirmation_regen
@@ -6515,9 +6515,9 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | 0.65 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | 0.46 |
 | PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | 0.20 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | -0.32 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | 0.13 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | -0.40 |
-| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.33 |
+| PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | 0.34 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | 0.17 |
 | PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | 0.36 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | 0.47 |
@@ -6535,7 +6535,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_e10_s3_tf | 0.00 | -0.05 |
 | R3ev | rpev_ppo_res_e10_s4_tf | 0.00 | 0.17 |
 | R3ev | rpev_ppo_res_e10_s5_tf | 0.00 | -0.52 |
-| R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | 0.17 |
+| R3ev | rpev_ppo_res_lstm_s3_tf | 0.00 | 0.22 |
 | R3ev | rpev_ppo_res_lstm_s4_tf | 0.00 | 0.51 |
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.00 | 0.60 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.00 | 0.65 |
@@ -6625,16 +6625,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_res_lstm | -0.63* / -0.32 / +0.06 |
 | vs_schedule_sampled | ppo_ressched_e10 | +0.09 / +0.09 / -0.24 |
 | event_clock | ppo_res_e10 | -0.35 / +0.38 / -0.08 |
-| event_clock | ppo_res_lstm | +0.58* / +0.70* / +0.53* |
+| event_clock | ppo_res_lstm | +0.63* / +0.70* / +0.53* |
 | event_clock | ppo_ressched_e10 | +0.73* / +0.24 / +0.25 |
 | feedback_event_det | ppo_res_e10 | +0.26 / -0.20 / +0.15 |
-| feedback_event_det | ppo_res_lstm | -0.12 / -0.53 / -0.48* |
+| feedback_event_det | ppo_res_lstm | -0.17 / -0.53 / -0.48* |
 | feedback_event_det | ppo_ressched_e10 | -0.39 / -0.65* / -0.23 |
 | partial_in_event_det | ppo_res_e10 | +0.33 / -0.17 / +0.15 |
 | partial_in_event_det | ppo_res_lstm | -0.06 / -0.42 / -0.65* |
 | partial_in_event_det | ppo_ressched_e10 | -0.39 / -0.65* / -0.02 |
-| partial_rs_event_det | ppo_res_e10 | +0.01 / +0.30 / +0.03 |
-| partial_rs_event_det | ppo_res_lstm | -0.28 / -0.18 / -0.25 |
+| partial_rs_event_det | ppo_res_e10 | +0.01 / -0.16 / +0.03 |
+| partial_rs_event_det | ppo_res_lstm | -0.29 / -0.18 / -0.25 |
 | partial_rs_event_det | ppo_ressched_e10 | -0.21 / -0.65* / -0.10 |
 
 ## bipopa_cec22_f08_d20 (CEC22-HF06), confirmation
@@ -6716,15 +6716,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.00 | -0.99 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | -0.99 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | -1.00 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | -0.97 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | -0.97 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | -0.93 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | -1.01 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | -1.15 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | -1.05 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | -0.78 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | -1.10 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | -1.05 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | -0.85 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.93 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | -1.27 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.91 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | -1.19 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.00 | -0.80 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.00 | -1.05 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.00 | -1.05 |
@@ -6828,16 +6828,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_ressched_e10 | +0.12 / +0.08 / -0.06 |
 | event_clock | ppo_res_e10 | -0.07 / +0.18 / +0.16 |
 | event_clock | ppo_res_lstm | +0.08 / +0.27* / -0.13 |
-| event_clock | ppo_ressched_e10 | +0.09 / +0.10 / -0.04 |
+| event_clock | ppo_ressched_e10 | +0.09 / +0.10 / -0.05 |
 | feedback_event_det | ppo_res_e10 | +0.12 / -0.16 / +0.05 |
 | feedback_event_det | ppo_res_lstm | -0.04 / -0.19 / -0.02 |
 | feedback_event_det | ppo_ressched_e10 | -0.21* / -0.28* / +0.13 |
 | partial_in_event_det | ppo_res_e10 | +0.12 / +0.03 / -0.05 |
 | partial_in_event_det | ppo_res_lstm | -0.01 / -0.16 / -0.06 |
 | partial_in_event_det | ppo_ressched_e10 | -0.07 / -0.28* / +0.01 |
-| partial_rs_event_det | ppo_res_e10 | +0.06 / -0.05 / +0.20* |
-| partial_rs_event_det | ppo_res_lstm | +0.01 / -0.20* / -0.05 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.22 / -0.19 / +0.23* |
+| partial_rs_event_det | ppo_res_e10 | +0.02 / -0.01 / +0.20* |
+| partial_rs_event_det | ppo_res_lstm | +0.01 / -0.20* / -0.09 |
+| partial_rs_event_det | ppo_ressched_e10 | -0.22 / -0.21 / +0.15 |
 
 ## bipopa_cec22_f08_d20 (CEC22-HF06), confirmation_regen
 
@@ -6918,15 +6918,15 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | PRrs | prrs_ppo_ressched_e10_s3_tf | 0.00 | -0.82 |
 | PRrs | prrs_ppo_ressched_e10_s4_tf | 0.00 | -0.82 |
 | PRrs | prrs_ppo_ressched_e10_s5_tf | 0.00 | -0.88 |
-| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | -0.69 |
-| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | -0.72 |
+| PRrsev | prrsev_ppo_res_e10_s3_tf | 0.00 | -0.71 |
+| PRrsev | prrsev_ppo_res_e10_s4_tf | 0.00 | -0.77 |
 | PRrsev | prrsev_ppo_res_e10_s5_tf | 0.00 | -0.80 |
 | PRrsev | prrsev_ppo_res_lstm_s3_tf | 0.00 | -0.93 |
 | PRrsev | prrsev_ppo_res_lstm_s4_tf | 0.00 | -0.72 |
-| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | -0.90 |
+| PRrsev | prrsev_ppo_res_lstm_s5_tf | 0.00 | -0.89 |
 | PRrsev | prrsev_ppo_ressched_e10_s3_tf | 0.00 | -0.73 |
-| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.71 |
-| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | -0.99 |
+| PRrsev | prrsev_ppo_ressched_e10_s4_tf | 0.00 | -0.74 |
+| PRrsev | prrsev_ppo_ressched_e10_s5_tf | 0.00 | -0.93 |
 | PRrsyk | prrsyk_ppo_res_e10_s3_tf | 0.00 | -0.68 |
 | PRrsyk | prrsyk_ppo_res_e10_s4_tf | 0.00 | -0.78 |
 | PRrsyk | prrsyk_ppo_res_e10_s5_tf | 0.00 | -0.91 |
@@ -6944,7 +6944,7 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | R3ev | rpev_ppo_res_lstm_s5_tf | 0.00 | -0.96 |
 | R3ev | rpev_ppo_ressched_e10_s3_tf | 0.00 | -0.67 |
 | R3ev | rpev_ppo_ressched_e10_s4_tf | 0.00 | -0.78 |
-| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.00 | -0.88 |
+| R3ev | rpev_ppo_ressched_e10_s5_tf | 0.00 | -0.87 |
 | R1p | rpmean_ppo_res_e10_s3_tf | 0.00 | -1.06 |
 | R1p | rpmean_ppo_res_e10_s4_tf | 0.00 | -1.11 |
 | R1p | rpmean_ppo_res_e10_s5_tf | 0.00 | -1.07 |
@@ -7030,16 +7030,16 @@ Mean R = -log10(max(error, 1e-8)) (8 = solved) and success rate per rung; gains 
 | vs_schedule_sampled | ppo_ressched_e10 | -0.10 / -0.07 / -0.16* |
 | event_clock | ppo_res_e10 | +0.14 / +0.18 / +0.25* |
 | event_clock | ppo_res_lstm | +0.11 / +0.21* / +0.11 |
-| event_clock | ppo_ressched_e10 | +0.03 / +0.02 / +0.04 |
+| event_clock | ppo_ressched_e10 | +0.03 / +0.02 / +0.05 |
 | feedback_event_det | ppo_res_e10 | +0.05 / -0.17 / +0.02 |
 | feedback_event_det | ppo_res_lstm | -0.11 / -0.01 / -0.01 |
-| feedback_event_det | ppo_ressched_e10 | -0.12 / +0.03 / -0.04 |
+| feedback_event_det | ppo_ressched_e10 | -0.12 / +0.03 / -0.05 |
 | partial_in_event_det | ppo_res_e10 | +0.06 / -0.23* / +0.08 |
 | partial_in_event_det | ppo_res_lstm | -0.05 / -0.14 / +0.00 |
 | partial_in_event_det | ppo_ressched_e10 | -0.12 / +0.04 / +0.02 |
-| partial_rs_event_det | ppo_res_e10 | +0.06 / -0.14 / +0.02 |
-| partial_rs_event_det | ppo_res_lstm | +0.08 / -0.00 / -0.07 |
-| partial_rs_event_det | ppo_ressched_e10 | -0.06 / -0.04 / +0.07 |
+| partial_rs_event_det | ppo_res_e10 | +0.07 / -0.09 / +0.02 |
+| partial_rs_event_det | ppo_res_lstm | +0.08 / -0.00 / -0.08 |
+| partial_rs_event_det | ppo_ressched_e10 | -0.06 / -0.01 / +0.02 |
 
 ## lshade_cec22_f10_d20 (CEC22-CF02), confirmation
 

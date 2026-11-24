@@ -3,9 +3,10 @@
 
 The study ran as four campaigns on the same protocol (Section~\ref{sec:setup}). The first applied the
 ladder to the learned controllers as they were. Each later campaign tested a hypothesis drawn from the
-campaigns before it, and its predictions, with the script that scores them, were committed to the
-repository before its runs (Table~\ref{tab:history}). Every prediction is reported below as held or
-failed.
+campaigns before it. Its predictions, each with the rule that decides it, and the analysis code that
+computes the compared quantities were committed to the repository before its runs
+(Table~\ref{tab:history}); the short scripts that apply the rules to the result tables were committed
+with the scores. Every prediction is reported below as held or failed.
 
 \subsection{Campaign 1: Two Families, Two Answers}
 
@@ -60,10 +61,14 @@ would appear and that a replay on the segment-and-checkpoint clock would recover
 structural knobs replayed on that clock would cost nothing (P5b), and that the in-run knobs would carry
 feedback in some cells but fewer than half (P5c). \textbf{All three held}, P5c on a single cell.
 \item \textbf{Campaign 4} replayed the BIPOP policies of campaigns 1 and 2 on the restart clock. H$'$
-predicted that the restart clock would recover at least half of the feedback gain in most feedback
-cells (P6a), that the restart-level knobs replayed on it would cost nothing (P6b), and that any feedback
-surviving it would be carried by the in-run knobs (P6c). \textbf{P6a held for two of three recipes and
-missed by one cell for the third; P6b failed for all three; P6c held.}
+predicted that, in a strict majority of each recipe's feedback cells, the restart-clock replay would
+beat the decision-count replay, and that on average it would recover at least half of the feedback gain
+(P6a); that the restart-level knobs replayed on it would cost nothing (P6b); and that any feedback
+surviving it would be carried by the in-run knobs (P6c). \textbf{After the correction described below,
+P6a held for one recipe (the LSTM) and missed by one cell for the other two; P6b failed for all three;
+P6c held for all three.} As first scored, P6a had held for two recipes. Campaign 4 trained nothing new:
+it reused the trained policies and the confirmation runs that had identified each recipe's feedback
+cells, so it is a paired test of a new comparator, not an independent replication.
 \end{itemize}
 
 \begin{table}[H]
@@ -78,13 +83,34 @@ predicts.\label{tab:history}}
 1 & none (the ladder as is) & UES: no feedback; BIPOP family: feedback in 8 and 6 of 24 cells & analysis script before the test stage \\
 2 & H (when a knob acts) & falsified (P1a); P2 failed; P3a held & \texttt{272c1e6} \\
 3 & H$'$ in UES-CMA-ES & P5a, P5b, P5c held & \texttt{b963c19} \\
-4 & H$'$ in BIPOP engines & P6a held for 2 of 3 recipes; P6b failed; P6c held & \texttt{40d1d74} \\
+4 & H$'$ in BIPOP engines & P6a held for 1 of 3 recipes (2 of 3 as first scored); P6b failed; P6c held & \texttt{40d1d74} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+The full scorecard of every registered prediction is in Appendix~\ref{app:scorecard}.
+
+\subsection{A Correction to Campaign 4}
+\label{sec:correction}
+
+After the first draft of this paper, an external review found a defect in the restart-clock replay. The
+table builder read restart counts only from the observations that precede each decision. A restart
+that begins after a run's last decision is visible only in the run's final observation, so its
+restart-level settings never entered the table; the replay then played the previous restart's settings
+for it, and through the medians across runs other entries could shift too. The review reproduced the
+loss of single-run identity on both BIPOP engines. We fixed the builder, added the reviewer's cases and
+further edge cases to the test suite, and rebuilt the tables of every campaign-4 source. In 994 of the
+11,880 extraction runs (8.4\%) a restart began after the last decision; the restart-level table changed
+for 114 of the 198 trained policies, and no in-run table changed. We re-ran the 264 affected evaluations
+(the full and restart-level replays of those policies) with unchanged policies and run pairs, and
+rescored P6a to P6c with the registered script. Both scorings are in the repository. The correction
+changed one registered outcome (P6a for the MLP) and left the map of genuine feedback unchanged.
+
+\subsection{What Survives}
+
 The result is a weaker but better-supported claim than either hypothesis. The right clock explains most
 of what looks like feedback: no UES-CMA-ES cell kept feedback beyond its event-clock replay, and in the
-BIPOP engines the restart clock explained between 53 and 84\% of it.
+BIPOP engines the restart clock explained between 55 and 83\% of it in the cells that had shown
+feedback, and between 52 and 76\% averaged over all 22 BIPOP cells.
 What remains is genuine feedback that no clock reproduces, concentrated in a few function and engine
 pairs, and carried there by both knob groups together (Section~\ref{sec:results}).

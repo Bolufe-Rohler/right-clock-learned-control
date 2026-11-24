@@ -2,9 +2,9 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
-# local campaign trees (see slurm/narval/README.md)
-results/
-models/
-state/
-inbox/
-logs/
+# local run trees created by the pipeline at the repository root (see slurm/narval/README.md)
+/results/
+/models/
+/state/
+/inbox/
+/logs/

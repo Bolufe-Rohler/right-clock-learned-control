@@ -774,8 +774,13 @@ def init_results(smoke=False):
         raise SystemExit("MHRL_RESULTS points at the repository's results; refusing")
     n = 0
     cells = (SMOKE_CELLS + SMOKE2_X4) if smoke else ledger.all_cell_list()
+    # the release ships them (as of 2026-11-16, before campaign 1) under inputs/cells; the
+    # development tree keeps them under results/cells
+    base = ROOT / "inputs" / "cells"
+    if not base.exists():
+        base = ROOT / "results" / "cells"
     for algo, fid in cells:
-        src = ROOT / "results" / "cells" / f"{algo}_{tag(fid)}_d20"
+        src = base / f"{algo}_{tag(fid)}_d20"
         dst = CELLS / src.name
         dst.mkdir(parents=True, exist_ok=True)
         for f in sorted(list(src.glob("static*.json")) + list(src.glob("schedule_sched3*.json"))):

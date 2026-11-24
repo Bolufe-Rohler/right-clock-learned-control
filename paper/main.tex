@@ -39,16 +39,17 @@ the controlled engine performs than with its default or tuned settings. That num
 sources of gain, a better constant configuration, a better schedule, and feedback from the state of
 the run, and only feedback requires running the learned policy at deployment. We separate them with
 an attribution ladder whose key rung replays a policy's recorded actions without looking at the state.
-The replay needs a clock, and we show that the choice of clock decides most of what looks like
-feedback. Across six engines (UES-CMA-ES with and without in-run knobs, BIPOP-CMA-ES, BIPOP-aCMA-ES,
-L-SHADE, jSO), nineteen BBOB and CEC'22 functions at 20 dimensions, and 614,880 test runs, with
-predictions committed before each campaign, replaying on the engine's own events (segment starts,
-checkpoints within segments, restarts) left no cell with feedback in UES-CMA-ES and explained 53 to
-84\% of the apparent feedback in the BIPOP engines. A hypothesis based on when a knob acts was falsified. Genuine feedback
-remained in a few function and engine pairs, chiefly Schwefel's function on both BIPOP variants and
-Katsuura's function, and in none of the differential evolution cells. A residual policy learned around
-a tuned schedule never fell below that schedule. Replay on the engine's event clock is a cheap test of
-when a policy, rather than a stored schedule, is worth deploying.}
+The replay needs a clock, and the choice of clock decides most of what looks like feedback. Across six
+engines (UES-CMA-ES with and without in-run knobs, BIPOP-CMA-ES, BIPOP-aCMA-ES, L-SHADE, jSO),
+nineteen BBOB and CEC'22 functions at 20 dimensions, and 614,880 test runs, with predictions committed
+before each campaign, replaying on the engine's own events (segment starts, checkpoints, restarts)
+left no cell with feedback in UES-CMA-ES and explained 55 to 83\% of the apparent feedback in the BIPOP
+engines. A hypothesis based on when a knob acts was falsified. Genuine feedback remained in four of 72
+cells, on Schwefel's, Katsuura's and Rastrigin's functions in the BIPOP engines, and in no differential
+evolution cell; even there, beating its own replay did not always make the policy better than a tuned
+schedule. For most other cells the data cannot yet say whether a stored table matches the policy, so
+we report three outcomes against a stated tolerance. Replay on the engine's event clock is a cheap test
+of when a policy, rather than a stored schedule, is worth deploying.}
 
 \keyword{dynamic algorithm configuration; parameter control; reinforcement learning; meta-black-box
 optimization; CMA-ES; differential evolution; evaluation methodology; schedules; replay}
@@ -78,10 +79,14 @@ raw outputs of every stage are archived on Zenodo, \todo{Zenodo DOI}.}
 of Canada (NSERC), funding reference number RGPIN-2021-03205. This research was enabled in part by the
 support provided by ACENET (\url{https://ace-net.ca}) and the Digital Research Alliance of Canada
 (\url{https://alliancecan.ca}). During this work the author used Claude (Anthropic) to help write the
-experiment code and the analysis scripts and to draft the text. The author reviewed and edited all of
-it and takes full responsibility for the content of this publication.}
+experiment code and the analysis scripts and to draft the text, and ChatGPT (OpenAI) for an
+independent check of the manuscript, code and results, which found the defect corrected in
+Section~\ref{sec:correction}. The author reviewed and edited all of it and takes full responsibility
+for the content of this publication.}
 
 \conflictsofinterest{The author declares no conflicts of interest.}
+
+\input{sections/09-appendix}
 
 \begin{adjustwidth}{-\extralength}{0cm}
 \reftitle{References}

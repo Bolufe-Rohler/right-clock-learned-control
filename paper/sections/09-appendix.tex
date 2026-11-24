@@ -1,0 +1,58 @@
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\section[\appendixname~\thesection]{Registered Predictions and Outcomes}
+\label{app:scorecard}
+
+Every prediction registered before campaigns 2 to 4, with its outcome as scored by the committed
+scripts (\texttt{analytics/score\_*.py}). ``A cell shows X'': two of three training seeds with the 95\%
+interval on that side of zero. Feedback cells: the cells where the recipe's policy beat its
+decision-count replay. Campaign 4 is given after the correction of Section~\ref{sec:correction}; the
+original scoring is kept in the repository.
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{tabularx}{\fulllength}{lLL}
+\toprule
+\textbf{} & \textbf{Prediction} & \textbf{Outcome} \\
+\midrule
+\multicolumn{3}{l}{\textit{Campaign 2: hypothesis H (when a knob acts); predictions commit 272c1e6}} \\
+P1a & Replaying the BIPOP restart-level knobs costs nothing (falsified by two or more cells per recipe
+where it loses). & Failed: it lost in 5 cells for the MLP and 2 for the LSTM, and never gained. \\
+P1b & Replaying the in-run knobs loses in a majority of feedback cells, with a mean loss of at least
+half the feedback gain. & Failed for the MLP (4 of 8 cells; the mean condition held); held for the
+LSTM (5 of 6). \\
+P2 & The decision index explains more of the actions' variance for UES and the BIPOP restart-level
+knobs than for the BIPOP in-run and the DE knobs. & Failed for DE (medians: UES 0.87, DE 0.88, BIPOP
+restart-level 0.54, BIPOP in-run 0.48). \\
+P3a & The residual around the tuned schedule never falls below that schedule. & Held (0 of 24 cells
+below, 5 above). \\
+P3b & It beats the best of ten tuned arms in at least 5 of the 8 MLP feedback cells. & Failed (2 of 8;
+over all 24 cells, 6 above and 1 below). \\
+P4 & L-SHADE on BBOB: no cell with discovery credit but no feedback; wherever the policy beats its bar,
+the gain is feedback. & First part held; second failed at f19, where both recipes beat the bar with no
+feedback gain. \\
+\midrule
+\multicolumn{3}{l}{\textit{Campaign 3: H$'$ in UES-CMA-ES with in-run knobs; predictions commit b963c19}} \\
+P5a & Where feedback shows, the segment-and-checkpoint replay recovers it: it beats the
+decision-count replay in a majority of feedback cells, and the remaining margin is at most half the
+feedback gain. & Held (f16 and f23; remaining 0.15 against half the gain, 0.81). \\
+P5b & The structural knobs replayed on the event clock cost nothing. & Held (0 cells; 4 on the
+decision-count clock). \\
+P5c & The in-run knobs carry feedback in 1 to 9 cells. & Held, thinly: one cell (f23). \\
+P5d & Descriptive: the controller with in-run knobs against the original. & Better in f21, f22, f23 and
+CEC'22 F7, worse in none. \\
+\midrule
+\multicolumn{3}{l}{\textit{Campaign 4: H$'$ in the BIPOP engines; predictions commit 40d1d74}} \\
+P6a & In a strict majority of feedback cells the restart-clock replay beats the decision-count replay,
+and on average the remaining margin is at most half the feedback gain. & Held for the LSTM (4 of 6);
+failed by one cell for the MLP (4 of 8) and the residual on a schedule (5 of 10); the mean condition
+held for all three. As first scored: held for the MLP (5 of 8) as well. \\
+P6b & The restart-level knobs replayed on the restart clock cost nothing. & Failed for all three
+recipes (3, 3 and 5 cells). \\
+P6c & Feedback that survives the restart clock is carried by the in-run knobs. & Held for all three
+recipes (4 of 4, 3 of 3, 3 of 3 cells). \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}

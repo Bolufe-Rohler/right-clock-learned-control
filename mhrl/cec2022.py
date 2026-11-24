@@ -21,8 +21,8 @@ Instances:
                 condition number 2, which is kept), shuffle = random permutation.
                 Training / tuning use iid 1001-2000 (cec22.TRAIN_INSTANCES).
 Error = f - bias (the official F* = 300, 400, 600, 800, 900, 1800, 2000, 2200, 2300, 2400, 2600,
-2700), as in the competition.  For the composition functions F9-F12 that is not the
-attainable minimum (see FLOOR_NOTE): results there are reported as final log10 error.
+2700), as in the competition.  Every function, the compositions F9-F12 included, has zero error
+at its official optimum (checked 2026-11-24; an earlier note here said otherwise).
 """
 from pathlib import Path
 
@@ -40,8 +40,8 @@ NAMES = {1: "Zakharov", 2: "Rosenbrock", 3: "SchafferF7", 4: "StepRastrigin", 5:
 N_COMP = {9: 5, 10: 3, 11: 5, 12: 6}
 TEST_INSTANCES = [0]
 TRAIN_INSTANCES = list(range(1001, 2001))
-FLOOR_NOTE = ("F9-F12: error relative to the official bias; the composition minimum is not at "
-              "the bias (cf. the constant errors reported in the CEC 2022 competition).")
+FLOOR_NOTE = ("F9-F12: error relative to the official bias, which each function attains at its "
+              "official optimum; errors that stay constant in practice are a property of the search.")
 
 
 # ----------------------------------------------------------------- base functions (batch)

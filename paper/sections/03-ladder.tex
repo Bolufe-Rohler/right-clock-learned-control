@@ -81,8 +81,18 @@ in-run knobs are indexed by $(r, c)$ directly.
 A replay is only as good as its clock's implementation, so we test it on single runs. Tables built from
 one recorded run, replayed on that run's instance and seed while the policy's own output is replaced by
 other random actions, must reproduce the run exactly. They do, for both BIPOP engines on runs with
-restarts and for UES-CMA-ES with checkpoints. The test also confirms that the restart-level knobs act
-only at restarts.
+restarts, including runs with a restart after the last decision (Section~\ref{sec:correction}), and for
+UES-CMA-ES with checkpoints. The test also confirms that the restart-level knobs act only at restarts.
+Single-run identity checks the implementation, nothing more: it does not show that the median over runs
+is the best table on that clock.
+
+What the event-clock comparison measures is the margin of the full policy over one specified table: the
+median of its own actions, indexed by the engine's events. An event-indexed table is not blind to the
+run. Which row it plays depends on when the engine's events happened, so it consumes a little
+information about the run, far less than the policy does, and it builds on the adaptation that CMA-ES,
+L-SHADE and jSO already carry. A positive margin can therefore have several causes: state dependence
+beyond the clock, a median that combines actions that do not belong together, rows supported by few
+runs, the cap on the restart count, or a budget phase the clock leaves out.
 
 For a given clock $\kappa$, the feedback gain becomes $F_\kappa = \text{R4} - \text{R3}_\kappa$. The
 decision-count clock is the usual choice. When an event clock gives a smaller feedback gain, the

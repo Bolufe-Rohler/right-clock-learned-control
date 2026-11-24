@@ -28,10 +28,21 @@ is the decision count: the action at the $t$-th decision of a test run is the me
 the $t$-th decision of the recorded runs. That choice assumes that what the policy does is a function of
 how many decisions have passed. Many engines are organised around events whose timing depends on the
 run: a CMA-ES restart happens when the current run has converged \cite{Auger2005,Hansen2009}, not at a
-fixed decision. A policy that sets the next restart's population size just before the restart happens is
-open-loop with respect to restarts, yet a decision-count replay cannot reproduce it, because restarts
-fall at different decisions in different runs. The difference between the policy and such a replay
-looks like feedback, but it is clock misalignment.
+fixed decision. Figure~\ref{fig:tworuns} shows two runs of BIPOP-CMA-ES on the same function with the
+same settings. At the 30th of its 50 decisions, one run is in its 12th restart and the other in its
+6th. A policy that prescribes a population size for each restart, the same prescription in every run,
+is open-loop with respect to restarts. A decision-count replay cannot reproduce it: at decision 30 it
+plays one row of its table in both runs, and gives at least one of them the wrong restart's action. The
+difference between the policy and such a replay looks like feedback, but it is clock misalignment. A
+replay indexed by the restart count plays each run its own restart's row.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/two_runs.pdf}
+\caption{Two runs of BIPOP-CMA-ES with its default settings on BBOB f23, instance 1, $D = 20$, budget
+$10^4 D$ (seeds 1 and 2). Shaded blocks are restarts, numbered; the minor ticks are the 50 decision
+points. At decision 30 the runs are in restarts 12 and 6.\label{fig:tworuns}}
+\end{figure}
 
 This paper asks when learned control of a metaheuristic needs feedback, and finds that the answer
 depends mostly on the clock. We applied the ladder to learned controllers of six engines:
@@ -44,26 +55,32 @@ repository before its runs (Section~\ref{sec:hypotheses}).
 
 The main findings are these.
 \begin{enumerate}
+\item \textbf{The clock changes the verdict.} Giving UES-CMA-ES checkpoints inside its segments created
+apparent feedback in two cells: the policy beat its decision-count replay by 1.61 decades on average.
+Replayed by segment and checkpoint, the margin fell to 0.15 decades and was significant in neither cell.
+In the BIPOP engines, the restart clock explained between 55 and 83\% of the apparent feedback in the
+cells that had shown it.
 \item \textbf{When a knob acts does not predict feedback.} Our first hypothesis was that a policy needs
 feedback only through knobs read while a local search is running, and that knobs read only at a restart
 can be replayed without loss. It was falsified: in BIPOP-CMA-ES, replaying the restart-level knobs on a
 decision-count clock lost in five cells for one policy recipe and two for another.
-\item \textbf{The right clock explains most of the apparent feedback.} Replaying on the engine's own
-events left no UES-CMA-ES cell with feedback, although in-run checkpoints had created apparent
-feedback there, and explained between 53 and 84\% of the apparent feedback in the two BIPOP engines.
 \item \textbf{Genuine feedback is a property of the function and the engine together.} After
-event-clock replay it remained in a few cells: Schwefel's function (BBOB f20) on both BIPOP variants,
-and Katsuura's function (f23) and, for one policy recipe, Rastrigin's (f15) on BIPOP-CMA-ES. It appeared in none of the
-differential evolution cells, whose policies were almost pure functions of time.
-\item \textbf{Learn the correction, store the schedule.} A residual policy trained around the tuned
-schedule, rather than around a tuned constant, never fell below that schedule and beat its
-budget-matched tuned bar in 6 of 24 cells, losing in none.
+event-clock replay it remained in four of 72 cells: Schwefel's function (BBOB f20) on both BIPOP
+variants, and Katsuura's function (f23) and, for one policy recipe, Rastrigin's (f15) on BIPOP-CMA-ES.
+It appeared in none of the differential evolution cells, whose policies were almost pure functions of
+time.
+\item \textbf{Beating the replay is not winning the deployment.} On Katsuura's function the policy beat
+both its replay and the best budget-matched tuned schedule by more than 1.7 decades. On Rastrigin's it
+beat its replay yet lost to the tuned schedule by a decade. For most cells without detected feedback,
+the intervals are too wide to call a stored table as good as the policy, so we report three outcomes
+against a stated tolerance.
 \end{enumerate}
 
 The contributions are an attribution ladder with explicit validity conditions; replay on event clocks,
-with a test that a replay reproduces its source run exactly; knob-level partial replay; and an
-evaluation across six engines in which each hypothesis was stated before the runs that tested it, and
-one was rejected. Section~\ref{sec:related} places the work in the DAC and MetaBBO literature.
+with a test that a replay reproduces its source run exactly; knob-level partial replay; a deployment
+rule with three outcomes; and an evaluation across six engines in which each hypothesis was stated
+before the runs that tested it, one was rejected, and a defect found after the first scoring was
+corrected and rescored in the open. Section~\ref{sec:related} places the work in the DAC and MetaBBO literature.
 Section~\ref{sec:ladder} defines the ladder and the clocks. Section~\ref{sec:hypotheses} gives the
 hypotheses and their history. Section~\ref{sec:setup} describes the engines, controllers and protocol,
 Section~\ref{sec:results} the results, and Section~\ref{sec:discussion} what they mean for deciding

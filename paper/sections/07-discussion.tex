@@ -4,25 +4,35 @@
 \subsection{What to Deploy}
 
 The results give a procedure for deciding whether a learned controller should be deployed as a policy
-or stored as a table (Table~\ref{box:procedure}). In this study it would have stored a table in 68 of the
-72 cells. Only in four cells, Schwefel's function on both BIPOP engines and Katsuura's and Rastrigin's
-functions on BIPOP-CMA-ES, did a policy deliver gains that no replay reproduced, and in three of them
-the residual learned around a stored schedule beat its budget-matched bar.
+or stored as a table (Table~\ref{box:procedure}). It has three outcomes, not two. In four of the 72
+cells, Schwefel's function on both BIPOP engines and Katsuura's and Rastrigin's functions on
+BIPOP-CMA-ES, a policy delivered gains that no replay reproduced, and in three of them the residual
+learned around a stored schedule also beat its budget-matched bar. That the other 68 cells showed no
+such gain does not certify that a table is as good there: at a tolerance of 0.10 decades, the table was
+shown to be acceptable in 41 of the 130 comparisons, and 79 remained unresolved
+(Table~\ref{tab:tolerance}). Resolving them needs more test runs or more training seeds, not a
+different reading of the same intervals. Rastrigin's function adds a further caution: a policy that
+beats its own replay can still lose to a tuned schedule, so the comparison with the tuned bars stays
+part of the decision.
 
 \begin{table}[H]
 \caption{A procedure for deciding what to deploy, from the ladder.\label{box:procedure}}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \begin{tabularx}{\textwidth}{rL}
 \toprule
-1 & Tune a constant and a schedule with several tuner seeds; compare the policy with the budget-matched
-bar, not with the default. \\
-2 & Record the policy on a separate band and replay it on the decision count and on every event clock
-the engine has (restarts, segments, checkpoints, budget phases). Check that a replay built from one run
-reproduces that run. \\
-3 & If the best replay is as good as the policy, store that replay: a table of actions indexed by the
-engine's events, which any implementation of the engine can play. \\
-4 & If not, keep a policy for the cells where the replay loses, preferably as a residual around the
-stored schedule; partial replays show which knobs need feedback. \\
+1 & Before testing, fix the largest loss in $R$ that is acceptable, and how much the success rate and
+the time to target matter. \\
+2 & Tune a constant and a schedule with several tuner seeds. Record the policy on a selection band and
+replay it on the decision count and on every event clock the engine has (restarts, segments,
+checkpoints, budget phases). Check that a replay built from one run reproduces that run. \\
+3 & On the selection band, choose the clock and the best stored alternative: the tuned constant, the
+tuned schedule or the replay. \\
+4 & On an independent band, compare the policy with that choice and report one of three outcomes:
+\emph{table acceptable} (the policy's advantage is bounded below the tolerance), \emph{policy
+materially better}, or \emph{unresolved}. \\
+5 & Where the policy is better, keep it, preferably as a residual around the stored schedule; partial
+replays show which knobs need feedback, and a simple event counter or hand-written feedback rule may be
+enough. Where the outcome is unresolved, collect more runs before deciding. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -85,8 +95,21 @@ was formed after campaign 2 and then tested on new runs twice; it held in UES-CM
 BIPOP engines, where the restart-level knobs still carried feedback in a few cells. Partial replays put
 the policy in states it would not have produced itself, so their losses are not a decomposition of the
 feedback gain. The restart count in the observations saturates at 20 restarts, which caps the restart
-clock. Finally, a cell ``shows'' an effect when two of three training seeds agree; with more seeds some
-borderline cells would move.
+clock. A cell ``shows'' an effect when two of three training seeds agree; with more seeds some
+borderline cells would move. Three trained policies per recipe say little about training variability,
+and the intervals condition on the fitted policies and tables; the seeds' outcomes are also tied by
+shared test instances. The event-clock conclusions are for the deterministic policies only.
+
+The design has further limits. Every controller is a specialist, trained for one function, and the
+cells are a convenience sample: the differential evolution engines are represented by 11 L-SHADE cells
+and a single jSO cell. Campaign 4 reused the confirmation runs that had identified each recipe's
+feedback cells; it is a paired test of a new comparator, and the all-cell summaries address the
+selection, but a fresh test cohort would be a stronger replication. The tolerances of the three-outcome
+table were chosen after the results. The discovery credit compares the replay with a three-phase tuned
+schedule; a richer schedule family, searched directly, could close part of that gap. Finally, the
+restart-clock replay first missed restarts that began after the last decision; an external review
+found it, and the correction changed one registered outcome (Section~\ref{sec:correction}). Tests of
+replay identity should include runs whose last event falls after the last decision.
 
 \subsection{A Checklist for Reporting Learned Control}
 
@@ -105,7 +128,9 @@ controller's training budget and the best of all tunings. \\
 Training seeds & At least two, better three, reported separately. \\
 Replay & The policy's actions replayed open loop on held-out runs; the feedback gain against it. \\
 Clocks & Replays on every event clock the engine has; the smallest feedback gain; a test that a
-single-run replay reproduces its source run. \\
+single-run replay reproduces its source run, including runs with an event after the last decision. \\
+Deployment & One of three outcomes per cell (table acceptable, policy better, unresolved) against a
+tolerance fixed before the test; the comparison with the tuned bars beside it. \\
 Knobs & Partial replays by knob group before claiming which knobs need feedback. \\
 Bands & Separate instances and seeds for tuning, training, replay extraction and testing. \\
 Predictions & Hypotheses and analysis code committed before the test runs; failed predictions reported. \\
