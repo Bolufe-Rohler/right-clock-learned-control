@@ -4,35 +4,38 @@
 \subsection{What to Deploy}
 
 The results give a procedure for deciding whether a learned controller should be deployed as a policy
-or stored as a table (Table~\ref{box:procedure}). It has three outcomes, not two. In four of the 72
-cells, Schwefel's function on both BIPOP engines and Katsuura's and Rastrigin's functions on
-BIPOP-CMA-ES, a policy delivered gains that no replay reproduced, and in three of them the residual
-learned around a stored schedule also beat its budget-matched bar. That the other 68 cells showed no
-such gain does not certify that a table is as good there: at a tolerance of 0.10 decades, the table was
-shown to be acceptable in 41 of the 130 comparisons, and 79 remained unresolved
-(Table~\ref{tab:tolerance}). Resolving them needs more test runs or more training seeds, not a
-different reading of the same intervals. Rastrigin's function adds a further caution: a policy that
-beats its own replay can still lose to a tuned schedule, so the comparison with the tuned bars stays
-part of the decision.
+or replaced by something stored (Table~\ref{box:procedure}). It has three outcomes, not two. In four of
+the 72 cells, Schwefel's function on both BIPOP engines and Katsuura's and Rastrigin's functions on
+BIPOP-CMA-ES, a deterministic policy outperformed its event-indexed replay, and in three of them the
+residual learned around a stored schedule also beat its budget-matched bar. That the other 68 cells
+showed no such advantage does not certify that a table is as good there: against each policy's own
+replay, at a tolerance of 0.10 decades, the replay was acceptable in 41 of the 130 comparisons and 80
+remained unresolved (Table~\ref{tab:tolerance}). Resolving them needs more test runs or more training
+seeds, not a different reading of the same intervals. Rastrigin's function adds a further caution: a
+policy that beats its own replay can still lose to a tuned schedule, so the stored candidate in a
+deployment decision should be chosen among all the stored options, not only the replay.
 
 \begin{table}[H]
 \caption{A procedure for deciding what to deploy, from the ladder.\label{box:procedure}}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \begin{tabularx}{\textwidth}{rL}
 \toprule
-1 & Before testing, fix the largest loss in $R$ that is acceptable, and how much the success rate and
-the time to target matter. \\
+1 & Before testing, fix the tolerance $\delta$: the largest loss in $R$ acceptable from using a stored
+option. State how the success rate and the evaluations to target enter the decision, for instance as a
+minimum success rate the stored option must also meet. \\
 2 & Tune a constant and a schedule with several tuner seeds. Record the policy on a selection band and
 replay it on the decision count and on every event clock the engine has (restarts, segments,
-checkpoints, budget phases). Check that a replay built from one run reproduces that run. \\
-3 & On the selection band, choose the clock and the best stored alternative: the tuned constant, the
-tuned schedule or the replay. \\
-4 & On an independent band, compare the policy with that choice and report one of three outcomes:
-\emph{table acceptable} (the policy's advantage is bounded below the tolerance), \emph{policy
-materially better}, or \emph{unresolved}. \\
-5 & Where the policy is better, keep it, preferably as a residual around the stored schedule; partial
-replays show which knobs need feedback, and a simple event counter or hand-written feedback rule may be
-enough. Where the outcome is unresolved, collect more runs before deciding. \\
+checkpoints, budget phases). Check that a replay built from one run reproduces that run, including a
+run with an event after its last decision. \\
+3 & On the selection band, choose one stored candidate among the tuned constant, the tuned schedule and
+the replays on the candidate clocks. \\
+4 & On an independent band, compare the policy with that candidate and report one of three outcomes:
+\emph{stored alternative acceptable} (two of three seeds bound the policy's advantage below $\delta$),
+\emph{policy materially better} (two of three seeds put it above $\delta$), or \emph{unresolved}. \\
+5 & Where the policy is materially better, keep it, preferably as a residual around the stored
+schedule; partial replays show where its advantage is sensitive, and a simple event counter or
+hand-written feedback rule may be enough. Where the outcome is unresolved, collect more runs before
+deciding. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -47,7 +50,7 @@ replay (the residual around a schedule on the restart clock).
 
 \subsection{Why the Function and the Engine Together}
 
-Genuine feedback appeared where certain search mechanics meet certain landscapes. The reading below is
+Policies beat their event-clock replays where certain search mechanics meet certain landscapes. The reading below is
 an interpretation, not something the experiments isolate. Schwefel's function f20 has its most
 prominent minima near the corners of the domain, far from one another. A BIPOP engine that stops a run early and
 restarts with the right population can reach it; when to stop and how large the next population should
@@ -79,13 +82,16 @@ the right minimum step depends on the spacing of the attraction basins, which is
 optimization. Campaign 3 made it an in-run knob. The result is nuanced. Per-cell tuning of the
 threshold's start and decay already captures a critical scale that is a fixed property of the function,
 and most of what the in-run knobs added to UES-CMA-ES was open-loop: better tuned constants and
-schedules, most on f15, f23 and CEC'22 F4 and F7. Feedback through the in-run knobs paid only on
-Katsuura's function, and the learned controller's gains over the original controller fell on the
+schedules, most on f15, f23 and CEC'22 F4 and F7. Replaying the in-run knobs lost only on Katsuura's
+function, a single cell whose partial replay locates a sensitivity rather than isolating the threshold;
+and the learned controller's gains over the original controller fell on the
 Gallagher and Katsuura functions, where a single scale is least likely to fit a whole run. For
-threshold-convergence algorithms this suggests a function-specific threshold schedule as the default,
-and an adaptive threshold where the landscape's useful scale changes during the search.
+threshold-convergence algorithms this suggests, as a hypothesis for further tests, a function-specific
+threshold schedule as the default and an adaptive threshold where the landscape's useful scale changes
+during the search.
 
 \subsection{Limits}
+\label{sec:limits}
 
 The study is at one dimension, $D = 20$, with one budget, $10^4 D$, on static functions. Dynamic
 problems, where the landscape changes in ways no clock can anticipate, are the setting in which H$'$

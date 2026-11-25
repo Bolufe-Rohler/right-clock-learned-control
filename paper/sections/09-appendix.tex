@@ -19,7 +19,9 @@ original scoring is kept in the repository.
 \midrule
 \multicolumn{3}{l}{\textit{Campaign 2: hypothesis H (when a knob acts); predictions commit 272c1e6}} \\
 P1a & Replaying the BIPOP restart-level knobs costs nothing (falsified by two or more cells per recipe
-where it loses). & Failed: it lost in 5 cells for the MLP and 2 for the LSTM, and never gained. \\
+where it loses), for the deterministic policies and, yoked, for the sampled ones. & Failed:
+deterministic, it lost in 5 cells for the MLP and 2 for the LSTM; sampled, in 4 and 2; it never
+gained. \\
 P1b & Replaying the in-run knobs loses in a majority of feedback cells, with a mean loss of at least
 half the feedback gain. & Failed for the MLP (4 of 8 cells; the mean condition held); held for the
 LSTM (5 of 6). \\
@@ -40,7 +42,9 @@ decision-count replay in a majority of feedback cells, and the remaining margin 
 feedback gain. & Held (f16 and f23; remaining 0.15 against half the gain, 0.81). \\
 P5b & The structural knobs replayed on the event clock cost nothing. & Held (0 cells; 4 on the
 decision-count clock). \\
-P5c & The in-run knobs carry feedback in 1 to 9 cells. & Held, thinly: one cell (f23). \\
+P5c & The in-run knobs carry feedback in 1 to 9 cells, with f21 to f24 over-represented relative to
+their share of the cells (4 of 19). & Held, thinly: one cell, f23, which is among f21 to f24 (1 of 1
+against a share of 4 of 19). \\
 P5d & Descriptive: the controller with in-run knobs against the original. & Better in f21, f22, f23 and
 CEC'22 F7, worse in none. \\
 \midrule

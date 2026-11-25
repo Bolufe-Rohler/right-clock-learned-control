@@ -60,6 +60,10 @@ def test_restart_clock_reproduces_its_source_run(policy):
         refs.append(e["runs"][i])
     for r, ref in zip(run_tasks(tasks, 1), refs):
         assert [r[k] for k in KEYS] == [ref[k] for k in KEYS]
+    # 2026-11-25: the table-only player (no network) gives the same runs as the evaluator
+    for (a, f, iid, d, seed, sp, bf, ni, _), ref in zip(tasks, refs):
+        r = replay.play_table(a, f, iid, d, seed, sp["override"], bf, ni)
+        assert [r[k] for k in KEYS] == [ref[k] for k in KEYS]
     for lab in ("rpev", "prinev", "prrsev"):
         e2, _ = ev("bipop", 16, f"{lab}_{var}")
         assert e2["controller"]["type"] == "restart_clock_replay"

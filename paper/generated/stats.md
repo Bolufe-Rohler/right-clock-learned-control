@@ -105,9 +105,9 @@
 - all 22 BIPOP cells, ppo_res_e10: mean feedback 0.448 -> beyond restart clock 0.151; explained 66.3%
 - all 22 BIPOP cells, ppo_res_lstm: mean feedback 0.329 -> beyond restart clock 0.079; explained 76.1%
 - all 22 BIPOP cells, ppo_ressched_e10: mean feedback 0.331 -> beyond restart clock 0.158; explained 52.2%
-- tolerance 0.05 decades (1.12x): of 130 cell x recipe comparisons, table acceptable 25, policy better 10, unresolved 95 (significantly better yet within tolerance: 0); cells with a table acceptable for some recipe 20, for every recipe 15 of 72
-- tolerance 0.10 decades (1.26x): of 130 cell x recipe comparisons, table acceptable 41, policy better 10, unresolved 79 (significantly better yet within tolerance: 0); cells with a table acceptable for some recipe 31, for every recipe 21 of 72
-- tolerance 0.25 decades (1.78x): of 130 cell x recipe comparisons, table acceptable 62, policy better 10, unresolved 58 (significantly better yet within tolerance: 0); cells with a table acceptable for some recipe 40, for every recipe 36 of 72
+- tolerance 0.05 decades (1.12x), against the policy's own replay: of 130 comparisons, replay acceptable 25, policy materially better 10, unresolved 95 (of which positive at zero margin: 0); same seeds also clear the tolerance against the budget-matched bar: 8; cells with the replay acceptable for some recipe 20, for every recipe 15 of 72
+- tolerance 0.10 decades (1.26x), against the policy's own replay: of 130 comparisons, replay acceptable 41, policy materially better 9, unresolved 80 (of which positive at zero margin: 1); same seeds also clear the tolerance against the budget-matched bar: 6; cells with the replay acceptable for some recipe 31, for every recipe 21 of 72
+- tolerance 0.25 decades (1.78x), against the policy's own replay: of 130 comparisons, replay acceptable 62, policy materially better 6, unresolved 62 (of which positive at zero margin: 4); same seeds also clear the tolerance against the budget-matched bar: 3; cells with the replay acceptable for some recipe 40, for every recipe 36 of 72
 - bipop f23 ppo_ressched_e10 feedback_event_det: mean dR +1.740, dSuccess +0.170; per seed +1.678 [+0.987, +2.361], +1.475 [+0.799, +2.130], +2.067 [+1.312, +2.799]
 - bipop f23 ppo_ressched_e10 vs_bar_det: mean dR +1.771, dSuccess +0.193; per seed +1.835 [+1.102, +2.539], +1.434 [+0.722, +2.130], +2.043 [+1.284, +2.794]
 - bipop f15 ppo_res_e10 feedback_event_det: mean dR +0.579, dSuccess -0.050; per seed +0.890 [+0.096, +1.684], +1.113 [+0.134, +2.079], -0.264 [-1.202, +0.682]

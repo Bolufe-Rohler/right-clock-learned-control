@@ -79,10 +79,12 @@ seeds). Only cells selected by the earlier comparison are shown; the text gives 
 cells.\label{fig:clock}}
 \end{figure}
 
-Feedback survived the restart clock in few cells: BIPOP f20 and f23 and BIPOP-aCMA f20 for all three
+The policies' advantage survived the restart clock in few cells: BIPOP f20 and f23 and BIPOP-aCMA f20 for all three
 recipes, and BIPOP f15 for the MLP. There, replaying the in-run knobs on the restart clock lost in every
-case, and replaying the restart-level knobs lost in 8 of the 10 cell and recipe pairs, so the policy uses
-both groups together within a restart. The prediction that restart-level knobs replayed on the restart
+one of the 10 cell and recipe pairs, and replaying the restart-level knobs lost in 8 of the 10 (the
+exceptions are the MLP around the constant on Schwefel's function, on both engines). A partial replay
+changes the states the live policy sees afterwards, so these losses locate where the policy's
+advantage is sensitive; they do not measure an interaction between the knob groups. The prediction that restart-level knobs replayed on the restart
 clock cost nothing (P6b) therefore failed, by three cells for the MLP, three for the LSTM and five for
 the residual on a schedule.
 
@@ -93,21 +95,21 @@ phases, so for this controller the budget is part of the right clock, and a rest
 All event-clock comparisons are for the deterministic policies. The sampled policies were compared only
 with a yoked replay on the decision-count clock.
 
-\subsection{Genuine Feedback by Function and Engine}
+\subsection{Where a Policy Beats Its Event-Clock Replay}
 
 Table~\ref{tab:map} collects, for every cell, how many recipes still beat the replay on the engine's
-own clock. Genuine feedback appears in four of the 72 cells: Schwefel's function (f20) on both BIPOP
+own clock. A deterministic policy outperformed its event-indexed replay in four of the 72 cells: Schwefel's function (f20) on both BIPOP
 engines with all three recipes, Katsuura's function (f23) on BIPOP-CMA-ES with all three, and
-Rastrigin's (f15) on BIPOP-CMA-ES with one. It appears in no UES-CMA-ES cell, in no differential
-evolution cell, and in no CEC'22 cell. The pattern follows the function more than the controller: in
-three of the four cells it appears for every recipe. Under a stricter rule, all three training seeds
+Rastrigin's (f15) on BIPOP-CMA-ES with one. No UES-CMA-ES cell, no differential evolution cell and no
+CEC'22 cell met the criterion. The pattern follows the function more than the controller: in three of
+the four cells it holds for every recipe. Under a stricter rule, all three training seeds
 rather than two, three of the four cells remain for at least one recipe; Rastrigin does not.
 
 \begin{table}[H]
 \caption{Recipes whose policy beats its replay on the engine's event clock, out of the recipes run,
 per function and engine (UES: segment index; UES+IR: segment and checkpoint; BIPOP engines: restart;
-L-SHADE and jSO: decision index, as they have no events). Bold: genuine feedback in at least one
-recipe. Empty: cell not in the study.\label{tab:map}}
+L-SHADE and jSO: decision index, as they have no events). Bold: a policy beats its event-clock replay
+for at least one recipe. Empty: cell not in the study.\label{tab:map}}
 \centering
 \small
 \input{generated/map.tex}
@@ -123,9 +125,10 @@ percentage points more runs. It also beat the budget-matched tuned bar by 1.77 d
 Here the policy earns its deployment cost.
 
 On Rastrigin's function (f15), the MLP trained around the tuned constant beat its restart-clock replay
-by 0.58 decades (per seed 0.89, 1.11 and $-0.26$), yet lost to the budget-matched tuned bar by 1.02
-decades in every seed, and reached the target in 48 points fewer runs. The policy uses feedback, but a
-tuned schedule is the better choice.
+by 0.58 decades (per seed 0.89, 1.11 and $-0.26$), yet lost to the budget-matched tuned bar for all
+three seeds, by 1.02 decades and 48 percentage points in target attainment on average: the tuned
+schedule reached the target in 95\% of the runs, the three policies in 54, 47 and 40\%. The policy beats
+its replay, but a tuned schedule is the better choice.
 
 On Schwefel's function (f20), the gain is real but modest: 0.35 decades over the restart-clock replay
 for the MLP on BIPOP-CMA-ES, consistent across the three seeds, with no change in the success rate. The
@@ -134,18 +137,23 @@ policy lowers the error it ends at without reaching the target more often.
 \subsection{Three Outcomes for Deployment}
 
 A cell without a detected gain is not a cell where the table is as good as the policy: the interval may
-simply be wide. Table~\ref{tab:tolerance} sorts the 130 comparisons of a policy with its replay on the
-engine's own clock (cell and recipe) into three outcomes. The table is acceptable when two of three
-seeds bound the policy's advantage below a tolerance; the policy is better when two of three seeds put
-it above zero; otherwise the comparison is unresolved. The tolerances were chosen after the results
-were known, so the table is a sensitivity analysis, not a test. At 0.10 decades (a ratio of 1.26 in the
-geometric mean error), the table is acceptable in 41 comparisons, the policy is better in 10, and 79 are
-unresolved; in 31 of the 72 cells the table is acceptable for at least one recipe.
+simply be wide. Table~\ref{tab:tolerance} is a sensitivity analysis against each policy's own
+event-clock replay. It sorts the 130 comparisons of a policy with that replay (cell and recipe) into
+three outcomes, with a tolerance $\delta$ applied in both directions: the replay is acceptable when two
+of three seeds bound the policy's advantage below $\delta$; the policy is materially better when two of
+three seeds put it above $\delta$; otherwise the comparison is unresolved. The tolerances were chosen
+after the results were known. At 0.10 decades (a ratio of 1.26 in the geometric mean error), the replay
+is acceptable in 41 comparisons, the policy is materially better in 9, and 80 are unresolved; in 31 of
+the 72 cells the replay is acceptable for at least one recipe. Rastrigin's function is the one positive
+cell of the map that falls short at 0.10 decades, and at 0.25 decades four of the ten positive cell and
+recipe pairs become unresolved. The map itself keeps the registered zero margin.
 
 \begin{table}[H]
-\caption{The 130 comparisons of a policy with its replay on the engine's own clock, by outcome, at
-three tolerances chosen after the results (two of three training seeds, 95\% intervals). Last column:
-cells in which the table is acceptable for at least one recipe.\label{tab:tolerance}}
+\caption{Sensitivity analysis: the 130 comparisons of a policy with its own event-clock replay, by
+outcome, at three tolerances chosen after the results (two of three training seeds, 95\% intervals).
+$^1$Cells in which the replay is acceptable for at least one recipe. $^2$Comparisons in which the same two
+or more seeds clear the tolerance against both the replay and the budget-matched tuned bar
+(descriptive).\label{tab:tolerance}}
 \centering
 \small
 \input{generated/tolerance.tex}
@@ -180,8 +188,11 @@ with the two recipes trained around the tuned constant, on the same 24 cells. Pa
 same runs, it was 0.40 decades ahead of the MLP around the constant, ahead in 6 cells and behind in
 none. The comparison is between two complete recipes: the schedule base was selected from four tuning
 chains, the constant base came from one (Section~\ref{sec:setup}), so it does not isolate the effect of
-the base's shape. On the decision-count clock its feedback gain showed in 10 cells; on the restart
-clock it survived in 3 (BIPOP f20, f23; BIPOP-aCMA f20).
+the base's shape. Nor is the advantage uniform in the cells where policies beat their replays: on
+Schwefel's function, the MLP around the constant was further ahead of the same tuned bar than the MLP
+around the schedule, on both engines (0.19 against 0.16 decades, and 0.64 against 0.53). On the
+decision-count clock the schedule recipe's feedback gain showed in 10 cells; on the restart clock it
+survived in 3 (BIPOP f20, f23; BIPOP-aCMA f20).
 
 \begin{table}[H]
 \caption{Residual policies against the tuned bars on the same 24 cells (deterministic policies): cells

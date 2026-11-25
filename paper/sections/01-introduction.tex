@@ -64,8 +64,8 @@ cells that had shown it.
 feedback only through knobs read while a local search is running, and that knobs read only at a restart
 can be replayed without loss. It was falsified: in BIPOP-CMA-ES, replaying the restart-level knobs on a
 decision-count clock lost in five cells for one policy recipe and two for another.
-\item \textbf{Genuine feedback is a property of the function and the engine together.} After
-event-clock replay it remained in four of 72 cells: Schwefel's function (BBOB f20) on both BIPOP
+\item \textbf{Where feedback remains depends on the function and the engine together.} A deterministic
+policy outperformed its event-indexed replay in four of 72 cells: Schwefel's function (BBOB f20) on both BIPOP
 variants, and Katsuura's function (f23) and, for one policy recipe, Rastrigin's (f15) on BIPOP-CMA-ES.
 It appeared in none of the differential evolution cells, whose policies were almost pure functions of
 time.

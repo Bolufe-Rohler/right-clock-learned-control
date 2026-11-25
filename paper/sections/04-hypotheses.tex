@@ -103,14 +103,17 @@ further edge cases to the test suite, and rebuilt the tables of every campaign-4
 11,880 extraction runs (8.4\%) a restart began after the last decision; the restart-level table changed
 for 114 of the 198 trained policies, and no in-run table changed. We re-ran the 264 affected evaluations
 (the full and restart-level replays of those policies) with unchanged policies and run pairs, and
-rescored P6a to P6c with the registered script. Both scorings are in the repository. The correction
-changed one registered outcome (P6a for the MLP) and left the map of genuine feedback unchanged.
+rescored P6a to P6c with the same scoring script. The re-run changed at least one published outcome in
+199 of the 264 evaluations (7,747 of the 614,880 run records, all in the two re-run replay arms). Both
+scorings are in the repository. The correction changed one registered outcome (P6a for the MLP) and
+left the map of cells where a policy beats its event-clock replay unchanged.
 
 \subsection{What Survives}
 
 The result is a weaker but better-supported claim than either hypothesis. The right clock explains most
-of what looks like feedback: no UES-CMA-ES cell kept feedback beyond its event-clock replay, and in the
-BIPOP engines the restart clock explained between 55 and 83\% of it in the cells that had shown
-feedback, and between 52 and 76\% averaged over all 22 BIPOP cells.
-What remains is genuine feedback that no clock reproduces, concentrated in a few function and engine
-pairs, and carried there by both knob groups together (Section~\ref{sec:results}).
+of what looks like feedback: no UES-CMA-ES cell met the feedback criterion against its event-clock
+replay, and in the BIPOP engines the restart clock explained between 55 and 83\% of it in the cells
+that had shown feedback, and between 52 and 76\% averaged over all 22 BIPOP cells. What remains is an
+advantage of the policy over the clocks we tested, concentrated in a few function and engine pairs. It
+need not be feedback that no clock could reproduce: a median table, sparse late rows, the capped
+restart count or an omitted budget phase can each leave a gap (Section~\ref{sec:validity}).

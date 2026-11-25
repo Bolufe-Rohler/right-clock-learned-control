@@ -48,7 +48,7 @@ Python 3.12.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-pytest tests                              # replay, clocks and bit-identity tests (a few minutes)
+python -m pytest -q tests                 # 34 tests, about 4 minutes; run from the repository root
 python paper/scripts/stats_figures.py     # the paper's numbers -> paper/generated/, figures -> paper/figures/
 python analytics/score_predictions.py     # campaign 2's predictions, scored
 python analytics/score_x5.py              # campaign 3
@@ -89,20 +89,57 @@ registered outcome (P6a for the MLP recipe) and left the map of genuine feedback
 
 ## Rerunning the campaigns
 
-`slurm/narval/README.md` gives the commands: setup, a preflight on one node, then stages A
-(tuning), B (training), C (evaluation) and D (analysis) for each campaign. Stage D runs
-`python -m mhrl.analytics --campaign4`, which builds every table in `analytics/results4/`
-from the raw evaluation outputs. The campaigns took about 25,000 core-hours (24,597 by Slurm job
-accounting, including the preflights, the campaign-4 re-run and the release checks).
+On a Slurm cluster of the Digital Research Alliance of Canada (the scripts ran on Nibi; details and
+options in `slurm/narval/README.md`):
 
-The tuned inputs the campaigns started from are in `inputs/cells/`; `slurm/narval/00-setup.sh`
-copies them into the run tree. The trained controllers and the raw outputs of every stage (about
-3.8 GB) are not in git; they are archived on Zenodo with this release (DOI to be added). Unpacking that
-archive and running stage D4 on it rebuilds `analytics/results4/` exactly.
+```bash
+bash slurm/narval/00-setup.sh                                  # environment; copies inputs/cells into the run tree
+ACCOUNT=<cpu-account> bash slurm/narval/01-preflight.sh --campaign4   # one node; read the report first
+ACCOUNT=<cpu-account> THEN="B C D" bash slurm/narval/submit.sh A      # campaign 1
+ACCOUNT=<cpu-account> THEN="B2 C2 D2" bash slurm/narval/submit.sh A2  # campaign 2
+ACCOUNT=<cpu-account> THEN="B3 C3 D3" bash slurm/narval/submit.sh A3  # campaign 3
+ACCOUNT=<cpu-account> THEN="D4" bash slurm/narval/submit.sh C4        # campaign 4 (uses campaigns 1-2's policies)
+```
+
+Each stage builds its job manifest once and skips finished jobs, so a stage can be resubmitted after
+failures. Stage D runs `python -m mhrl.analytics` with the campaign's flag and writes the tables to
+`$MHRL_RUN/analysis/`. The campaigns took about 25,000 core-hours (24,597 by Slurm job accounting,
+including the preflights, the campaign-4 re-run and the release checks).
+
+## Rebuilding the tables from the run archive
+
+The trained controllers, the source trajectories and the raw outputs of every stage (about 3.8 GB
+unpacked) are in the Zenodo archive `right-clock-runs-2026-11-24.tar.gz` (3.3 GB; sha256
+`2f19b6a00d874c69ef1840d2ceaa7aa148cc05debbb26d754da48a4b8612122f`; DOI to be added). It unpacks to:
+
+```
+results/cells/<engine>_<function>_d20/   tuned constants and schedules (every tuner seed), and per band
+                                         (extraction/, confirmation/, confirmation_regen/) one evaluation
+                                         file per arm, with the recorded trajectories of the sources
+models/<engine>_<function>_d20/<recipe>_s<seed>_tf/   trained controllers (checkpoint, training log)
+campaign/<stage>/                        job manifests, slice plans, completion marks, job logs;
+                                         campaign/C4/superseded-2026-11-23/: marks of the re-run evaluations
+```
+
+To rebuild `analytics/results4/` from it:
+
+```bash
+mkdir -p $SCRATCH/rcl && tar xzf right-clock-runs-2026-11-24.tar.gz -C $SCRATCH/rcl
+# on a cluster:
+ACCOUNT=<cpu-account> MHRL_RUN=$SCRATCH/rcl bash slurm/narval/submit.sh D4      # -> $SCRATCH/rcl/analysis/
+# or anywhere (one process, under an hour on 8 cores):
+MHRL_RESULTS=$SCRATCH/rcl/results MHRL_MODELS=$SCRATCH/rcl/models \
+    python -m mhrl.analytics --campaign4 --out $SCRATCH/rcl/analysis
+diff -r -x runs.csv.gz $SCRATCH/rcl/analysis analytics/results4 && echo TABLES-IDENTICAL
+cmp <(zcat $SCRATCH/rcl/analysis/runs.csv.gz) <(zcat analytics/results4/runs.csv.gz) && echo RUNS-IDENTICAL
+```
+
+The same check on the archive made before the campaign-4 correction (23 November) reproduced that
+archive's tables exactly.
 
 ## Tests
 
-34 tests, a few minutes on one core.
+34 tests, a few minutes on one core: `python -m pytest -q tests` from the repository root.
 
 - `test_ues13.py`: with neutral in-run knobs, a UES-CMA-ES episode is bit-identical to the
   original engine's; a table built from one recorded run, replayed on the segment-and-checkpoint
@@ -111,7 +148,8 @@ archive and running stage D4 on it rebuilds `analytics/results4/` exactly.
   zero scale is exactly its schedule.
 - `test_restart_clock.py`, `test_clock_final_interval.py`: a replay indexed by the restart clock
   reproduces its source run exactly (curve, final population and fitness), including runs with
-  many restarts and with restarts after the last decision; edge cases of the table builder.
+  many restarts and with restarts after the last decision; edge cases of the table builder; the
+  table-only player (`mhrl.replay.play_table`, no network) gives the evaluator's runs on identical seeds.
 
 ## License
 

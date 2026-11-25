@@ -49,6 +49,10 @@ runs other entries could shift. An external review found the defect on 23 Nov 20
 - Rastrigin (bipop f15, e10): the policy is 0.58 decades better than the event replay (originally 0.67).
   Per seed: 0.89, 1.11 and -0.26; two of three with the interval above zero. It is 1.02 decades worse than
   the budget-matched bar (unchanged).
-- The reading of the original scoring stands. The restart clock removes most of the apparent feedback; what
-  survives is concentrated in bipop f20, f23 and bipopa f20 (plus bipop f15 for e10), where replaying
-  either knob group on the restart clock loses.
+- The reading of the original scoring stands. The restart clock removes most of the apparent feedback in
+  the cells that had shown it (55-83%; 52-76% over all 22 BIPOP cells). What survives is an advantage
+  over the restart clock, concentrated in bipop f20, f23 and bipopa f20 (plus bipop f15 for e10). In
+  those 10 cell x recipe pairs, replaying the in-run knobs on the restart clock loses in 10 and
+  replaying the restart-level knobs in 8 (the exceptions: e10 on f20, both engines). Partial replays
+  change later states, so these counts locate sensitivity; they do not estimate an interaction between
+  the knob groups.

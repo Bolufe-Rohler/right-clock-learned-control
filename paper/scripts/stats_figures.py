@@ -202,36 +202,46 @@ for rec in ("ppo_res_e10", "ppo_res_lstm", "ppo_ressched_e10"):
     lines.append(f"- all {len(fb_all)} BIPOP cells, {rec}: mean feedback {m1:.3f} -> beyond restart clock "
                  f"{m2:.3f}; explained {1 - m2 / m1:.1%}")
 
-# three outcomes per cell x recipe on the engine's own clock (post hoc tolerances)
+# three outcomes per cell x recipe against the policy's own event-clock replay (post hoc tolerances,
+# applied in both directions); last column: the same seeds also clear the tolerance against the
+# budget-matched tuned bar (descriptive)
 DELTAS = (0.05, 0.10, 0.25)
 oc = []
 for algo, (comp, recs) in RULE.items():
     for rec in recs:
-        d = g[(g.comparison == comp) & (g.recipe == rec) & (g.algo == algo)]
-        for cell, x in d.groupby("cell"):
+        d = g[(g.comparison == comp) & (g.recipe == rec) & (g.algo == algo)].set_index(["cell", "training_seed"])
+        bar = g[(g.comparison == "vs_bar_det") & (g.recipe == rec) & (g.algo == algo)].set_index(
+            ["cell", "training_seed"])[["dR_lo"]].rename(columns={"dR_lo": "bar_lo"})
+        d = d.join(bar, how="left")
+        for cell, x in d.groupby(level=0):
             oc.append({"cell": cell, "algo": algo, "recipe": rec, "pos": int((x.dR_lo > 0).sum()),
-                       **{f"acc{dl}": int((x.dR_hi < dl).sum()) for dl in DELTAS}})
+                       **{f"acc{dl}": int((x.dR_hi < dl).sum()) for dl in DELTAS},
+                       **{f"mat{dl}": int((x.dR_lo > dl).sum()) for dl in DELTAS},
+                       **{f"both{dl}": int(((x.dR_lo > dl) & (x.bar_lo > dl)).sum()) for dl in DELTAS}})
 oc = pd.DataFrame(oc)
 oc_rows = []
 for dl in DELTAS:
-    acc, better = oc[f"acc{dl}"] >= 2, oc.pos >= 2
+    acc, mat = oc[f"acc{dl}"] >= 2, (oc[f"mat{dl}"] >= 2) & ~(oc[f"acc{dl}"] >= 2)
     per = oc.assign(A=acc).groupby("cell").A.agg(["any", "all"])
-    row = {"delta": dl, "comparisons": len(oc), "acceptable": int(acc.sum()),
-           "policy_better": int((better & ~acc).sum()), "unresolved": int((~better & ~acc).sum()),
-           "better_but_within": int((better & acc).sum()), "cells_any": int(per["any"].sum()),
-           "cells_all": int(per["all"].sum()), "cells": len(per)}
+    row = {"delta": dl, "comparisons": len(oc), "acceptable": int(acc.sum()), "material": int(mat.sum()),
+           "unresolved": int((~acc & ~mat).sum()), "both": int((oc[f"both{dl}"] >= 2).sum()),
+           "zero_pos_unresolved": int(((oc.pos >= 2) & ~acc & ~mat).sum()),
+           "cells_any": int(per["any"].sum()), "cells_all": int(per["all"].sum()), "cells": len(per)}
     oc_rows.append(row)
-    lines.append(f"- tolerance {dl:.2f} decades ({10 ** dl:.2f}x): of {row['comparisons']} cell x recipe "
-                 f"comparisons, table acceptable {row['acceptable']}, policy better {row['policy_better']}, "
-                 f"unresolved {row['unresolved']} (significantly better yet within tolerance: "
-                 f"{row['better_but_within']}); cells with a table acceptable for some recipe "
-                 f"{row['cells_any']}, for every recipe {row['cells_all']} of {row['cells']}")
-tol = ["\\begin{tabular}{rcccc}", "\\toprule",
-       "\\textbf{Tolerance} & \\textbf{Table acceptable} & \\textbf{Policy better} & \\textbf{Unresolved} & "
-       "\\textbf{Cells, any recipe} \\\\", "\\midrule"]
+    lines.append(f"- tolerance {dl:.2f} decades ({10 ** dl:.2f}x), against the policy's own replay: of "
+                 f"{row['comparisons']} comparisons, replay acceptable {row['acceptable']}, policy materially "
+                 f"better {row['material']}, unresolved {row['unresolved']} (of which positive at zero margin: "
+                 f"{row['zero_pos_unresolved']}); same seeds also clear the tolerance against the budget-matched "
+                 f"bar: {row['both']}; cells with the replay acceptable for some recipe {row['cells_any']}, "
+                 f"for every recipe {row['cells_all']} of {row['cells']}")
+tol = ["\\begin{tabular}{rccccc}", "\\toprule",
+       "\\textbf{Tolerance} & \\textbf{Replay} & \\textbf{Policy materially} & \\textbf{Unresolved} & "
+       "\\textbf{Cells, replay} & \\textbf{Policy also} \\\\",
+       " & \\textbf{acceptable} & \\textbf{better} & & \\textbf{acceptable$^1$} & "
+       "\\textbf{beats the bar$^2$} \\\\", "\\midrule"]
 for r in oc_rows:
     tol.append(f"{r['delta']:.2f} decades ({10 ** r['delta']:.2f}$\\times$) & {r['acceptable']} & "
-               f"{r['policy_better']} & {r['unresolved']} & {r['cells_any']} of {r['cells']} \\\\")
+               f"{r['material']} & {r['unresolved']} & {r['cells_any']} of {r['cells']} & {r['both']} \\\\")
 tol += ["\\bottomrule", "\\end{tabular}"]
 (OUT / "tolerance.tex").write_text("\n".join(tol) + "\n")
 
@@ -310,7 +320,7 @@ ax.set_xlabel("Discovery credit, R3a $-$ R2 (decades)")
 ax.set_ylabel("Feedback gain, R4 $-$ R3a (decades)")
 ax.legend(frameon=False, loc="upper right")
 fig.tight_layout()
-fig.savefig(FIG / "ladder_split.pdf")
+fig.savefig(FIG / "ladder_split.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 
 # Figure: index clock vs event clock in feedback cells
@@ -344,7 +354,7 @@ for ax, (rec, cells, title) in zip(axes, panels):
 axes[1].legend(frameon=False, loc="lower right", fontsize=6.5)
 axes[-1].set_xlabel("Policy minus replay, mean R (decades)")
 fig.tight_layout()
-fig.savefig(FIG / "clock.pdf")
+fig.savefig(FIG / "clock.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 
 (OUT / "stats.md").write_text("# Numbers cited in sections 5-6 (generated)\n\n" + "\n".join(lines) + "\n")

@@ -443,3 +443,32 @@ def ues_replay_policy(spec):
             return self.sp.decode(self.z[i], logits)
 
     return ReplayPolicy(spec)
+
+
+def play_table(algo, fid, iid, dim, seed, override, budget_factor, n_intervals):
+    """Table-only player (2026-11-25): run the engine with every knob taken from a full replay
+    table (an override whose indices cover all knobs, on either clock), without any network.
+    The evaluator's full replay arms compute the policy's forward pass and then override every
+    component; this gives the same actions and therefore the same runs
+    (tests/test_restart_clock.py checks it on identical seeds). Partial replays still need the
+    live policy."""
+    from .algorithms import get_algorithm
+    from .env import Episode
+    from .evaluate import run_score
+    n = get_algorithm(algo).ACTION_DIM
+    idx = set(override.get("in_idx", [])) | set(override.get("rs_idx", [])) | set(
+        np.flatnonzero(override.get("mask", np.zeros(n, bool))).tolist())
+    if idx != set(range(n)):
+        raise ValueError("play_table needs a full replay (every knob from the table)")
+    ep = Episode(algo, fid, iid, dim, seed, budget_factor, n_intervals)
+    o = ep.reset()
+    done, t, ev = False, 0, {}
+    info = {"solved": False, "log_err": ep.cur_log_err, "nfe": 0}
+    while not done:
+        a = apply_override(np.zeros(n), override, t, o, ev)
+        o, _, done, info = ep.step(a)
+        t += 1
+    return {"fid": fid, "iid": iid, "seed": seed, "final_log_err": info["log_err"],
+            "solved": bool(info["solved"]), "nfe": int(info["nfe"]), "budget": ep.budget,
+            "score": run_score(info["log_err"], info["solved"], info["nfe"], ep.budget),
+            "curve": np.array(ep.curve, dtype=np.float64)}

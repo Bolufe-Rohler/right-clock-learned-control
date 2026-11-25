@@ -84,7 +84,10 @@ other random actions, must reproduce the run exactly. They do, for both BIPOP en
 restarts, including runs with a restart after the last decision (Section~\ref{sec:correction}), and for
 UES-CMA-ES with checkpoints. The test also confirms that the restart-level knobs act only at restarts.
 Single-run identity checks the implementation, nothing more: it does not show that the median over runs
-is the best table on that clock.
+is the best table on that clock. In our evaluator, a full replay still computes the policy's forward
+pass and then overrides every action component; a table-only player in the repository, checked against
+the evaluator on identical seeds, gives the same runs without a network, which is the form a stored
+table would be deployed in. Partial replays need the live policy.
 
 What the event-clock comparison measures is the margin of the full policy over one specified table: the
 median of its own actions, indexed by the engine's events. An event-indexed table is not blind to the
@@ -127,7 +130,9 @@ band. The \emph{best of ten} uses all ten chains.
 shows an effect only when at least two of the three seeds have a 95\% interval on the same side of zero.
 \item \textbf{Clean bands.} Tuning and training use training-range instances; replay tables and the
 budget-matched bars are built on the extraction band (60 runs on further training-range instances); all
-comparisons use the confirmation band, held-out instances and seeds used by nothing else.
+comparisons use the confirmation band, whose instances and seeds play no part in training, tuning or
+building tables. The confirmation band is reused across comparisons and campaigns: it also identified
+the feedback cells that campaign 4 revisited (Section~\ref{sec:limits}).
 \item \textbf{Paired statistics.} Differences are paired on (instance, seed) and summarised by their
 mean with a 95\% bootstrap interval over instances, 10,000 resamples \cite{Efron1993}; on a CEC'22
 function, which has one official instance, runs are resampled instead.

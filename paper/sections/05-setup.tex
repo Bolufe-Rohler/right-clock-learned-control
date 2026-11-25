@@ -92,9 +92,12 @@ cell's budget-matched tuned schedule, phase by phase, instead of the tuned const
 
 The UES recipes train for 29,088 episodes and the residual recipes for 19,200. A tuning chain uses
 about 4,456 runs, so the budget-matched bars use $k = 6$ chains for the UES recipes and $k = 4$ for the
-residual ones. The match counts runs: one training episode and one tuning run each spend one full budget
-of objective calls. It does not count core-hours (a policy's forward passes cost extra) or the cost of
-deploying the result. The residual MLP's constant base is the constant of tuner chain t0; the schedule
+residual ones. The bars are matched by run count under a common evaluation cap: a training episode and
+a tuning run each stop at the same budget, or earlier when the target is reached. The match does not
+count objective calls, core-hours (a policy's forward passes cost extra) or the cost of
+deploying the result, and a bar selected by the extraction band's mean score also credits reaching the
+target early. Reported against the training budget, the residual recipes also inherit the tuning that
+chose their base, which a total cost of discovery would add. The residual MLP's constant base is the constant of tuner chain t0; the schedule
 base of the residual on schedule is the budget-matched schedule, selected from four chains on the
 extraction band. The two residual recipes therefore differ in how much tuning selected their base, as
 well as in the base's shape.
@@ -111,7 +114,9 @@ training-range instances.
 
 Training and tuning use BBOB instances from a training range and regenerated CEC'22 instances. Replay
 tables and the selection of the budget-matched bars use the extraction band: 60 runs on further
-training-range instances. Every comparison is made on the confirmation band, used by nothing else: for
+training-range instances. Every comparison is made on the confirmation band, which plays no part in
+training, tuning or building tables (it is reused across comparisons, as Section~\ref{sec:limits}
+notes): for
 BBOB, instances 101 to 150 with two runs each; for CEC'22, the official instance with 60 runs, and a
 second band of regenerated instances 6001 to 6020 with five runs each, reported separately. All arms of
 a cell share the same instances and seeds, which the repository's seed ledger fixes. In total the
