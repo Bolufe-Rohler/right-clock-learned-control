@@ -110,7 +110,8 @@ including the preflights, the campaign-4 re-run and the release checks).
 
 The trained controllers, the source trajectories and the raw outputs of every stage (about 3.8 GB
 unpacked) are in the Zenodo archive `right-clock-runs-2026-11-24.tar.gz` (3.3 GB; sha256
-`2f19b6a00d874c69ef1840d2ceaa7aa148cc05debbb26d754da48a4b8612122f`; DOI to be added). It unpacks to:
+`2f19b6a00d874c69ef1840d2ceaa7aa148cc05debbb26d754da48a4b8612122f`), Zenodo DOI
+[10.5281/zenodo.24473179](https://doi.org/10.5281/zenodo.24473179). It unpacks to:
 
 ```
 results/cells/<engine>_<function>_d20/   tuned constants and schedules (every tuner seed), and per band
