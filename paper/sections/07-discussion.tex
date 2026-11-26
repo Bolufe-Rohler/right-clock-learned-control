@@ -17,7 +17,6 @@ deployment decision should be chosen among all the stored options, not only the 
 
 \begin{table}[H]
 \caption{A procedure for deciding what to deploy, from the ladder.\label{box:procedure}}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \begin{tabularx}{\textwidth}{rL}
 \toprule
 1 & Before testing, fix the tolerance $\delta$: the largest loss in $R$ acceptable from using a stored
@@ -104,7 +103,9 @@ feedback gain. The restart count in the observations saturates at 20 restarts, w
 clock. A cell ``shows'' an effect when two of three training seeds agree; with more seeds some
 borderline cells would move. Three trained policies per recipe say little about training variability,
 and the intervals condition on the fitted policies and tables; the seeds' outcomes are also tied by
-shared test instances. The event-clock conclusions are for the deterministic policies only.
+shared test instances. In a separate experiment with the same UES-CMA-ES controller recipe on CEC'13
+functions at $D = 20$ (unpublished data), 1 of 16 training runs on the Lunacek bi-Rastrigin function
+(F17) never left the default's level of error; three seeds cannot detect failures at that rate. The event-clock conclusions are for the deterministic policies only.
 
 The design has further limits. Every controller is a specialist, trained for one function, and the
 cells are a convenience sample: the differential evolution engines are represented by 11 L-SHADE cells
@@ -112,7 +113,14 @@ and a single jSO cell. Campaign 4 reused the confirmation runs that had identifi
 feedback cells; it is a paired test of a new comparator, and the all-cell summaries address the
 selection, but a fresh test cohort would be a stronger replication. The tolerances of the three-outcome
 table were chosen after the results. The discovery credit compares the replay with a three-phase tuned
-schedule; a richer schedule family, searched directly, could close part of that gap. Finally, the
+schedule; a richer schedule family, searched directly, could close part of that gap. In the same
+separate experiment it did not on two of three functions: a CMA-ES search over the first three decisions
+of the segment clock, one search per discovery run with the policy's budget of training episodes,
+trailed the policy by 1.02 decades [0.67, 1.37] on the shifted Rastrigin function (F11) and by 3.9
+[1.7, 6.1] on F17, over 16 runs per method, and was not distinguishable from it on F19. Matching
+budgets by run count, as here, can also hide differences in cost: in that experiment, the policy's
+core-hours per training episode exceeded the search's by 39\% on F19, against 4 and 9\% on F11 and
+F17. Finally, the
 restart-clock replay first missed restarts that began after the last decision; an external review
 found it, and the correction changed one registered outcome (Section~\ref{sec:correction}). Tests of
 replay identity should include runs whose last event falls after the last decision.
@@ -124,7 +132,6 @@ authors and reviewers of learned-control papers.
 
 \begin{table}[H]
 \caption{Checklist for reporting a learned controller of a metaheuristic.\label{tab:checklist}}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \begin{tabularx}{\textwidth}{lL}
 \toprule
 \textbf{Item} & \textbf{Report} \\

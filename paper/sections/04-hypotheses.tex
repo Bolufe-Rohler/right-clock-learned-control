@@ -72,20 +72,24 @@ cells, so it is a paired test of a new comparator, not an independent replicatio
 \end{itemize}
 
 \begin{table}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
 \caption{Hypotheses, the campaigns that tested them and the outcome. Commit hashes refer to the
 repository's \texttt{analytics-paper} branch; each predictions file was committed before the runs it
 predicts.\label{tab:history}}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\begin{tabularx}{\textwidth}{llLl}
+\begin{tabularx}{\fulllength}{lllL}
 \toprule
-\textbf{Campaign} & \textbf{Tests} & \textbf{Outcome} & \textbf{Predictions commit} \\
+\textbf{Campaign} & \textbf{Tests} & \textbf{Predictions commit} & \textbf{Outcome} \\
 \midrule
-1 & none (the ladder as is) & UES: no feedback; BIPOP family: feedback in 8 and 6 of 24 cells & analysis script before the test stage \\
-2 & H (when a knob acts) & falsified (P1a); P2 failed; P3a held & \texttt{272c1e6} \\
-3 & H$'$ in UES-CMA-ES & P5a, P5b, P5c held & \texttt{b963c19} \\
-4 & H$'$ in BIPOP engines & P6a held for 1 of 3 recipes (2 of 3 as first scored); P6b failed; P6c held & \texttt{40d1d74} \\
+1 & none (the ladder as is) & analysis script before the test stage & UES: no feedback; BIPOP family: feedback in 8 and 6 of 24 cells \\
+\midrule
+2 & H (when a knob acts) & \texttt{272c1e6} & falsified (P1a); P2 failed; P3a held \\
+\midrule
+3 & H$'$ in UES-CMA-ES & \texttt{b963c19} & P5a, P5b, P5c held \\
+\midrule
+4 & H$'$ in BIPOP engines & \texttt{40d1d74} & P6a held for 1 of 3 recipes (2 of 3 as first scored); P6b failed; P6c held \\
 \bottomrule
 \end{tabularx}
+\end{adjustwidth}
 \end{table}
 
 The full scorecard of every registered prediction is in Appendix~\ref{app:scorecard}.

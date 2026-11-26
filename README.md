@@ -154,7 +154,7 @@ archive's tables exactly.
 ## License
 
 Code: MIT (`LICENSE`). Result tables, predictions and paper text: CC BY 4.0. The files
-`paper/mdpi.cls`, `paper/mdpi.bst` and the logos are MDPI's template and follow MDPI's terms.
+in `paper/Definitions/` are MDPI's official LaTeX template (class v6.5e) and follow MDPI's terms.
 
 ## Acknowledgments
 

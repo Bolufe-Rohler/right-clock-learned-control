@@ -1,14 +1,10 @@
-%  MDPI Analytics. Class files from MDPI's LaTeX template (via github.com/ihrke/mdpi, April 2024
-%  copy: paths flattened, hyperref loaded here). Before submission, drop the body into the current
-%  official template (https://www.mdpi.com/authors/latex) or submit from Overleaf.
+%  MDPI Analytics. Class files: MDPI's official LaTeX template (class v6.5e, Definitions/,
+%  received 2026-11-26). The class loads hyperref, tabularx, natbib and the bibliography style.
 %  Build: latexmk -pdf main.tex
-\documentclass[analytics,article,submit,pdftex,moreauthors]{mdpi}
-\usepackage{hyperref}
-\usepackage{tabularx}
+\documentclass[analytics,article,submit,pdftex,oneauthor]{Definitions/mdpi}
 
 % Draft helpers (remove before submission)
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
-\newenvironment{outline}{\par\noindent\textcolor{blue}{\textbf{Draft outline.}}\begin{itemize}\color{blue}}{\end{itemize}}
 
 \firstpage{1}
 \makeatletter
@@ -23,15 +19,12 @@
 \daterevised{ }
 \dateaccepted{ }
 \datepublished{ }
-\hreflink{https://doi.org/}
 
 \Title{On the Right Clock: When Learned Control of Metaheuristics Needs Feedback}
-\TitleCitation{On the Right Clock: When Learned Control of Metaheuristics Needs Feedback}
 \newcommand{\orcidauthorA}{0000-0002-3181-1864}
 \Author{Antonio Bolufé-Röhler \orcidA{}}
 \AuthorNames{Antonio Bolufé-Röhler}
-\AuthorCitation{Bolufé-Röhler, A.}
-\address{School of Mathematical and Computational Sciences, University of Prince Edward Island, Charlottetown, PE C1A 4P3, Canada}
+\address[1]{School of Mathematical and Computational Sciences, University of Prince Edward Island, Charlottetown, PE C1A 4P3, Canada; aboluferohler@upei.ca}
 \corres{Correspondence: aboluferohler@upei.ca}
 
 \abstract{Learned controllers of metaheuristics are usually reported by one number, which mixes three
@@ -75,11 +68,12 @@ raw outputs of every stage are archived on Zenodo, \todo{Zenodo DOI}.}
 \acknowledgments{We acknowledge the support of the Natural Sciences and Engineering Research Council
 of Canada (NSERC), funding reference number RGPIN-2021-03205. This research was enabled in part by the
 support provided by ACENET (\url{https://ace-net.ca}) and the Digital Research Alliance of Canada
-(\url{https://alliancecan.ca}). During this work the author used Claude (Anthropic) to help write the
-experiment code and the analysis scripts and to draft the text, and ChatGPT (OpenAI) for an
-independent check of the manuscript, code and results, which found the defect corrected in
-Section~\ref{sec:correction}. The author reviewed and edited all of it and takes full responsibility
-for the content of this publication.}
+(\url{https://alliancecan.ca}). During the preparation of this study and manuscript, the author used
+Claude (Anthropic, Claude Opus 5.5) for the purposes of writing the experiment code and the analysis
+scripts and drafting the text, and ChatGPT (OpenAI, Astra 6.2) for the purposes of an independent check
+of the manuscript, code and results, which found the defect corrected in
+Section~\ref{sec:correction}. The author has reviewed and edited the output and takes full
+responsibility for the content of this publication.}
 
 \conflictsofinterest{The author declares no conflicts of interest.}
 
