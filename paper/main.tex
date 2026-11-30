@@ -24,19 +24,20 @@
 \address[1]{School of Mathematical and Computational Sciences, University of Prince Edward Island, Charlottetown, PE C1A 4P3, Canada; aboluferohler@upei.ca}
 \corres{Correspondence: aboluferohler@upei.ca}
 
-\abstract{Learned controllers of metaheuristics are usually reported by one number, which mixes three
-sources of gain: a better constant configuration, a better schedule, and feedback from the state of the
-run. Only feedback requires running the policy at deployment. We separate them with an attribution
-ladder whose key rung replays a policy's recorded actions, indexed by a clock, without reading the
-state. Across six engines (UES-CMA-ES with and without in-run knobs, BIPOP-CMA-ES, BIPOP-aCMA-ES,
-L-SHADE, jSO), nineteen BBOB and CEC'22 functions at 20 dimensions and 614,880 test runs, with
-predictions committed before the last three of four campaigns, the clock decided most of what looked
-like feedback. Replaying on the engine's own events left no UES-CMA-ES cell meeting the feedback
-criterion and, in the BIPOP engines, explained 55 to 83\% of the apparent feedback in the cells that had
-shown it. A hypothesis based on when a knob acts was falsified. A deterministic policy outperformed its
-event-indexed replay in four of 72 cells, all in the BIPOP engines, and beating its replay did not
-always make it better than a tuned schedule. We propose reporting three outcomes against a stated
-tolerance: stored alternative acceptable, policy materially better, or unresolved.}
+\abstract{Learned controllers of metaheuristics are usually reported by one number that mixes three
+sources of gain: a better constant configuration, a better schedule, and feedback from the run's state.
+Only feedback requires running the policy at deployment. We separate them with an attribution
+ladder whose key rung replays a policy's recorded actions on a clock, without reading the state. We
+studied six engines (UES-CMA-ES in two variants, BIPOP-CMA-ES, BIPOP-aCMA-ES, L-SHADE, jSO) on nineteen
+BBOB and CEC'22 functions at 20 dimensions: 614,880 confirmation runs across 72 engine--function cells,
+with predictions committed before three of four campaigns. The clock decided most of what looked like
+feedback. Replay on event clocks left no UES-CMA-ES cell meeting the feedback criterion. In the BIPOP
+engines it explained 55--83\% of the apparent feedback in cells selected by an earlier comparison on
+the same runs, and 52--76\% over all 22 cells; the registered prediction held for one of three
+recipes. A knob-timing hypothesis was falsified. Deterministic policies outperformed their
+event-indexed replay in four of 72 cells, all BIPOP, and beating the replay did not always beat a tuned
+schedule. We propose reporting three outcomes against a stated tolerance: stored alternative
+acceptable, policy materially better, or unresolved.}
 
 \keyword{dynamic algorithm configuration; parameter control; reinforcement learning; meta-black-box
 optimization; CMA-ES; differential evolution; evaluation methodology; schedules; replay}

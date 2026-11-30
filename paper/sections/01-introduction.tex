@@ -49,23 +49,31 @@ depends mostly on the clock. We applied the ladder to learned controllers of six
 UES-CMA-ES \cite{TamayoVera2021} with and without in-run knobs, BIPOP-CMA-ES \cite{Hansen2009},
 BIPOP-aCMA-ES \cite{Jastrebski2006}, L-SHADE \cite{Tanabe2014} and jSO \cite{Brest2017}. The functions
 were the ten multimodal BBOB functions f15--f24 \cite{Hansen2009BBOB} and nine CEC'22 functions
-\cite{Kumar2022CEC}, at 20 dimensions: 72 engine and function cells, with 614,880 runs on held-out
-test instances. The study ran as four campaigns, and the predictions for each were committed to the
-repository before its runs (Section~\ref{sec:hypotheses}).
+\cite{Kumar2022CEC}, at 20 dimensions: 614,880 confirmation runs across 72 engine--function cells.
+The confirmation runs play no part in training, tuning or building tables. On BBOB they use instances
+outside the training range; on CEC'22 they use the official instance with new seeds, and a separate
+band of regenerated instances. The study ran as four campaigns. For the last three, the predictions were committed to the
+repository before the runs; for the first, the analysis script was committed before its test stage
+(Section~\ref{sec:hypotheses}).
 
 The main findings are these.
 \begin{enumerate}
 \item \textbf{The clock changes the verdict.} Giving UES-CMA-ES checkpoints inside its segments created
 apparent feedback in two cells: the policy beat its decision-count replay by 1.61 decades on average.
 Replayed by segment and checkpoint, the margin fell to 0.15 decades and was significant in neither cell.
-In the BIPOP engines, the restart clock explained between 55 and 83\% of the apparent feedback in the
-cells that had shown it.
+In the BIPOP engines, the restart clock explained 55 to 83\% of the apparent feedback in the cells
+that the decision-count comparison had selected on the same confirmation runs, and 52 to 76\% over all
+22 BIPOP cells. These reductions are descriptive. The registered prediction, that the restart-clock
+replay would beat the decision-count replay in a strict majority of each recipe's feedback cells and
+recover at least half of the gain, held for one of the three recipes after the correction
+(Section~\ref{sec:correction}).
 \item \textbf{When a knob acts does not predict feedback.} Our first hypothesis was that a policy needs
 feedback only through knobs read while a local search is running, and that knobs read only at a restart
 can be replayed without loss. It was falsified: in BIPOP-CMA-ES, replaying the restart-level knobs on a
 decision-count clock lost in five cells for one policy recipe and two for another.
-\item \textbf{Where feedback remains depends on the function and the engine together.} A deterministic
-policy outperformed its event-indexed replay in four of 72 cells: Schwefel's function (BBOB f20) on both BIPOP
+\item \textbf{Where feedback remains depends on the function and the engine together.} Only the
+deterministic policies were replayed on event clocks, and they outperformed their event-indexed replay
+in four of the 72 cells: Schwefel's function (BBOB f20) on both BIPOP
 variants, and Katsuura's function (f23) and, for one policy recipe, Rastrigin's (f15) on BIPOP-CMA-ES.
 It appeared in none of the differential evolution cells, whose policies were almost pure functions of
 time.

@@ -2,12 +2,14 @@
 \label{sec:conclusions}
 
 Whether a learned controller of a metaheuristic appears to need feedback depends, for the most part,
-on the clock used to replay it. Across six engines, 72 cells and four campaigns, with predictions
-committed before the last three, replaying a policy on the engine's own events left no UES-CMA-ES cell
-meeting the feedback criterion and, in the two BIPOP engines, explained between 55 and 83\% of the
-apparent feedback in the cells that had shown it (52 to 76\% over all 22 cells). A hypothesis based on
-when a knob is read failed. A deterministic policy outperformed its event-indexed replay in only four
-cells, Schwefel's function on both BIPOP engines and Katsuura's and Rastrigin's functions on
+on the clock used to replay it. Across six engines and 72 cells, with 614,880 confirmation runs in four
+campaigns and predictions committed before the last three, replaying a policy on the engine's own
+events left no UES-CMA-ES cell meeting the feedback criterion. In the two BIPOP engines it explained 55
+to 83\% of the apparent feedback in the cells that the decision-count comparison had selected on the
+same runs, and 52 to 76\% over all 22 cells; these reductions are descriptive, and the registered
+prediction held for one of three recipes. A hypothesis based on when a knob is read failed. The
+deterministic policies, the only ones replayed on event clocks, outperformed their event-indexed
+replay in only four cells, Schwefel's function on both BIPOP engines and Katsuura's and Rastrigin's functions on
 BIPOP-CMA-ES; that is an advantage over the clocks we tested, which a richer table might narrow.
 Beating its own replay did not always make a policy the right thing to deploy: on Rastrigin's function
 a tuned schedule did better. Across all 24 cells where both were trained, learning the policy as a
