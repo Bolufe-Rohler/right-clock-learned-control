@@ -78,7 +78,8 @@ variants, and Katsuura's function (f23) and, for one policy recipe, Rastrigin's 
 It appeared in none of the differential evolution cells, whose policies were almost pure functions of
 time.
 \item \textbf{Beating the replay is not winning the deployment.} On Katsuura's function the policy beat
-both its replay and the best budget-matched tuned schedule by more than 1.7 decades. On Rastrigin's it
+both its replay and the best tuned schedule matched to its training by run count, under a common
+evaluation cap, by more than 1.7 decades. On Rastrigin's it
 beat its replay yet lost to the tuned schedule by a decade. For most cells without detected feedback,
 the intervals are too wide to call a stored table as good as the policy, so we report three outcomes
 against a stated tolerance.

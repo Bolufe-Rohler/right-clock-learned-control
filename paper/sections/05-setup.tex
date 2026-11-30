@@ -4,7 +4,8 @@
 \subsection{Engines and Knobs}
 
 Table~\ref{tab:engines} lists the six engines and the knobs a controller sets. Each knob maps an action
-component $z \in [-1, 1]$ to a parameter, and $z = 0$ gives the engine's published default.
+component $z \in [-1, 1]$ to a parameter, and $z = 0$ gives the engine's published default, except for
+UES-CMA-ES's structural knobs, where it gives the middle of each knob's range (see below).
 
 \begin{table}[H]
 \caption{Engines, knobs and when each knob is read. In-run knobs are read while a local search is in
@@ -43,7 +44,8 @@ identical to the original engine's run, a property the test suite checks. For ev
 UES-CMA-ES's structural knobs, $z = 0$ is the reference configuration (the multipliers are $1$ and the
 shifts $0$). The structural knobs map $z \in [-1, 1]$ onto each knob's range, so $z = 0$ is the middle of
 the range, not the reference; the segment budget, for example, decodes to $0.31$ of the remaining
-budget, while the reference uses $0.08$.
+budget, while the reference uses $0.08$. The default arm R0 of UES-CMA-ES runs the reference
+configuration.
 
 \subsection{Functions and Cells}
 

@@ -5,7 +5,9 @@
 
 An engine is run on a problem instance with a budget of $B$ function evaluations. At decision points
 $t = 0, 1, \dots, T-1$ a controller sets the engine's $A$ knobs, $a_t \in [-1,1]^A$, which the engine maps
-to its own parameter ranges; $a = 0$ is the engine's default. A learned policy $\pi$ chooses
+to its own parameter ranges; $a = 0$ is the engine's default, except for the structural knobs of
+UES-CMA-ES, where it is the middle of each knob's range (Section~\ref{sec:setup}). The default rung R0
+runs the engine's default configuration in every engine. A learned policy $\pi$ chooses
 $a_t = \pi(s_t)$ from an observation $s_t$ of the run. In the residual engines of this study, decisions
 fall every 2\% of the budget, so $T = 50$; in UES-CMA-ES they fall at the start of each segment of the
 budget, so $T$ varies from run to run (Section~\ref{sec:setup}).
@@ -122,9 +124,10 @@ full feedback gain. We report the losses as found and do not decompose the gain 
 F4, the ten tuned schedules reached the target in 5 to 63\% of test runs, with mean $R$ from 0.15 to
 5.05. Each cell has ten tuning chains, each a tuned
 constant followed by a tuned schedule warm-started from it. Two bars are derived from them. The
-\emph{budget-matched bar} uses only as many chains as fit in the policy's training budget, $k = 6$
-chains for UES-CMA-ES and $k = 4$ for the residual engines, and picks the best of them on the extraction
-band. The \emph{best of ten} uses all ten chains.
+\emph{budget-matched bar} is matched to the policy by run count under a common evaluation cap: it uses
+only as many chains as fit in the policy's training budget counted in runs, $k = 6$ chains for
+UES-CMA-ES and $k = 4$ for the residual engines, and picks the best of them on the extraction band.
+Section~\ref{sec:setup} states what this match does not count. The \emph{best of ten} uses all ten chains.
 \item \textbf{The training run is the unit.} Each policy recipe is trained with three seeds. A cell
 shows an effect only when at least two of the three seeds have a 95\% interval on the same side of zero.
 \item \textbf{Clean bands.} Tuning and training use training-range instances; replay tables and the

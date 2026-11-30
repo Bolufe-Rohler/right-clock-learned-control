@@ -12,8 +12,10 @@ deterministic policies, the only ones replayed on event clocks, outperformed the
 replay in only four cells, Schwefel's function on both BIPOP engines and Katsuura's and Rastrigin's functions on
 BIPOP-CMA-ES; that is an advantage over the clocks we tested, which a richer table might narrow.
 Beating its own replay did not always make a policy the right thing to deploy: on Rastrigin's function
-a tuned schedule did better. Across all 24 cells where both were trained, learning the policy as a
-correction around a stored schedule was the better of the two residual recipes, by 0.40 decades.
+a tuned schedule did better. Across the 24 cells where both were trained, the recipe that learns a
+correction around a stored schedule was 0.40 decades ahead of the recipe that learns it around a tuned
+constant. That compares two complete recipes, not two base shapes: the schedule base was selected from
+four tuning chains, the constant base came from one.
 
 Replay on event clocks is cheap: it needs the policy's recorded actions and a test that one run is
 reproduced exactly, including a run whose last event comes after the last decision. With a tolerance
