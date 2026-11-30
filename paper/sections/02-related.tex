@@ -84,7 +84,7 @@ Our replay rung is the open-loop counterpart for metaheuristics and the lightest
 a table of the policy's own actions, indexed by a clock, with no fitted model. The ladder measures how
 much of the policy's gain such a table keeps, and the clock decides how much that is.
 
-\subsection{Restart Strategies and Threshold Convergence}
+\subsection{Restart Strategies and Thresheld Convergence}
 
 Restarts are the events that make the choice of clock matter. IPOP-CMA-ES restarts with a doubled
 population \cite{Auger2005}; BIPOP-CMA-ES interlaces large-population restarts with small-population,
@@ -94,7 +94,7 @@ et al.\ \cite{Loshchilov2012}. In all of them, when a run ends depends on its st
 the state of the search. Here, BIPOP-CMA-ES is our own implementation, and BIPOP-aCMA-ES is the same
 restart scheme built on pycma \cite{pycma}.
 
-UES-CMA-ES belongs to the threshold-convergence family \cite{BolufeRohler2014,PiadMorffis2015}, which
+UES-CMA-ES belongs to the thresheld-convergence family \cite{BolufeRohler2014,PiadMorffis2015},\footnote{\emph{Thresheld} is the family's own spelling, not a misprint: it joins \emph{threshold} and \emph{held} (back) convergence.} which
 enforces a minimum step between a new sample and its parent that decays during the search, so that
 exploration is not drawn into the first attraction basin it meets. Unbiased Exploratory Search
 \cite{TamayoVera2021} applies the idea in an exploration-only phase that hands its best point to an

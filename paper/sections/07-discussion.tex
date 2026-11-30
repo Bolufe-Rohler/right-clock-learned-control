@@ -73,9 +73,9 @@ combined clock, budget phase and restart, is the natural next step. More general
 action's variance explained by a candidate clock (Section~\ref{sec:results}) could help choose among
 clocks before any replay is run.
 
-\subsection{Threshold Convergence and the Critical Search Scale}
+\subsection{Thresheld Convergence and the Critical Search Scale}
 
-The threshold of UES, the critical search scale of the threshold-convergence family
+The threshold of UES, the critical search scale of the thresheld-convergence family
 \cite{BolufeRohler2014,PiadMorffis2015}, is the most natural knob for adaptive control in that family:
 the right minimum step depends on the spacing of the attraction basins, which is unknown in black-box
 optimization. Campaign 3 made it an in-run knob. The result is nuanced. Per-cell tuning of the
@@ -85,7 +85,7 @@ schedules, most on f15, f23 and CEC'22 F4 and F7. Replaying the in-run knobs los
 function, a single cell whose partial replay locates a sensitivity rather than isolating the threshold;
 and the learned controller's gains over the original controller fell on the
 Gallagher and Katsuura functions, where a single scale is least likely to fit a whole run. For
-threshold-convergence algorithms this suggests, as a hypothesis for further tests, a function-specific
+thresheld-convergence algorithms this suggests, as a hypothesis for further tests, a function-specific
 threshold schedule as the default and an adaptive threshold where the landscape's useful scale changes
 during the search.
 
