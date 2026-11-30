@@ -29,9 +29,9 @@ the $t$-th decision of the recorded runs. That choice assumes that what the poli
 how many decisions have passed. Many engines are organised around events whose timing depends on the
 run: a CMA-ES restart happens when the current run has converged \cite{Auger2005,Hansen2009}, not at a
 fixed decision. Figure~\ref{fig:tworuns} shows two runs of BIPOP-CMA-ES on the same function with the
-same settings. At the 30th of its 50 decisions, one run is in its 12th restart and the other in its
-6th. A policy that prescribes a population size for each restart, the same prescription in every run,
-is open-loop with respect to restarts. A decision-count replay cannot reproduce it: at decision 30 it
+same settings. At decision index 30, 60\% of the way through the budget, one run is in its 12th
+restart and the other in its 6th. A policy that prescribes a population size for each restart, the same prescription in every run,
+is open-loop with respect to restarts. A decision-count replay cannot reproduce it: at that decision it
 plays one row of its table in both runs, and gives at least one of them the wrong restart's action. The
 difference between the policy and such a replay looks like feedback, but it is clock misalignment. A
 replay indexed by the restart count plays each run its own restart's row.
@@ -40,8 +40,10 @@ replay indexed by the restart count plays each run its own restart's row.
 \centering
 \includegraphics[width=0.84\textwidth]{figures/two_runs.pdf}
 \caption{Two runs of BIPOP-CMA-ES with its default settings on BBOB f23, instance 1, $D = 20$, budget
-$10^4 D$ (seeds 1 and 2). Shaded blocks are restarts, numbered; the minor ticks are the 50 decision
-points. At decision 30 the runs are in restarts 12 and 6.\label{fig:tworuns}}
+$10^4 D$ (seeds 1 and 2). Shading shows the restart count observed at each decision (a restart can begin
+between decisions); the minor ticks are the 50 decision points, every 2\% of the budget, with indices 0
+to 49. At decision index 30 (60\% of the budget, orange line) the runs are in restarts 12 and
+6.\label{fig:tworuns}}
 \end{figure}
 
 This paper asks when learned control of a metaheuristic needs feedback, and finds that the answer
@@ -69,12 +71,12 @@ recover at least half of the gain, held for one of the three recipes after the c
 (Section~\ref{sec:correction}).
 \item \textbf{When a knob acts does not predict feedback.} Our first hypothesis was that a policy needs
 feedback only through knobs read while a local search is running, and that knobs read only at a restart
-can be replayed without loss. It was falsified: in BIPOP-CMA-ES, replaying the restart-level knobs on a
+can be replayed without loss. It was falsified: in the BIPOP engines, replaying the restart-level knobs on a
 decision-count clock lost in five cells for one policy recipe and two for another.
 \item \textbf{Where feedback remains depends on the function and the engine together.} Only the
 deterministic policies were replayed on event clocks, and they outperformed their event-indexed replay
 in four of the 72 cells: Schwefel's function (BBOB f20) on both BIPOP
-variants, and Katsuura's function (f23) and, for one policy recipe, Rastrigin's (f15) on BIPOP-CMA-ES.
+variants, and Katsuura's function (f23) and, for one policy recipe, the rotated Rastrigin function (f15) on BIPOP-CMA-ES.
 It appeared in none of the differential evolution cells, whose policies were almost pure functions of
 time.
 \item \textbf{Beating the replay is not winning the deployment.} On Katsuura's function the policy beat

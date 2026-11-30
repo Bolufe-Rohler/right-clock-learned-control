@@ -11,7 +11,9 @@ policy ahead of it; a policy meets it against a tuned bar when the cell shows th
 decision-count replay. Campaign 4 is given after the correction of Section~\ref{sec:correction}; the
 original scoring is kept in the repository.
 
+\begin{table}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
+\caption{Registered predictions of campaigns 2 to 4 and their outcomes.\label{tab:scorecard}}
 \small
 \begin{tabularx}{\fulllength}{lLL}
 \toprule
@@ -31,7 +33,7 @@ restart-level 0.54, BIPOP in-run 0.48). \\
 P3a & The residual around the tuned schedule: no cell meets the loss criterion against that schedule.
 & Held: no cell met it, and 5 of 24 showed the residual ahead; 8 of the 24 cell means were
 negative. \\
-P3b & It beats the best of ten tuned arms in at least 5 of the 8 MLP feedback cells. & Failed (2 of 8;
+P3b & It beats the best configuration from ten tuning chains in at least 5 of the 8 MLP feedback cells. & Failed (2 of 8;
 over all 24 cells, 6 above and 1 below). \\
 P4 & L-SHADE on BBOB: no cell with discovery credit but no feedback; wherever the policy beats its bar,
 the gain is feedback. & First part held; second failed at f19, where both recipes beat the bar with no
@@ -61,16 +63,19 @@ recipes (4 of 4, 3 of 3, 3 of 3 cells). \\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
+\end{table}
 
 \section[\appendixname~\thesection]{Accounting of the Campaign 4 Correction}
 \label{app:correction}
 
+\begin{sloppypar}
 In 994 of the 11,880 extraction runs (8.4\%) a restart began after the last decision. With those
 restarts included, the restart-level table changed for 114 of the 198 trained policies; no in-run table
 changed. The 264 affected evaluations, the full and the restart-level replays of those policies, were
-re-run on the same run pairs. The re-run changed at least one published outcome in 199 of the 264
+re-run on the same run pairs. The re-run changed at least one previously reported outcome in 199 of the 264
 evaluations, and 7,747 of the 614,880 run records, all in the two re-run replay arms. The diagnostic that
 compares the old and new tables and the scorings before and after the correction are in the repository
 (\texttt{analytics/diag\_final\_interval.py}, \texttt{analytics/predictions-c4-2026-11-scored.md} and
 its corrected version); the completion records of the superseded evaluations are in the run archive.
+\end{sloppypar}
 

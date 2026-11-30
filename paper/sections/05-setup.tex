@@ -57,7 +57,8 @@ cells of the first campaign are those where a learned controller of that engine 
 began; campaign 2 added the ten L-SHADE cells on BBOB f15 to f24. The cells are therefore a convenience
 sample, not a balanced design: the DE engines are represented by 11 L-SHADE cells and a single jSO cell.
 Every controller and every tuned bar is a specialist, trained or tuned for its own cell's function and
-evaluated on new instances of that function.
+evaluated on runs it was not trained or tuned on: on BBOB, held-out instances; on CEC'22, fresh seeds
+on the official instance and a separate band of regenerated instances (Section~\ref{sec:bands}).
 
 CEC'22 functions are scored, as in the competition, by the error relative to the official optimum value
 (the bias); every function, the compositions F9 to F12 included, has zero error at its official
@@ -80,8 +81,8 @@ features of the running UES or CMA-ES search; there, each decision's log-probabi
 knobs that act at that decision. Training: 900 updates of 32 episodes.
 \item \textbf{Residual MLP} (BIPOP, BIPOP-aCMA, L-SHADE, jSO). The action is a tuned constant plus a
 learned residual, clipped to $[-1, 1]$. The network (two layers of 128) reads seven features of the
-run (budget used, recent improvement, success rate, population diversity and fitness spread,
-stagnation), the engine's own state (for the BIPOP engines: step size, population size, restart count
+run (budget used, the magnitude of the recent improvement and a flag for whether there was one, success
+rate, population diversity, fitness spread and stagnation), the engine's own state (for the BIPOP engines: step size, population size, restart count
 and condition number; for the DE engines: the means of the $F$ and $CR$ memories and the population
 size) and the last action. The reward is the per-interval decrease of the $\log_{10}$ error, with a
 terminal term when the target is reached. Training: 600 updates of 32 episodes.
@@ -91,7 +92,8 @@ units.
 cell's budget-matched tuned schedule, phase by phase, instead of the tuned constant.
 \end{itemize}
 
-The UES recipes train for 29,088 episodes and the residual recipes for 19,200. A tuning chain uses
+The UES recipes use 29,088 runs for policy development, 28,800 PPO training episodes and 288
+evaluation episodes, and the residual recipes train for 19,200 episodes. A tuning chain uses
 about 4,456 runs, so the budget-matched bars use $k = 6$ chains for the UES recipes and $k = 4$ for the
 residual ones. The bars are matched by run count under a common evaluation cap: a training episode and
 a tuning run each stop at the same budget, or earlier when the target is reached. The match does not
@@ -106,12 +108,15 @@ well as in the base's shape.
 \subsection{Tuning}
 
 A tuning chain first tunes a constant: 128 Sobol candidates and the default are screened on 8 runs
-each, and the best 8 are compared on 32 runs. It then tunes a three-phase schedule with CMA-ES over the
-three phases' actions, warm-started from the chain's constant: 30 generations of 12 candidates on 8 runs
-each, the best compared again on 32 runs. Each cell has ten chains with independent tuner seeds, all on
+each, and the best 8, with the default added if it is not among them, are compared on 32 runs each. It
+then tunes a three-phase schedule with CMA-ES over the three phases' actions, warm-started from the
+chain's constant: 30 generations of 12 candidates on 8 runs each, then eight finalists compared on 32
+runs each (the CMA-ES mean, the chain's constant and the default held across the three phases, and the
+five best candidates seen). A chain uses 4,424 runs, or 4,456 when the default is added. Each cell has ten chains with independent tuner seeds, all on
 training-range instances.
 
 \subsection{Instances, Bands and Statistics}
+\label{sec:bands}
 
 Training and tuning use BBOB instances from a training range and regenerated CEC'22 instances. Replay
 tables and the selection of the budget-matched bars use the extraction band: 60 runs on further
@@ -134,7 +139,14 @@ direction and is reported in the repository.
 \subsection{Software and Compute}
 
 The engines and controllers are written in Python with NumPy, pycma \cite{pycma} and TensorFlow; BBOB
-functions come from IOHexperimenter \cite{deNobel2024IOH}. The four campaigns ran on the Nibi and Narval clusters of the Digital Research
+functions come from IOHexperimenter \cite{deNobel2024IOH}. The campaigns ran with TensorFlow 2.20 (CPU
+build) and pycma 4.5.0; the repository pins these and the versions with which the tests and the paper's
+scripts were last checked (Python 3.12, NumPy 2.5.4), with which Figure~\ref{fig:tworuns} is reproduced
+exactly. The experiment and analysis code was written with the assistance of Claude (Anthropic, Claude
+Opus 5.5) under the author's direction. The author validated it with the test suite (34 tests,
+including the single-run identity test of every replay clock), the preflights below, a rebuild of the
+result tables from the archived runs, and an independent review of the code and results with ChatGPT
+(OpenAI, Astra 6.2), which found the defect corrected in Section~\ref{sec:correction}. The four campaigns ran on the Nibi and Narval clusters of the Digital Research
 Alliance of Canada, about 25,000 core-hours in total by job accounting (24,597), including the
 preflights, the re-run of Section~\ref{sec:correction} and the release checks. Each
 campaign's code passed a preflight on the cluster (unit tests, an end-to-end run at a small budget and a

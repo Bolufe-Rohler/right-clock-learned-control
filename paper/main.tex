@@ -24,10 +24,10 @@
 \address[1]{School of Mathematical and Computational Sciences, University of Prince Edward Island, Charlottetown, PE C1A 4P3, Canada; aboluferohler@upei.ca}
 \corres{Correspondence: aboluferohler@upei.ca}
 
-\abstract{Learned controllers of metaheuristics are usually reported by one number that mixes three
+\abstract{Learned controllers of metaheuristics are usually reported by one number mixing three
 sources of gain: a better constant configuration, a better schedule, and feedback from the run's state.
-Only feedback requires running the policy at deployment. We separate them with an attribution
-ladder whose key rung replays a policy's recorded actions on a clock, without reading the state. We
+Only feedback needs the policy at deployment. We separate them with an attribution
+ladder whose key rung replays a policy's recorded actions, indexed only by a clock such as the restart count. We
 studied six engines (UES-CMA-ES in two variants, BIPOP-CMA-ES, BIPOP-aCMA-ES, L-SHADE, jSO) on nineteen
 BBOB and CEC'22 functions at 20 dimensions: 614,880 confirmation runs across 72 engine--function cells,
 with predictions committed before three of four campaigns. The clock decided most of what looked like
@@ -60,7 +60,9 @@ optimization; CMA-ES; differential evolution; evaluation methodology; schedules;
 
 \dataavailability{Code, the seed ledger, the pre-registered predictions with the commits that recorded
 them, the scoring scripts and every result table are available at
-\url{https://github.com/Bolufe-Rohler/right-clock-learned-control}. The trained controllers and the
+\url{https://github.com/Bolufe-Rohler/right-clock-learned-control}. The commits that recorded the
+predictions are on the \texttt{analytics-paper} branch of the development repository,
+\url{https://github.com/Bolufe-Rohler/mh_rl_portfolio}. The trained controllers and the
 raw outputs of every stage are archived on Zenodo, \url{https://doi.org/10.5281/zenodo.24473179}.}
 
 \acknowledgments{We acknowledge the support of the Natural Sciences and Engineering Research Council

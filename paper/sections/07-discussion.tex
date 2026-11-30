@@ -40,9 +40,9 @@ deciding. \\
 \end{table}
 
 The storage argument is practical. A replay table for a BIPOP policy holds at most a few thousand
-numbers; it needs
-no network, no observation pipeline and no matching software versions, and it can be read and
-compared across functions. The decision-count replay is the usual way to test whether a learned policy
+numbers. It needs no policy network and none of the policy's input features, only an engine that
+defines the same events and maps actions to parameters the same way, and it can be read and compared
+across functions. The decision-count replay is the usual way to test whether a learned policy
 is a schedule; our results show it can mislead in both directions: it attributes to feedback what is
 only clock alignment, and a replay on the wrong event clock can lose more than the decision-count
 replay (the residual around a schedule on the restart clock).
@@ -83,7 +83,7 @@ threshold's start and decay already captures a critical scale that is a fixed pr
 and most of what the in-run knobs added to UES-CMA-ES was open-loop: better tuned constants and
 schedules, most on f15, f23 and CEC'22 F4 and F7. Replaying the in-run knobs lost only on Katsuura's
 function, a single cell whose partial replay locates a sensitivity rather than isolating the threshold;
-and the learned controller's gains over the original controller fell on the
+and three of the learned controller's four gains over the original controller fell on the
 Gallagher and Katsuura functions, where a single scale is least likely to fit a whole run. For
 thresheld-convergence algorithms this suggests, as a hypothesis for further tests, a function-specific
 threshold schedule as the default and an adaptive threshold where the landscape's useful scale changes
@@ -96,8 +96,9 @@ The study is at one dimension, $D = 20$, with one budget, $10^4 D$, on static fu
 problems, where the landscape changes in ways no clock can anticipate, are the setting in which H$'$
 predicts that feedback should matter most, and they are not tested here. The controllers' maturity is
 uneven: the UES-CMA-ES controller had more design work than the residual controllers. Hypothesis H$'$
-was formed after campaign 2 and then tested on new runs twice; it held in UES-CMA-ES and in part in the
-BIPOP engines, where the restart-level knobs still carried feedback in a few cells. Partial replays put
+was formed after campaign 2; campaign 3 tested it on a new UES-CMA-ES variant with new runs, and
+campaign 4 evaluated a new replay on the original BIPOP policies and confirmation instances and seeds.
+It held in UES-CMA-ES and in part in the BIPOP engines, where the restart-level knobs still carried feedback in a few cells. Partial replays put
 the policy in states it would not have produced itself, so their losses are not a decomposition of the
 feedback gain. The restart count in the observations saturates at 20 restarts, which caps the restart
 clock. A cell ``shows'' an effect when two of three training seeds agree; with more seeds some
@@ -105,7 +106,8 @@ borderline cells would move. Three trained policies per recipe say little about 
 and the intervals condition on the fitted policies and tables; the seeds' outcomes are also tied by
 shared test instances. In a separate experiment with the same UES-CMA-ES controller recipe on CEC'13
 functions at $D = 20$ (unpublished data), 1 of 16 training runs on the Lunacek bi-Rastrigin function
-(F17) never left the default's level of error; three seeds cannot detect failures at that rate. The event-clock conclusions are for the deterministic policies only.
+(F17) never left the default's level of error; three seeds can easily miss failures at that rate (at 1 in 16, three independent seeds include one
+only about 18\% of the time). The event-clock conclusions are for the deterministic policies only.
 
 The design has further limits. Every controller is a specialist, trained for one function, and the
 cells are a convenience sample: the differential evolution engines are represented by 11 L-SHADE cells

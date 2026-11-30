@@ -36,7 +36,7 @@ RES = ["bipop", "bipopa", "lshade", "jso"]
 C1_RES = set(costs[costs.recipe == "ppo_res_e10"].cell)            # 24 campaign-1 residual cells
 X4 = {f"lshade_f{f}_d20" for f in range(15, 25)}
 C1_RES -= X4
-NAMES = {15: "f15 Rastrigin", 16: "f16 Weierstrass", 17: "f17 Schaffer F7", 18: "f18 Schaffer F7 ill",
+NAMES = {15: "f15 Rastrigin", 16: "f16 Weierstrass", 17: "f17 Schaffer F7", 18: "f18 Schaffer F7 ill-cond.",
          19: "f19 Griewank-Rosenbrock", 20: "f20 Schwefel", 21: "f21 Gallagher 101",
          22: "f22 Gallagher 21", 23: "f23 Katsuura", 24: "f24 Lunacek bi-Rastrigin"}
 
@@ -329,7 +329,7 @@ panels = [("ppo_g13", c13, "UES+IR (segment clock)"),
           ("ppo_res_lstm", FB["ppo_res_lstm"], "BIPOP, LSTM (restart clock)"),
           ("ppo_ressched_e10", FB["ppo_ressched_e10"], "BIPOP, on schedule (restart clock)")]
 heights = [max(len(c), 1) for _, c, _ in panels]
-fig, axes = plt.subplots(len(panels), 1, figsize=(5.2, 0.27 * sum(heights) + 1.3),
+fig, axes = plt.subplots(len(panels), 1, figsize=(4.4, 0.215 * sum(heights) + 1.4),
                          gridspec_kw={"height_ratios": heights}, sharex=True)
 for ax, (rec, cells, title) in zip(axes, panels):
     fi = view("feedback_det", rec, cells=cells)["mean"]
@@ -341,21 +341,21 @@ for ax, (rec, cells, title) in zip(axes, panels):
     ax.scatter(fi[order], y, s=24, facecolor="#fcfcfb", edgecolor=BLUE, lw=1.2, zorder=2,
                label="vs decision-count replay")
     ax.scatter(fe[order], y, s=24, facecolor=ORANGE, edgecolor="#fcfcfb", lw=0.8, zorder=3,
-               label="vs event-clock replay (mean)")
+               label="vs event-clock replay")
     seeds = g[(g.comparison == "feedback_event_det") & (g.recipe == rec) & g.cell.isin(order)]
     ax.scatter(seeds.dR, [list(order).index(c) for c in seeds.cell], s=6, color=ORANGE, alpha=0.55,
-               lw=0, zorder=2, label="vs event-clock replay (each seed)")
+               lw=0, zorder=2, label="same, each seed")
     survive = set(view("feedback_event_det", rec, cells=cells).query("show_pos").index)
     ax.set_yticks(y)
     ax.set_yticklabels([short(c).replace("ues13 ", "").replace("bipopa ", "aCMA ").replace("bipop ", "")
                         + (" *" if c in survive else "") for c in order])
     ax.axvline(0, color="#b5b3ad", lw=0.8, zorder=0)
     ax.set_title(title, fontsize=8, loc="left")
-axes[1].legend(frameon=False, loc="lower right", fontsize=6.5)
+h, l = axes[1].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=7.5, handletextpad=0.3,
+           columnspacing=1.2)
 axes[-1].set_xlabel("Policy minus replay, mean R (decades)")
-fig.tight_layout(rect=(0, 0.025, 1, 1))
-fig.text(0.5, 0.008, r"Open $\rightarrow$ filled circle: left, the event-indexed replay closed the gap; "
-         "right, it widened it.", ha="center", va="bottom", fontsize=6.5, color="#52514e")
+fig.tight_layout(rect=(0, 0.035, 1, 1))
 fig.savefig(FIG / "clock.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 

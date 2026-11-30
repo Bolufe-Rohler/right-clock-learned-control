@@ -12,9 +12,9 @@ with the scores. Every prediction is reported below as held or failed.
 
 The first campaign found that the learned controllers split by engine family. The UES-CMA-ES controller
 showed no feedback gain in any of its 19 cells; its advantage over the tuned bars, where it had one, was
-already present in its median replay. The residual controllers of the BIPOP engines showed feedback in 8
-of 24 cells for the feed-forward policy and 6 for the recurrent one, and never a negative feedback
-gain. The two families differ in many ways, and the hypotheses below try to say which difference
+already present in its median replay. Across the 24 cells of the residual engines, 22 of them BIPOP, the
+feed-forward policy showed feedback in 8 cells and the recurrent one in 6, all on the BIPOP variants,
+and never a negative feedback gain. The two families differ in many ways, and the hypotheses below try to say which difference
 matters.
 
 \subsection{Hypothesis H: When a Knob Acts}
@@ -50,8 +50,9 @@ open-loop with respect to restarts and still beat a decision-count replay.
 the controller's decision clock does not see. A replay indexed by the right event clock recovers what a
 replay indexed by decision count misses.
 
-H$'$ was formed after campaign 2 had been scored, so campaign 2 cannot support it. It was tested twice
-on new runs.
+H$'$ was formed after campaign 2 had been scored, so campaign 2 cannot support it. Campaign 3 tested
+it on a new UES-CMA-ES variant with new runs; campaign 4 evaluated a new replay on the original BIPOP
+policies and the same confirmation instances and seeds.
 
 \begin{itemize}
 \item \textbf{Campaign 3} added in-run knobs to UES-CMA-ES, with checkpoints every 2\% of the budget
@@ -74,13 +75,14 @@ cells, so it is a paired test of a new comparator, not an independent replicatio
 \begin{table}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
 \caption{Hypotheses, the campaigns that tested them and the outcome. Commit hashes refer to the
-repository's \texttt{analytics-paper} branch; each predictions file was committed before the runs it
-predicts.\label{tab:history}}
+\texttt{analytics-paper} branch of the development repository (\texttt{Bolufe-Rohler/mh\_rl\_portfolio});
+\texttt{PROVENANCE.md} in the release repository lists them with their dates. Each predictions file was
+committed before the runs it predicts.\label{tab:history}}
 \begin{tabularx}{\fulllength}{lllL}
 \toprule
 \textbf{Campaign} & \textbf{Tests} & \textbf{Predictions commit} & \textbf{Outcome} \\
 \midrule
-1 & none (the ladder as is) & analysis script before the test stage & UES: no feedback; BIPOP family: feedback in 8 and 6 of 24 cells \\
+1 & none (the ladder as is) & analysis script before the test stage & UES: no feedback; residual engines: feedback in 8 and 6 of 24 cells, all BIPOP \\
 \midrule
 2 & H (when a knob acts) & \texttt{272c1e6} & falsified (P1a); P2 failed; P3a held \\
 \midrule
@@ -115,4 +117,4 @@ replay, and in the BIPOP engines the restart clock explained between 55 and 83\%
 that had shown feedback, and between 52 and 76\% averaged over all 22 BIPOP cells. What remains is an
 advantage of the policy over the clocks we tested, concentrated in a few function and engine pairs. It
 need not be feedback that no clock could reproduce: a median table, sparse late rows, the capped
-restart count or an omitted budget phase can each leave a gap (Section~\ref{sec:validity}).
+restart count or an omitted budget phase can each leave a gap (Section~\ref{sec:clocks}).
