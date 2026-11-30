@@ -353,7 +353,9 @@ for ax, (rec, cells, title) in zip(axes, panels):
     ax.set_title(title, fontsize=8, loc="left")
 axes[1].legend(frameon=False, loc="lower right", fontsize=6.5)
 axes[-1].set_xlabel("Policy minus replay, mean R (decades)")
-fig.tight_layout()
+fig.tight_layout(rect=(0, 0.025, 1, 1))
+fig.text(0.5, 0.008, r"Open $\rightarrow$ filled circle: left, the event-indexed replay closed the gap; "
+         "right, it widened it.", ha="center", va="bottom", fontsize=6.5, color="#52514e")
 fig.savefig(FIG / "clock.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 

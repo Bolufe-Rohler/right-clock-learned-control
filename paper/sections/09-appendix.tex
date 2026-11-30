@@ -6,7 +6,8 @@
 
 Every prediction registered before campaigns 2 to 4, with its outcome as scored by the committed
 scripts (\texttt{analytics/score\_*.py}). ``A cell shows X'': two of three training seeds with the 95\%
-interval on that side of zero. Feedback cells: the cells where the recipe's policy beat its
+interval on that side of zero. A replay meets the \emph{loss criterion} in a cell when the cell shows the
+policy ahead of it; a policy meets it against a tuned bar when the cell shows the bar ahead. Feedback cells: the cells where the recipe's policy beat its
 decision-count replay. Campaign 4 is given after the correction of Section~\ref{sec:correction}; the
 original scoring is kept in the repository.
 
@@ -17,9 +18,9 @@ original scoring is kept in the repository.
 \textbf{} & \textbf{Prediction} & \textbf{Outcome} \\
 \midrule
 \multicolumn{3}{l}{\textit{Campaign 2: hypothesis H (when a knob acts); predictions commit 272c1e6}} \\
-P1a & Replaying the BIPOP restart-level knobs costs nothing (falsified by two or more cells per recipe
-where it loses), for the deterministic policies and, yoked, for the sampled ones. & Failed:
-deterministic, it lost in 5 cells for the MLP and 2 for the LSTM; sampled, in 4 and 2; it never
+P1a & Replaying the BIPOP restart-level knobs: no cell meets the loss criterion (falsified by two or
+more cells per recipe), for the deterministic policies and, yoked, for the sampled ones. & Failed:
+deterministic, 5 cells met it for the MLP and 2 for the LSTM; sampled, 4 and 2. The replay never
 gained. \\
 P1b & Replaying the in-run knobs loses in a majority of feedback cells, with a mean loss of at least
 half the feedback gain. & Failed for the MLP (4 of 8 cells; the mean condition held); held for the
@@ -27,8 +28,9 @@ LSTM (5 of 6). \\
 P2 & The decision index explains more of the actions' variance for UES and the BIPOP restart-level
 knobs than for the BIPOP in-run and the DE knobs. & Failed for DE (medians: UES 0.87, DE 0.88, BIPOP
 restart-level 0.54, BIPOP in-run 0.48). \\
-P3a & The residual around the tuned schedule never falls below that schedule. & Held (0 of 24 cells
-below, 5 above). \\
+P3a & The residual around the tuned schedule: no cell meets the loss criterion against that schedule.
+& Held: no cell met it, and 5 of 24 showed the residual ahead; 8 of the 24 cell means were
+negative. \\
 P3b & It beats the best of ten tuned arms in at least 5 of the 8 MLP feedback cells. & Failed (2 of 8;
 over all 24 cells, 6 above and 1 below). \\
 P4 & L-SHADE on BBOB: no cell with discovery credit but no feedback; wherever the policy beats its bar,
@@ -39,8 +41,8 @@ feedback gain. \\
 P5a & Where feedback shows, the segment-and-checkpoint replay recovers it: it beats the
 decision-count replay in a majority of feedback cells, and the remaining margin is at most half the
 feedback gain. & Held (f16 and f23; remaining 0.15 against half the gain, 0.81). \\
-P5b & The structural knobs replayed on the event clock cost nothing. & Held (0 cells; 4 on the
-decision-count clock). \\
+P5b & Replaying the structural knobs on the event clock: at most one cell meets the loss criterion. &
+Held: no cell met it (4 did on the decision-count clock). \\
 P5c & The in-run knobs carry feedback in 1 to 9 cells, with f21 to f24 over-represented relative to
 their share of the cells (4 of 19). & Held, thinly: one cell, f23, which is among f21 to f24 (1 of 1
 against a share of 4 of 19). \\
@@ -52,10 +54,23 @@ P6a & In a strict majority of feedback cells the restart-clock replay beats the 
 and on average the remaining margin is at most half the feedback gain. & Held for the LSTM (4 of 6);
 failed by one cell for the MLP (4 of 8) and the residual on a schedule (5 of 10); the mean condition
 held for all three. As first scored: held for the MLP (5 of 8) as well. \\
-P6b & The restart-level knobs replayed on the restart clock cost nothing. & Failed for all three
-recipes (3, 3 and 5 cells). \\
+P6b & Replaying the restart-level knobs on the restart clock: at most one cell per recipe meets the
+loss criterion. & Failed for all three recipes: 3, 3 and 5 cells met it. \\
 P6c & Feedback that survives the restart clock is carried by the in-run knobs. & Held for all three
 recipes (4 of 4, 3 of 3, 3 of 3 cells). \\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
+
+\section[\appendixname~\thesection]{Accounting of the Campaign 4 Correction}
+\label{app:correction}
+
+In 994 of the 11,880 extraction runs (8.4\%) a restart began after the last decision. With those
+restarts included, the restart-level table changed for 114 of the 198 trained policies; no in-run table
+changed. The 264 affected evaluations, the full and the restart-level replays of those policies, were
+re-run on the same run pairs. The re-run changed at least one published outcome in 199 of the 264
+evaluations, and 7,747 of the 614,880 run records, all in the two re-run replay arms. The diagnostic that
+compares the old and new tables and the scorings before and after the correction are in the repository
+(\texttt{analytics/diag\_final\_interval.py}, \texttt{analytics/predictions-c4-2026-11-scored.md} and
+its corrected version); the completion records of the superseded evaluations are in the run archive.
+

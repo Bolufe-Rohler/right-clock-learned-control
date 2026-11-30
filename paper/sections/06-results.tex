@@ -75,7 +75,9 @@ over three training seeds): against the decision-count replay (open circles) and
 replay (filled; small dots are the three seeds). Top: UES-CMA-ES with in-run knobs,
 segment-and-checkpoint clock. Below: BIPOP-CMA-ES (``f$n$'') and BIPOP-aCMA-ES (``aCMA f$n$'') with the
 three residual recipes, restart clock. *: the policy still beats the event-clock replay (two of three
-seeds). Only cells selected by the earlier comparison are shown; the text gives all 22 BIPOP
+seeds). Read each row from the open to the filled circle: a move left means the event-indexed replay
+closed the gap to the policy, a move right that it widened it; left of zero, the replay did better than
+the policy. Only cells selected by the earlier comparison are shown; the text gives all 22 BIPOP
 cells.\label{fig:clock}}
 \end{figure}
 
@@ -84,9 +86,9 @@ recipes, and BIPOP f15 for the MLP. There, replaying the in-run knobs on the res
 one of the 10 cell and recipe pairs, and replaying the restart-level knobs lost in 8 of the 10 (the
 exceptions are the MLP around the constant on Schwefel's function, on both engines). A partial replay
 changes the states the live policy sees afterwards, so these losses locate where the policy's
-advantage is sensitive; they do not measure an interaction between the knob groups. The prediction that restart-level knobs replayed on the restart
-clock cost nothing (P6b) therefore failed, by three cells for the MLP, three for the LSTM and five for
-the residual on a schedule.
+advantage is sensitive; they do not measure an interaction between the knob groups. The prediction that replaying the restart-level knobs on the restart
+clock would lose in at most one cell per recipe (P6b) therefore failed: it lost in three cells for the
+MLP, three for the LSTM and five for the residual on a schedule.
 
 The last recipe adds a twist. Its restart-level knobs, replayed on the restart clock, lost in more cells
 (5) than on the decision-count clock (1). Its base action follows the tuned schedule's three budget

@@ -29,9 +29,9 @@ act on a running local search. Knobs read only at a restart can be replaced by a
 without loss.
 
 The predictions included: replaying the restart-level knobs of a BIPOP policy, with the in-run knobs
-still closed loop, costs nothing (P1a); replaying the in-run knobs loses most of the feedback gain
+still closed loop, loses in no cell (P1a); replaying the in-run knobs loses most of the feedback gain
 (P1b); the decision index explains less of the action variance for in-run knobs, which include all the
-differential evolution knobs, than for restart-level knobs (P2); and a residual policy around a tuned schedule is never below that schedule (P3a). The
+differential evolution knobs, than for restart-level knobs (P2); and a residual policy around a tuned schedule loses to that schedule in no cell (P3a). The
 falsifier of P1a was two or more cells per recipe in which replaying the restart-level knobs lost.
 
 \textbf{H failed.} Replaying the restart-level knobs on the decision-count clock lost in five cells for
@@ -57,13 +57,13 @@ on new runs.
 \item \textbf{Campaign 3} added in-run knobs to UES-CMA-ES, with checkpoints every 2\% of the budget
 inside each segment. This creates the misalignment on purpose in an engine that had shown no feedback:
 the number of checkpoints per segment varies from run to run. H$'$ predicted that apparent feedback
-would appear and that a replay on the segment-and-checkpoint clock would recover it (P5a), that the
-structural knobs replayed on that clock would cost nothing (P5b), and that the in-run knobs would carry
+would appear and that a replay on the segment-and-checkpoint clock would recover it (P5a), that
+replaying the structural knobs on that clock would lose in at most one cell (P5b), and that the in-run knobs would carry
 feedback in some cells but fewer than half (P5c). \textbf{All three held}, P5c on a single cell.
 \item \textbf{Campaign 4} replayed the BIPOP policies of campaigns 1 and 2 on the restart clock. H$'$
 predicted that, in a strict majority of each recipe's feedback cells, the restart-clock replay would
 beat the decision-count replay, and that on average it would recover at least half of the feedback gain
-(P6a); that the restart-level knobs replayed on it would cost nothing (P6b); and that any feedback
+(P6a); that replaying the restart-level knobs on it would lose in at most one cell per recipe (P6b); and that any feedback
 surviving it would be carried by the in-run knobs (P6c). \textbf{After the correction described below,
 P6a held for one recipe (the LSTM) and missed by one cell for the other two; P6b failed for all three;
 P6c held for all three.} As first scored, P6a had held for two recipes. Campaign 4 trained nothing new:
@@ -97,20 +97,15 @@ The full scorecard of every registered prediction is in Appendix~\ref{app:scorec
 \subsection{A Correction to Campaign 4}
 \label{sec:correction}
 
-After the first draft of this paper, an external review found a defect in the restart-clock replay. The
-table builder read restart counts only from the observations that precede each decision. A restart
-that begins after a run's last decision is visible only in the run's final observation, so its
-restart-level settings never entered the table; the replay then played the previous restart's settings
-for it, and through the medians across runs other entries could shift too. The review reproduced the
-loss of single-run identity on both BIPOP engines. We fixed the builder, added the reviewer's cases and
-further edge cases to the test suite, and rebuilt the tables of every campaign-4 source. In 994 of the
-11,880 extraction runs (8.4\%) a restart began after the last decision; the restart-level table changed
-for 114 of the 198 trained policies, and no in-run table changed. We re-ran the 264 affected evaluations
-(the full and restart-level replays of those policies) with unchanged policies and run pairs, and
-rescored P6a to P6c with the same scoring script. The re-run changed at least one published outcome in
-199 of the 264 evaluations (7,747 of the 614,880 run records, all in the two re-run replay arms). Both
-scorings are in the repository. The correction changed one registered outcome (P6a for the MLP) and
-left the map of cells where a policy beats its event-clock replay unchanged.
+After the first draft of this paper, an external review found a defect in the restart-clock replay.
+The table builder read restart counts only from the observations that precede each decision, so a
+restart that began after a run's last decision never entered the table: the replay played the previous
+restart's settings for it, and a replay of a single run no longer reproduced that run. We fixed the
+builder, added the reviewer's cases and further edge cases to the test suite, re-ran the affected
+replay evaluations with unchanged policies and runs, and rescored P6a to P6c with the same script. The
+correction changed one registered outcome: P6a for the MLP, which had held as first scored, now fails
+by one cell. The map of cells where a policy beats its event-clock replay did not change.
+Appendix~\ref{app:correction} gives the run-level accounting; both scorings are in the repository.
 
 \subsection{What Survives}
 
