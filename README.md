@@ -135,8 +135,9 @@ diff -r -x runs.csv.gz $SCRATCH/rcl/analysis analytics/results4 && echo TABLES-I
 cmp <(zcat $SCRATCH/rcl/analysis/runs.csv.gz) <(zcat analytics/results4/runs.csv.gz) && echo RUNS-IDENTICAL
 ```
 
-The same check on the archive made before the campaign-4 correction (23 November) reproduced that
-archive's tables exactly.
+On Nibi, this check on the archive as uploaded to Zenodo printed both `TABLES-IDENTICAL` and
+`RUNS-IDENTICAL` (30 November). The same check on the archive made before the campaign-4 correction
+(23 November) reproduced that archive's tables exactly.
 
 ## Tests
 
